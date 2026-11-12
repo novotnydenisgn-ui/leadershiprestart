@@ -3,10 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ceník Up-Grade — Leadership Restart | leadershiprestart.cz</title>
+<title>Ceník Up-Grade — Standard a Launch Boost | Leadership Restart</title>
 <link rel="canonical" href="https://leadershiprestart.cz/cenik-upgrade.html">
-<meta name="description" content="Leadership Up-Grade: akviziční systém, automatizace a škálování pro absolventy Restartu a podnikatele. Vstupní diagnóza a tři úrovně členství Basic, Grow, Mastery; implementace Launch Boost a Elite. Vyplň dotazník a domluv si informační schůzku.">
+<meta name="description" content="Leadership Up-Grade Standard a Launch Boost — půlroční program po Restartu: dva protokoly na ohřáté i studené publikum, Velín, mentoring a garance návratnosti 1 : 3. Se zálohou z Restartu ×4 od 6× 5 450 Kč, při koupi hned −15 %.">
 <!--
+  OSTRÝ CENÍK UP-GRADE — zdroj je draftupgrade.html (úpravy dělat tam a zkopírovat sem).
+  12. 11. 2026 (v7, PUBLIKOVÁNO jako /cenik-upgrade): hero se scroll morphem Restart → Up-Grade (jako dřív na /cenik-upgrade),
+  obsah ve 3 skupinách po 3 kartách (nově Dva protokoly: ohřáté + studené publikum, šablony na spuštění), cenová kotva
+  200–300 tis. Kč nad kalkulačkou, „Než začneme“ — diagnóza v hodnotě 6 000 Kč (ochutnat samostatně), Elite → Přímá implementace 170 000 Kč.
+  cenik-upgrade.html = tento soubor bez draft pilulky, s ostrými odkazy v přepínači (vygenerováno, obsah upravovat tady a zkopírovat).
+  10. 11. 2026 (v6): Leadership Up-Grade Standard (52 700) / Launch Boost (97 400, protokol na 2 funnely); záloha z Restartu 5 000 ×4 = −20 000
+  → 6× 5 450 / 6× 12 900; skupinové hovory 2× měsíčně; obsah Launch Boostu jako zamčený blok „Protokol Launch Boost“ na kartě.
+  10. 11. 2026 (v5): dvě varianty na 6 měsíců — Leadership Up-Grade (pokračování, 6× 5 450 pro absolventy) a Launch Boost
+  (Up-Grade + Velín, péče o reklamu, implementační konzultace, 6× 12 900); běžná cena vyšší, absolventi Restartu levněji, výchozí „kupuju hned“ −15 %.
+  10. 11. 2026 (v4): varianty Launch Boost Standard (6 měsíců, 14× 5 450) / Launch Boost Mastery (12 měsíců za 2×, 14× 10 900);
+  kalkulačka = varianta × platba (splátky / kupuju hned −15 %) × sleva za pokračování. Před ceny přidán obsah z /cenik-upgrade
+  (karty „Co v Up-Grade dostáváš“) a sekce Velín přesunuta nad ceník — stránka funguje jako prezentace, ceny až na konci.
+  /draftupgrade (31. 10. 2026): NOVÁ FILOZOFIE Up-Grade = koupě celého balíčku Launch Boost (1. verze 72 000 Kč / 12× 6 000 / 9× 8 000;
+  2. verze: splátky 14× 5 450 = 76 300 / 9× 8 450 = 76 050, kupuješ hned −15 % zaokrouhleno na …900, sleva za pokračování 5 000 z Restartu ×4 (draft přepínač ×3)).
+  Postaveno z cenik-implementace.html; kalkulačka = inline skript dole. Jen draft (noindex) — oficiální
+  /cenik-upgrade a /cenik-implementace se nemění. Předchozí draft (úrovně Basic/Grow/Mastery) je v gitu.
+  31. 10. 2026 (v3): varianty pojmenované Launch Boost (14× 5 450) / Launch Boost Master (9× 8 450); stránka je na /draftcenik
+  (Denis: „dej to na /draftcenik“ — Restart draft = kopie /cenik, je v gitu); draftupgrade.html je stejná kopie.
+  ---- původní poznámka: ----
+  /cenik-implementace (14. 10. 2026): odvozeno z /cenik-upgrade — jen Launch Boost + Elite, statický hero (bez scroll morphu, --gp zůstává 1), sekce Velín, Co dál.
+  Při změně Launch Boost / Elite / Velín upravit i cenik-upgrade.html (Velín + Co dál jsou na obou).
+  ---- původní poznámka z cenik-upgrade: ----
   /up-great – LANDING PAGE Leadership Up-Grade (z /links a reklam), publikováno 18. 9. 2026.
   Odvozeno z prodejní prezentace s ceníkem (teď /up-great-prezentace): stejné sekce, ale BEZ CEN.
   Všechna CTA vedou na dotazník /up-great-dotaznik (aplikace Dotazníky, slug up-great),
@@ -18,7 +40,6 @@
   14. 10. 2026: Launch Boost podle odpovědi Peterovi (mentoring 2–4×/měs., 8 focus + 8 strategických hovorů,
   prodej s Denisem, garance 1 : 3), sekce #velin (funkce, bezpečnost, ceny: zdarma v programu / 400 Kč jen
   absolventi / kopie kódu 20 000 Kč); karta „Software samostatně 600/1 200“ nahrazena Velínem.
-  Launch Boost + Elite se přesunuly na /cenik-implementace (tady jen odkazové karty); přepínač Restart | Up-Grade | Implementace.
 -->
 <link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
 <link rel="alternate icon" type="image/png" href="assets/favicon.png">
@@ -522,7 +543,275 @@
   .extra-card p{font-size:14.5px;color:var(--dk-muted);line-height:1.6}
   .extra-card p b{font:inherit;font-weight:700;color:var(--dk-text)}
 
-  /* Co v Up-Grade dostáváš — rozbalovací karty (hover/klik/fokus rozbalí kartu) */
+  /* statický hero implementace (bez přišpendlení) */
+  .hero-up.hero-impl{position:relative;top:auto;min-height:0}
+
+  /* aplikace Velín */
+  .velin-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1080px){.velin-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.velin-grid{grid-template-columns:1fr}}
+  .velin-price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left;position:relative}
+  @media(max-width:900px){.velin-price{grid-template-columns:1fr}}
+
+  /* poznámky k draftu — před publikací smazat */
+  .draft-notes{max-width:920px;margin:40px auto 0;padding:20px 24px;border-radius:16px;position:relative;
+    border:1.5px dashed #f6d47c;background:rgba(246,212,124,.06);color:var(--dk-text);font-size:14px;line-height:1.6}
+  .draft-notes>b{display:block;color:#f6d47c;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .draft-notes ul{margin:0;padding-left:18px;display:grid;gap:6px}
+  .draft-notes li b{color:#fff}
+
+  /* ---------- draft 31. 10. 2026: Up-Grade = celý balíček Launch Boost ---------- */
+  .lb-formula{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:30px auto 0;
+    font-family:"League Spartan",sans-serif;font-weight:800;font-size:clamp(17px,2vw,22px);color:#fff}
+  .lb-formula span{padding:9px 16px 7px;border-radius:12px;background:var(--dk-card);border:1px solid var(--dk-brd)}
+  .lb-formula i{font-style:normal;color:var(--lr-gold)}
+  .lb-formula b{font-size:1.25em}
+  .lb-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px auto 0;max-width:980px;text-align:left}
+  .lb-phase{padding:18px 18px 16px;border-radius:18px;background:var(--dk-card);border:1px solid var(--dk-brd)}
+  .lb-phase i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;
+    font-family:"League Spartan",sans-serif;font-weight:800;font-size:13px;color:#1a1206;background:var(--c-gold-grad);padding-top:2px}
+  .lb-phase b{display:block;margin-top:10px;font-family:"League Spartan",sans-serif;font-weight:800;font-size:18px;color:#fff}
+  .lb-phase span{display:block;font-size:14px;color:var(--dk-muted);line-height:1.5;margin-top:4px}
+  @media(max-width:760px){.lb-phases{grid-template-columns:1fr}}
+
+  .lb-compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;margin:34px auto 0;text-align:left}
+  .lb-col:hover{transform:none}
+  .lb-col small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-muted);margin-bottom:12px}
+  .lb-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .lb-col li{position:relative;padding-left:24px;font-size:15px;line-height:1.5;color:var(--dk-muted)}
+  .lb-col li::before{content:"–";position:absolute;left:4px;color:var(--dk-muted)}
+  .lb-old{opacity:.75}
+  .lb-new{border:1.5px solid rgba(233,182,79,.45);background:linear-gradient(140deg,rgba(233,182,79,.09),rgba(255,255,255,.02) 60%)}
+  .lb-new small{color:var(--lr-gold-light)}
+  .lb-new li{color:var(--dk-text)}
+  .lb-new li b{color:#fff}
+  .lb-new li::before{content:"✓";color:var(--lr-gold);font-weight:800}
+  @media(max-width:760px){.lb-compare{grid-template-columns:1fr}}
+
+  /* karta je širší než .wrap (1192 px) — vejde se do ní třetí sloupec s bonusy Masteru; na mobilu 16px okraj */
+  .lb-card{display:grid;grid-template-columns:1.05fr 1fr .9fr;gap:clamp(24px,3vw,40px);text-align:left;
+    --lb-out:calc(50% - min(690px,50vw - 16px));margin:44px var(--lb-out) 0;padding:clamp(22px,3vw,42px)}
+  .lb-card:hover{transform:none}
+  .lb-left .c-name,.lb-left .c-tag,.lb-left .c-motto{text-align:left}
+
+  /* sloupec „Navíc v Launch Boost Master“ (draft 2. 11.) — připravený vždy: bez Masteru zamčená ukázka
+     s tlačítkem na přepnutí, po kliknutí na Master se rozsvítí (dlaždice naskočí postupně) */
+  .lb-bonus{display:flex;flex-direction:column;gap:14px;padding:22px 18px 18px;border-radius:20px;min-width:0;
+    background:rgba(255,255,255,.025);border:1px dashed rgba(233,182,79,.32);
+    transition:background .45s,border-color .45s,box-shadow .45s}
+  .lb-card.is-master .lb-bonus{border:1px solid rgba(233,182,79,.62);
+    background:linear-gradient(165deg,rgba(233,182,79,.15),rgba(255,122,74,.05) 55%,rgba(255,255,255,.02));
+    box-shadow:0 22px 70px rgba(233,182,79,.17),inset 0 1px 0 rgba(255,255,255,.07)}
+  .lb-b-head{display:flex;align-items:center;gap:12px;padding-right:56px}
+  .lb-b-head>.ico{flex:none;width:42px;height:42px;padding:10px;border-radius:13px;box-sizing:border-box;
+    color:#f6d47c;background:rgba(233,182,79,.13);transition:background .45s,color .45s,box-shadow .45s}
+  .lb-card.is-master .lb-b-head>.ico{color:#1a1206;background:var(--c-gold-grad);box-shadow:0 8px 26px rgba(233,182,79,.4)}
+  .lb-b-head small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lr-gold-light)}
+  .lb-b-head b{display:block;margin-top:2px;font-family:"League Spartan",sans-serif;font-weight:800;font-size:20px;line-height:1.15;color:#fff}
+
+  .lb-b-tiles{display:grid;gap:9px}
+  .lb-b-tile{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:3px 12px;
+    padding:14px 36px 13px 13px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
+    transition:background .45s,border-color .45s}
+  .lb-b-tile>.ico{grid-row:span 2;width:36px;height:36px;padding:8px;border-radius:11px;box-sizing:border-box;
+    color:#9aa3b0;background:rgba(255,255,255,.06);transition:background .45s,color .45s}
+  .lb-b-tile b{font-size:14.5px;font-weight:800;line-height:1.3;color:#c9d0da;transition:color .45s}
+  .lb-b-tile span{font-size:13.5px;line-height:1.5;color:var(--dk-muted)}
+  .lb-b-tile s{white-space:nowrap;text-decoration-color:var(--lr-gold);text-decoration-thickness:2px}
+  .lb-b-st{position:absolute;top:13px;right:12px;width:17px;height:17px;color:rgba(255,255,255,.3);
+    fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* dlaždice kreslí JS podle záložky (BONUS v kalkulačce): .on = odemčeno, bez .on = zamčeno (jen v Masteru) */
+  .lb-b-tile{animation:lb-tile .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+  .lb-b-tile.on{border-color:rgba(233,182,79,.42);background:rgba(233,182,79,.075)}
+  .lb-b-tile.on .lb-b-st{color:#f6d47c}
+  .lb-b-tile.on>.ico{color:#1a1206;background:var(--c-gold-grad)}
+  .lb-b-tile.on b{color:#fff}
+  .lb-b-tile:not(.on){padding-top:11px;padding-bottom:10px;border-style:dashed;background:rgba(255,255,255,.02)}
+  .lb-b-tile:not(.on)>.ico{width:30px;height:30px;padding:7px}
+  .lb-b-tile:not(.on) b{font-size:13.5px;color:#aab2be}
+  .lb-b-tile:not(.on) span{font-size:12.5px}
+  @keyframes lb-tile{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+
+  /* srovnání obou variant — vyplní sloupec a ukáže, že Master vyjde celkem i levněji */
+  .lb-b-cmp{width:100%;border-collapse:collapse;font-size:13px}
+  .lb-b-cmp th,.lb-b-cmp td{padding:9px 4px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+  .lb-b-cmp th:first-child,.lb-b-cmp td:first-child{text-align:left;color:var(--dk-muted);font-weight:700;white-space:normal}
+  .lb-b-cmp thead th{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dk-muted)}
+  .lb-b-cmp td{color:var(--dk-text);font-weight:700}
+  .lb-b-cmp td:last-child,.lb-b-cmp thead th:last-child{color:#f6d47c}
+  .lb-b-cmp tr:last-child td{border-bottom:0}
+
+  .lb-b-foot{margin-top:auto;display:grid;gap:10px}
+  .lb-b-cta{-webkit-appearance:none;appearance:none;width:100%;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
+    padding:12px 14px;border-radius:12px;color:#1a1206;background:var(--c-gold-grad);border:0;
+    box-shadow:0 12px 32px rgba(233,182,79,.28);transition:transform .2s,box-shadow .2s}
+  .lb-b-cta:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(233,182,79,.4)}
+  .lb-b-cta:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+  .lb-b-ok{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;
+    font-size:14px;font-weight:800;color:#f6d47c;background:rgba(233,182,79,.1);border:1px solid rgba(233,182,79,.4)}
+  .lb-b-ok .ico{width:17px;height:17px}
+  .lb-card.is-master .lb-b-cta,.lb-card:not(.is-master) .lb-b-ok{display:none}
+
+  /* užší obrazovky: bonusy pod kalkulačkou přes celou šířku, dlaždice vedle sebe */
+  @media(max-width:1180px){
+    .lb-card{grid-template-columns:1.1fr 1fr}
+    .lb-bonus{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:16px 32px}
+    .lb-b-head,.lb-b-tiles{grid-column:1/-1}
+    .lb-b-tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+    .lb-b-foot{align-self:end}
+  }
+  @media(max-width:760px){.lb-bonus{display:flex}.lb-b-tiles{grid-template-columns:1fr}.lb-b-head{padding-right:0}
+    .lb-b-cmp{table-layout:fixed;font-size:12.5px}.lb-b-cmp th:first-child{width:30%}
+    .lb-b-cmp th,.lb-b-cmp td{white-space:normal;padding:8px 3px}.lb-b-cmp thead th{font-size:10px;letter-spacing:.04em}}
+  @media(prefers-reduced-motion:reduce){.lb-b-tile{animation:none}}
+  /* Velín — logo + ukázka aplikace (draft 31. 10.) */
+  .vl-logo{display:inline-flex;align-items:center;gap:14px;margin-bottom:18px;text-align:left}
+  .vl-mark{width:52px;height:52px;flex:none;filter:drop-shadow(0 8px 24px rgba(233,182,79,.35))}
+  .vl-logo b{display:block;font-family:"League Spartan",sans-serif;font-weight:800;font-size:38px;line-height:.9;color:#fff;letter-spacing:-.01em}
+  .vl-logo small{display:block;margin-top:5px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-muted)}
+  .vl-logo em{font-style:normal;color:var(--lr-gold)}
+  .vl-show{max-width:1080px;margin:38px auto 0;position:relative}
+  .vl-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+  .vl-tabs button{-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;color:#c9c1af;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:color .2s,background .2s,border-color .2s}
+  .vl-tabs button .ico{width:16px;height:16px}
+  .vl-tabs button:hover{color:#fff;border-color:rgba(233,182,79,.45)}
+  .vl-tabs button[aria-selected="true"]{color:#1a1206;background:var(--c-gold-grad);border-color:transparent}
+  .vl-tabs button:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+  .vl-window{position:relative;border-radius:16px;overflow:hidden;background:#15130f;
+    border:1px solid rgba(233,182,79,.35);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 90px rgba(233,182,79,.12)}
+  .vl-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#1d1a14;border-bottom:1px solid rgba(255,255,255,.06)}
+  .vl-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .vl-bar i:first-child{background:#ff5f57}.vl-bar i:nth-child(2){background:#febc2e}.vl-bar i:nth-child(3){background:#28c840}
+  .vl-bar span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--dk-muted);margin-right:44px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vl-stage{position:relative;aspect-ratio:16/9;background:#101010}
+  .vl-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;
+    opacity:0;transform:scale(1.015);transition:opacity .45s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+  .vl-stage img.on{opacity:1;transform:none}
+  .vl-chat{position:absolute;right:18px;bottom:18px;width:min(330px,46%);display:grid;gap:8px;text-align:left;pointer-events:none}
+  .vl-q,.vl-a{padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.45;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+  .vl-q{justify-self:end;background:#2a2620;color:#f1eee6;border:1px solid rgba(255,255,255,.1);border-bottom-right-radius:4px}
+  .vl-a{background:linear-gradient(120deg,#f6d47c,#e9b64f);color:#1a1206;border-bottom-left-radius:4px}
+  .vl-chat{transition:opacity .3s}.vl-chat.off{opacity:0;visibility:hidden}
+  @media(max-width:700px){.vl-chat.off{display:none}}
+  .vl-cap{margin:16px auto 0;max-width:640px;font-size:15px;color:var(--dk-muted);min-height:2.9em}
+  @media(max-width:700px){.vl-chat{position:static;width:auto;padding:12px;background:#15130f}
+    .vl-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+    .vl-tabs::-webkit-scrollbar{display:none}.vl-tabs button{flex:none}.vl-bar span{margin-right:0}}
+  @media(prefers-reduced-motion:reduce){.vl-stage img{transition:none}}
+  .big-extra-item.big-extra-hl{border:1.5px solid rgba(233,182,79,.6);background:rgba(233,182,79,.08)}
+  .big-extra-item s{color:var(--dk-muted);text-decoration-color:var(--lr-gold)}
+  .vl-ints{max-width:1080px;margin:56px auto 0;padding:clamp(22px,3vw,36px);border-radius:24px;text-align:left;
+    background:var(--dk-card);border:1px solid var(--dk-brd)}
+  .vl-ints h3{font-size:clamp(22px,2.4vw,30px);color:#fff;text-align:center;margin:0}
+  .vl-ints>p{text-align:center;color:var(--dk-muted);font-size:15px;max-width:620px;margin:8px auto 24px}
+  .vl-int-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 26px}
+  .vl-int-g small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lr-gold-light);margin-bottom:10px}
+  .vl-int-g>div{display:flex;flex-wrap:wrap;gap:8px}
+  .vl-int{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;font-size:13.5px;font-weight:700;
+    color:var(--dk-text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .vl-int i{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:999px;font-style:normal;font-size:10.5px;font-weight:800;
+    color:#fff;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+  @media(max-width:520px){.vl-int-grid{grid-template-columns:1fr}}
+
+
+  @media(max-width:900px){.lb-left .c-name{padding-right:84px}}
+  .lb-right{display:flex;flex-direction:column;padding-left:clamp(0px,3vw,40px);border-left:1px solid rgba(233,182,79,.22)}
+  @media(max-width:900px){.lb-card{grid-template-columns:1fr}.lb-right{padding-left:0;border-left:0;padding-top:24px;border-top:1px solid rgba(233,182,79,.22)}}
+
+  .lb-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .lb-tabs button{-webkit-appearance:none;appearance:none;border:0;background:none;font:inherit;cursor:pointer;
+    padding:10px 6px 9px;border-radius:12px;color:#aeb6c2;display:flex;flex-direction:column;align-items:center;gap:3px;
+    transition:background .25s,color .25s,box-shadow .25s}
+  .lb-tabs button b{font-size:14px;font-weight:800;line-height:1.2}
+  .lb-tabs button small{font-size:11.5px;font-weight:700;opacity:.85;white-space:nowrap}
+  .lb-tabs button[aria-pressed="true"]{color:#fff;background:linear-gradient(120deg,rgba(255,122,74,.22),rgba(233,182,79,.18));
+    box-shadow:inset 0 0 0 1px rgba(233,182,79,.55)}
+  .lb-tabs button:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+  .lb-badge{padding:2px 7px 1px;border-radius:999px;background:rgba(233,182,79,.18);color:#f6d47c;opacity:1!important}
+
+  .lb-price{text-align:center;margin:22px 0 4px;min-height:90px}
+  .lb-was{display:block;min-height:20px;font-size:15px;font-weight:700;color:var(--dk-muted);
+    text-decoration-color:var(--lr-gold);text-decoration-thickness:2px}
+  .lb-price .c-price{margin:2px 0 4px}
+  .lb-price .c-price em{font-style:normal;font-family:"Manrope",sans-serif;font-size:.32em;font-weight:700;
+    color:var(--dk-muted);margin-left:6px;-webkit-text-fill-color:var(--dk-muted)}
+  .lb-price .c-eur{margin:0 0 6px}
+  .lb-plan{font-size:14px;font-weight:700;color:var(--dk-text)}
+  .lb-plan b{color:var(--lr-gold-light)}
+  .lb-hint{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--dk-muted)}
+  .lb-pop{animation:lb-pop .7s cubic-bezier(.34,1.4,.64,1)}
+  @keyframes lb-pop{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+  .lb-voucher{margin-top:18px;padding:16px 16px 14px;border-radius:16px;border:1.5px dashed rgba(233,182,79,.5);
+    background:rgba(233,182,79,.06);transition:border-color .3s,background .3s,box-shadow .3s}
+  .lb-voucher.on{border-style:solid;border-color:rgba(233,182,79,.85);background:rgba(233,182,79,.12);box-shadow:0 10px 36px rgba(233,182,79,.18)}
+  .lb-v-head{display:flex;align-items:center;gap:8px;color:#fff;font-size:15px}
+  .lb-v-head .ico{width:18px;height:18px;color:var(--lr-gold-light)}
+  .lb-voucher p{font-size:13.5px;line-height:1.55;color:var(--dk-muted);margin:6px 0 10px}
+  .lb-voucher p b{color:var(--dk-text)}
+  .lb-v-math{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;
+    font-family:"League Spartan",sans-serif;font-weight:800}
+  .lb-v-math>span{font-size:16px;color:var(--dk-muted);text-decoration:line-through;text-decoration-color:rgba(233,182,79,.6)}
+  .lb-v-math i{font-style:normal;font-size:15px;color:#1a1206;background:var(--c-gold-grad);border-radius:8px;padding:4px 8px 2px}
+  .lb-v-math b{font-size:24px;background:linear-gradient(120deg,#ff8a5c,#e9b64f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lb-v-btn{-webkit-appearance:none;appearance:none;width:100%;border:1.5px solid rgba(233,182,79,.7);background:transparent;
+    color:#f6d47c;font:inherit;font-weight:800;font-size:14.5px;padding:11px 14px;border-radius:11px;cursor:pointer;
+    display:flex;justify-content:center;gap:8px;transition:background .25s,color .25s,transform .2s}
+  .lb-v-btn:hover{background:rgba(233,182,79,.12);transform:translateY(-1px)}
+  .lb-v-btn[aria-pressed="true"]{background:var(--c-gold-grad);color:#1a1206;border-color:transparent}
+  .lb-v-btn:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+
+  .lb-sum{margin:18px 0 0;display:grid;gap:6px;font-size:14px}
+  .lb-sum>div{display:flex;justify-content:space-between;gap:12px;color:var(--dk-muted)}
+  .lb-sum>div[hidden]{display:none}
+  .lb-sum dt,.lb-sum dd{margin:0}
+  .lb-sum dd{font-weight:700;color:var(--dk-text);white-space:nowrap}
+  .lb-sum dd.neg{color:#f6d47c}
+  .lb-sum .tot{padding-top:8px;margin-top:4px;border-top:1px solid var(--dk-brd);font-size:16px;color:#fff;font-weight:800}
+  .lb-sum .tot dd{color:#fff;font-weight:800}
+  .lb-x{color:var(--lr-gold-light)}
+  .lb-v-math .lb-x{color:#1a1206}
+  .lb-save{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:#f6d47c}
+  .lb-save[hidden]{display:none}
+  .lb-right .btn{margin-top:18px;width:100%}
+  .lb-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+  .lb-xswitch{display:inline-flex;gap:2px;padding:2px;border-radius:8px;border:1px solid rgba(246,212,124,.4);vertical-align:middle}
+  .lb-xswitch button{-webkit-appearance:none;appearance:none;border:0;background:none;font:inherit;font-size:12.5px;font-weight:800;
+    color:var(--dk-muted);padding:4px 9px;border-radius:6px;cursor:pointer}
+  .lb-xswitch button.on{background:#f6d47c;color:#1a0d06}
+  @media(prefers-reduced-motion:reduce){.lb-pop{animation:none}}
+
+  /* draft 10. 11. 2026: varianta Up-Grade / Launch Boost + přepínač platby kupuju hned / splátky + výsledek a řádky jen pro jednu variantu */
+  .lb-tabs.lb-tabs-2{grid-template-columns:1fr 1fr}
+  .lb-card:not(.is-master) .only-lb,.lb-card.is-master .only-ug{display:none}
+  .lb-result{margin:16px 0 4px;padding:16px 18px;border-radius:16px;border:1px solid rgba(233,182,79,.45);background:rgba(233,182,79,.07)}
+  .lb-result small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f6d47c;margin-bottom:6px}
+  .lb-result p{font-size:14.5px;line-height:1.6;color:var(--dk-text);margin:0}
+  .lb-result p b{color:#fff}
+  .lb-v-math b small{font-size:13px}
+  .lb-proto{margin-top:18px;padding:16px 18px 6px;border-radius:16px;border:1px dashed rgba(233,182,79,.45);transition:opacity .4s,border-color .4s,background .4s}
+  .lb-card:not(.is-master) .lb-proto{opacity:.5}
+  .lb-card.is-master .lb-proto{border-style:solid;border-color:rgba(233,182,79,.7);background:rgba(233,182,79,.07)}
+  .lb-proto-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#fff;font-size:15px;margin-bottom:8px}
+  .lb-proto-h>.ico{width:18px;height:18px;color:#f6d47c}
+  .lb-proto-h span{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#f6d47c}
+  .lb-proto-h span .ico{width:14px;height:14px}
+  .lb-tabs.lb-tabs-2 button b{font-size:15.5px}
+  .lb-paysw{display:flex;justify-content:center;gap:4px;margin:10px auto 0;padding:3px;border-radius:12px;width:max-content;max-width:100%;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .lb-paysw button{-webkit-appearance:none;appearance:none;border:0;background:none;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;color:#aeb6c2;transition:background .25s,color .25s}
+  .lb-paysw button[aria-pressed="true"]{color:#1a1206;background:var(--c-gold-grad)}
+  .lb-paysw button[aria-pressed="true"] .lb-badge{background:rgba(26,18,6,.15);color:#1a1206}
+  .lb-paysw button:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+  .lb-paysw .lb-badge{font-size:11px}
+
+  /* Co v Up-Grade dostáváš — rozbalovací karty (převzato z /cenik-upgrade) */
   .xc-group{margin-top:44px;text-align:left;position:relative}
   .xc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--dk-brd)}
   .xc-head b{font-family:"League Spartan",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--lr-gold-light)}
@@ -561,7 +850,7 @@
   .xc-body p a{color:var(--lr-gold-light)}
   @media(max-width:767px){
     .xcards{height:auto;min-height:0}
-    .xcards[data-n="5"]{height:680px}.xcards[data-n="4"]{height:600px}
+    .xcards[data-n="5"]{height:680px}.xcards[data-n="4"]{height:600px}.xcards[data-n="3"]{height:540px}
     .xc-vt{writing-mode:horizontal-tb;transform:translateY(50%);left:20px;right:70px;bottom:50%;max-height:none;font-size:13px}
     .xc-num{font-size:30px;top:50%;transform:translateY(-50%)}
     .xcard[data-active="true"] .xc-num{top:14px;transform:none}
@@ -569,19 +858,19 @@
   }
   @media(prefers-reduced-motion:reduce){.xcards,.xcard img,.xc-body>*{transition:none}}
 
-  /* aplikace Velín */
-  .velin-grid{grid-template-columns:repeat(4,1fr)}
-  @media(max-width:1080px){.velin-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.velin-grid{grid-template-columns:1fr}}
-  .velin-price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left;position:relative}
-  @media(max-width:900px){.velin-price{grid-template-columns:1fr}}
-
-  /* poznámky k draftu — před publikací smazat */
-  .draft-notes{max-width:920px;margin:40px auto 0;padding:20px 24px;border-radius:16px;position:relative;
-    border:1.5px dashed #f6d47c;background:rgba(246,212,124,.06);color:var(--dk-text);font-size:14px;line-height:1.6}
-  .draft-notes>b{display:block;color:#f6d47c;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-  .draft-notes ul{margin:0;padding-left:18px;display:grid;gap:6px}
-  .draft-notes li b{color:#fff}
+  /* cenová kotva nad kalkulačkou + „ochutnej diagnózu“ (12. 11. 2026) */
+  .price-anchor{display:flex;gap:16px;align-items:center;max-width:760px;margin:26px auto 0;padding:16px 22px;text-align:left;
+    border-radius:18px;border:1px dashed rgba(233,182,79,.5);background:rgba(233,182,79,.05)}
+  .price-anchor p{margin:0;font-size:14.5px;line-height:1.6;color:var(--dk-muted)}
+  .price-anchor p b{color:#fff}
+  .pa-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#f6d47c;
+    background:rgba(233,182,79,.12);border:1px solid rgba(233,182,79,.4)}
+  .pa-ico .ico{width:22px;height:22px}
+  .entry-try{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(233,182,79,.25)}
+  .entry-try p{flex:1;min-width:220px;margin:0;font-size:14.5px;line-height:1.55;color:var(--dk-muted)}
+  .entry-try p b{color:#fff}
+  .entry-try .btn{flex:none}
+  @media(max-width:560px){.price-anchor{flex-direction:column;text-align:center}.entry-try .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -608,6 +897,7 @@
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
     <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
     <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-toolbox" viewBox="0 0 24 24"><path d="M10 15h4"/><path d="M4 11h16"/><path d="M12 7V4a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/><path d="M16 7V4a1 1 0 0 0-1-1h-2"/><rect x="2" y="7" width="20" height="14" rx="2"/></symbol>
     <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
     <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
@@ -621,20 +911,20 @@
 
 <div id="siteNav"></div>
 
-<!-- ======================= HERO + KOTVA HODNOTY ======================= -->
+<!-- ======================= HERO — RESTART → UP-GRADE (scroll morph z /cenik-upgrade) ======================= -->
 <div class="hero-pin">
 <section class="hero-up">
   <div class="wrap">
-    <span class="lr-kicker">Pokračování pro absolventy</span>
+    <span class="lr-kicker">Půlroční program · pokračování po Restartu</span>
     <h1 class="display">Leadership <span class="morph-word" id="morphWord"><span class="w-restart lr-grad-text">Restart</span><span class="w-upgrade lr-grad-text">Up-Grade</span></span></h1>
 
     <div class="sub-stack">
       <p class="h-sub sub-a" style="font-size:clamp(16px,1.6vw,19px);max-width:640px;margin:0 auto">
       Restart je splněný — teď je čas <b>růst</b>:
       disciplína, pozornost a jasný cíl a vize.</p>
-      <p class="h-sub sub-b" style="font-size:clamp(16px,1.6vw,19px);max-width:680px;margin:0 auto">
-      Pojďme <b>škálovat</b> a zažehnout tvé podnikání — naplno, se zisky,
-      které se násobí, a svobodou, kterou ti dá <b>recurring business</b>.</p>
+      <p class="h-sub sub-b" style="font-size:clamp(16px,1.6vw,19px);max-width:700px;margin:0 auto">
+      Půl roku, jeden cíl: <b>4× tvůj byznys</b>. Marketing, automatizace a zefektivnění všeho, co dnes brzdí tvůj zisk.
+      A když chceš zrychlit, <b>Launch Boost</b> — nastavíme to spolu a dotáhneme do výsledku.</p>
     </div>
 
     <div class="hero-stage">
@@ -656,100 +946,139 @@
         </div>
       </div>
 
-      <!-- stav B: Up-Grade (gp=1) — vysněný výsledek -->
+      <!-- stav B: Up-Grade (gp=1) -->
       <div class="stage stage-upgrade">
         <div class="anchor-band">
           <div class="lr-card anchor-card">
-            <small><svg class="ico"><use href="#i-rocket"/></svg>Plný potenciál</small>
-            <b>Tvoř naplno</b>
-            <span>dej plný potenciál tomu, co tvoříš — a doručuj to efektivně</span>
+            <small><svg class="ico"><use href="#i-target"/></svg>Náš společný cíl</small>
+            <b>4× byznys</b>
+            <span>marketing × automatizace × zefektivnění = vyšší zisk</span>
           </div>
           <div class="lr-card anchor-card anchor-hero">
-            <small>Vysněný výsledek</small>
-            <b class="lr-grad-text">4× zisky</b>
-            <span>znásob své zisky s recurring businessem, který roste s tebou</span>
+            <small>Garance návratnosti</small>
+            <b class="lr-grad-text">1 : 3</b>
+            <span>v Launch Boostu — jinak další měsíce zdarma</span>
           </div>
           <div class="lr-card anchor-card">
-            <small><svg class="ico"><use href="#i-feather"/></svg>Svoboda</small>
-            <b>Žij svobodně</b>
-            <span>opravdová podnikatelská svoboda — příjem se opakuje, i když zrovna nepracuješ</span>
+            <small><svg class="ico"><use href="#i-calendar"/></svg>Pro absolventy Restartu</small>
+            <b>od 5 450 Kč</b>
+            <span>měsíčně · se zálohou z Restartu ×4</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="hero-cta" style="text-align:center;margin-top:28px">
-      <a class="btn btn-lr" data-cta-pos="upgrade_hero" href="/up-great-dotaznik">Chci informační schůzku</a>
-      <p class="h-sub" style="font-size:13px;margin:12px auto 0;max-width:520px;opacity:.8">Krátký dotazník (2 min) → výběr termínu → nezávazná schůzka o tvém byznysu.</p>
+      <a class="btn btn-lr" data-cta-pos="lb_hero" href="#obsah">Co v programu dostanu</a>
+      <p class="h-sub" style="font-size:13px;margin:12px auto 0;max-width:520px;opacity:.8">Nebo rovnou <a href="/up-great-dotaznik" style="color:var(--lr-gold-light);font-weight:700">krátký dotazník (2 min)</a> → nezávazná schůzka o tvém byznysu.</p>
     </div>
-
   </div>
 </section>
 <div class="hero-spacer" aria-hidden="true"></div>
 </div>
 
-<!-- ======================= JAK TĚ TAM DOSTANEME — SYSTÉM ======================= -->
+<!-- ======================= TŘI PÁKY + PRŮBĚH ======================= -->
 <section class="section sec-dark sec-tint-warm">
   <div class="wrap" style="text-align:center">
-    <span class="lr-kicker">Jak tě tam dostaneme</span>
-    <h2 class="display h-section">Systém, který tě tam <span class="lr-grad-text">dostane</span></h2>
-    <p class="h-sub" style="margin:0 auto;max-width:680px">Žádná magie — <b>akviziční systém,
-    automatizace a škálovací procesy a postupy</b>, které tě dostanou
-    na 3- až 6násobek tvého businessu.</p>
+    <span class="lr-kicker">Jak tvůj byznys znásobíme</span>
+    <h2 class="display h-section">Tři páky, jeden <span class="lr-grad-text">balíček</span></h2>
+    <p class="h-sub" style="margin:0 auto;max-width:680px">Růst nedělá jedna věc. Dělá ho <b>systém</b> —
+    proto už neprodáváme kousky, ale celé řešení od první reklamy po vyšší zisk.</p>
+
+    <div class="lb-formula reveal" aria-label="Marketing krát automatizace krát zefektivnění rovná se čtyřikrát byznys">
+      <span>Marketing</span><i>×</i><span>Automatizace</span><i>×</i><span>Zefektivnění</span><i>=</i><b class="lr-grad-text">4× byznys</b>
+    </div>
+
     <div class="obsah-grid">
       <div class="lr-card ob-card o-warm reveal">
         <div class="ob-ico"><svg class="ico"><use href="#i-magnet"/></svg></div>
-        <span class="ob-tag">Akvizice</span>
-        <h3 class="display">Akviziční systém</h3>
-        <p>Předvídatelný přísun poptávek — <b>víš, odkud přijde další klient</b>,
-        místo čekání na doporučení.</p>
+        <span class="ob-tag">Páka 1</span>
+        <h3 class="display">Marketing</h3>
+        <p>Akviziční systém, který přivádí <b>platící zákazníky předvídatelně</b> — nabídka, funnel,
+        reklama a obsah, který prodává.</p>
       </div>
       <div class="lr-card ob-card reveal">
         <div class="ob-ico"><svg class="ico"><use href="#i-settings"/></svg></div>
-        <span class="ob-tag">Automatizace</span>
+        <span class="ob-tag">Páka 2</span>
         <h3 class="display">Automatizace</h3>
-        <p>Rutina jede sama — <b>systémy pracují za tebe</b> a ty řešíš jen to,
-        co byznys posouvá.</p>
+        <p>Follow-up, kvalifikace, rezervace, fakturace i reporty <b>běží samy ve Velínu</b> —
+        ty řešíš jen to, co byznys posouvá.</p>
       </div>
       <div class="lr-card ob-card o-warm reveal">
         <div class="ob-ico"><svg class="ico"><use href="#i-trend"/></svg></div>
-        <span class="ob-tag">Škálování</span>
-        <h3 class="display">Škálovací procesy a postupy</h3>
-        <p>Kroky, které růst <b>udrží a znásobí</b> — od nabídky přes ceny
-        po delegování.</p>
+        <span class="ob-tag">Páka 3</span>
+        <h3 class="display">Zefektivnění</h3>
+        <p>Prodej, ceny, procesy a delegování nastavené tak, aby z každé koruny v reklamě
+        <b>zůstalo víc zisku</b>.</p>
       </div>
+    </div>
+
+    <div class="lb-phases reveal">
+      <div class="lb-phase"><i>1</i><b>Postavíme</b><span>strategie, nabídka, ekonomika kampaně, funnel a Velín</span></div>
+      <div class="lb-phase"><i>2</i><b>Spustíme</b><span>reklama, automatizace a prodejní proces — do 3 měsíců běží</span></div>
+      <div class="lb-phase"><i>3</i><b>Znásobíme</b><span>optimalizace na 1 : 3 a výš, procesy a delegování pro vyšší zisk</span></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= OBSAH — CO ČLENSTVÍ OBSAHUJE (LP: velké bloky) ======================= -->
-<section class="section sec-dark sec-tint-blue">
+<!-- ======================= OBSAH — CO V PROGRAMU DOSTÁVÁŠ (převzato z /cenik-upgrade, 10. 11. 2026) ======================= -->
+<section class="section sec-dark sec-tint-blue" id="obsah">
   <div class="wrap" style="text-align:center">
-    <span class="lr-kicker">Obsah</span>
+    <span class="lr-kicker">Obsah programu</span>
     <h2 class="display h-section">Co v Up-Grade <span class="lr-grad-text">dostáváš</span></h2>
     <p class="h-sub" style="margin:0 auto;max-width:680px">Nejde jen o coaching ani jen o marketing.
     Propojujeme <b>mentoring, komunitu podnikatelů, skupinové hovory, vzdělávání, marketingové postupy
     a šablony, software i praktickou implementaci</b> — na podnikání už nejsi sám.</p>
 
     <div class="xc-group">
-      <div class="xc-head"><b>Postupy a nástroje</b><span>co tě naučíme a čím systém postavíš</span></div>
+      <div class="xc-head"><b>Dva protokoly na spuštění</b><span>dva konkrétní funnely a šablony — nejdřív první klienti, pak velký trh</span></div>
       <ul class="xcards" data-xcards>
         <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-onboarding.jpg" alt="Kompas v ruce" loading="lazy">
+          <img src="assets/img/symf/symf-podpora.jpg" alt="Kontakty v telefonu a počítači" loading="lazy">
           <div class="xc-shade"></div>
           <span class="xc-num">01</span>
-          <span class="xc-vt">Marketingový funnel</span>
+          <span class="xc-vt">Ohřáté publikum</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-route"/></svg></span>
-            <span class="xc-tag">Postup</span>
-            <h3 class="display">Marketingový funnel krok za krokem</h3>
-            <p>Konkrétní postup pro nasazení <b>marketingového funnelu</b>, který má <b>100% úspěšnost už od 2 dnů od spuštění</b>. Žádná teorie — přesné kroky v přesném pořadí, od první reklamy po první poptávku.</p>
+            <span class="xc-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
+            <span class="xc-tag">Protokol 1 · Launch Boost</span>
+            <h3 class="display">Funnel na ohřáté publikum — první klienti co nejrychleji</h3>
+            <p>Lidé, kteří tě už znají — sledující, kontakty, bývalí klienti a zájemci. <b>Přesný postup a šablony</b>, jak z nich udělat <b>první platící klienty v řádu dnů</b>, ne měsíců.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
-          <img src="assets/img/gold-graph.webp" alt="Zlatý rostoucí graf" loading="lazy">
+          <img src="assets/img/hero-brand-wave.webp" alt="Široká vlna barev" loading="lazy">
           <div class="xc-shade"></div>
           <span class="xc-num">02</span>
+          <span class="xc-vt">Studené publikum</span>
+          <article class="xc-body">
+            <span class="xc-ico"><svg class="ico"><use href="#i-trend"/></svg></span>
+            <span class="xc-tag">Protokol 2 · Launch Boost</span>
+            <h3 class="display">Funnel na studené publikum — mnohem větší trh</h3>
+            <p>Dlouhodobý systém pro lidi, kteří tě ještě neznají. Cílíš na <b>mnohonásobně větší kapacitu trhu</b> — tam, <b>kam se většina podnikatelů neumí dostat</b>. Reklama, která přivádí nové zákazníky stabilně.</p>
+          </article>
+        </li>
+        <li class="xcard" tabindex="0">
+          <img src="assets/img/symf/symf-onboarding.jpg" alt="Kompas v ruce" loading="lazy">
+          <div class="xc-shade"></div>
+          <span class="xc-num">03</span>
+          <span class="xc-vt">Šablony na spuštění</span>
+          <article class="xc-body">
+            <span class="xc-ico"><svg class="ico"><use href="#i-route"/></svg></span>
+            <span class="xc-tag">Šablony</span>
+            <h3 class="display">Šablony na spuštění krok za krokem</h3>
+            <p>Reklamy, stránky, dotazníky i follow-up e-maily pro oba funnely — <b>přesné kroky v přesném pořadí</b>, od první reklamy po první poptávku. V Launch Boostu je se mnou <b>nastavíš přímo ve Velínu</b>.</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <div class="xc-group">
+      <div class="xc-head"><b>Postupy a nástroje</b><span>čím systém postavíš a co ti ušetří čas</span></div>
+      <ul class="xcards" data-xcards>
+        <li class="xcard" tabindex="0">
+          <img src="assets/img/gold-graph.webp" alt="Zlatý rostoucí graf" loading="lazy">
+          <div class="xc-shade"></div>
+          <span class="xc-num">04</span>
           <span class="xc-vt">Šablony 4× zisk</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-template"/></svg></span>
@@ -761,37 +1090,25 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/marble-face.webp" alt="Mramorové oko" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">03</span>
-          <span class="xc-vt">Web s AI agenty</span>
+          <span class="xc-num">05</span>
+          <span class="xc-vt">AI agenti</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
             <span class="xc-tag">AI agenti</span>
-            <h3 class="display">Stylový web se srdcem tvé firmy</h3>
-            <p>AI agenti, kteří za tebe <b>postaví web</b> — s designem, tónem a příběhem, jako bys ho <b>navrhoval sám</b>. Ty dodáš vizi, oni ji přetaví do stránek.</p>
-          </article>
-        </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-reflexe.jpg" alt="Aplikace v telefonu" loading="lazy">
-          <div class="xc-shade"></div>
-          <span class="xc-num">04</span>
-          <span class="xc-vt">36 hodin ušetřených</span>
-          <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
-            <span class="xc-tag">AI agenti</span>
-            <h3 class="display">Přes 36 hodin práce ušetřených</h3>
-            <p>Agenti, kteří ti ušetří <b>36+ hodin ruční práce</b> — nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému. Rutina jede sama, ty děláš jen to, co byznys posouvá.</p>
+            <h3 class="display">Web s AI agenty a 36+ hodin ušetřených</h3>
+            <p>AI agenti, kteří za tebe <b>postaví stylový web</b> se srdcem tvé firmy — a ušetří ti <b>36+ hodin ruční práce</b> nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
           <img src="assets/img/symf/symf-materialy.jpg" alt="Přehledy na obrazovkách" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">05</span>
+          <span class="xc-num">06</span>
           <span class="xc-vt">Aplikace Velín</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-chart"/></svg></span>
             <span class="xc-tag">Software</span>
             <h3 class="display">Aplikace Velín — ušetří 2 000+ Kč měsíčně</h3>
-            <p>CRM, dotazníky, rezervace, e-maily, stránky, fakturace i přehledy na jednom místě — <b>v ceně členství</b>. Vč. Interaktivního Remind Systému. <a href="#velin">Více o Velínu ↓</a></p>
+            <p>CRM, dotazníky, rezervace, e-maily, stránky, fakturace i přehledy na jednom místě — <b>v ceně programu</b> (základní funkce), v Launch Boostu i bonusové funkce. <a href="#velin">Více o Velínu ↓</a></p>
           </article>
         </li>
       </ul>
@@ -803,7 +1120,7 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/denis.webp" alt="Denis Novotný" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">06</span>
+          <span class="xc-num">07</span>
           <span class="xc-vt">Mentoring 1 : 1</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-compass"/></svg></span>
@@ -815,37 +1132,25 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/symf/symf-status.jpg" alt="Skupinový online hovor" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">07</span>
+          <span class="xc-num">08</span>
           <span class="xc-vt">Skupinové hovory</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-target"/></svg></span>
+            <span class="xc-ico"><svg class="ico"><use href="#i-users"/></svg></span>
             <span class="xc-tag">Skupina</span>
-            <h3 class="display">Skupinové strategické hovory</h3>
+            <h3 class="display">Skupinové hovory a komunita</h3>
             <p>Pravidelné <b>strategické hovory</b> pro <b>implementaci celého systému</b> — vyhodnotíme, kde jsi, odblokujeme, co drhne, a nastavíme další kroky. Plus komunita podnikatelů, se kterými sdílíš cestu.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
           <img src="assets/img/welcome-box.webp" alt="Zlatě zářící krabice" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">08</span>
-          <span class="xc-vt">Vstupní balíček</span>
-          <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-package"/></svg></span>
-            <span class="xc-tag">Start</span>
-            <h3 class="display">Vstupní balíček pro implementaci</h3>
-            <p>Všechno, co potřebuješ, abys systém <b>rozjel hned první týden</b> — ne až „někdy".</p>
-          </article>
-        </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/bg-consistency.webp" alt="Trénink za úsvitu" loading="lazy">
-          <div class="xc-shade"></div>
           <span class="xc-num">09</span>
-          <span class="xc-vt">Akce až −50 %</span>
+          <span class="xc-vt">Start a výhody</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-gift"/></svg></span>
-            <span class="xc-tag">Výhody</span>
-            <h3 class="display">Osobní akce se slevou až 50 %</h3>
-            <p>Retreaty, workshopy a živé akce za zvýhodněnou cenu — <b>Basic 20 %, Grow 30 %, Mastery 50 %</b>.</p>
+            <span class="xc-tag">Start a výhody</span>
+            <h3 class="display">Vstupní balíček a akce až −50 %</h3>
+            <p>Všechno, abys systém <b>rozjel hned první týden</b>. A retreaty, workshopy a živé akce za zvýhodněnou cenu — <b>Standard −30 %, Launch Boost −50 %</b>.</p>
           </article>
         </li>
       </ul>
@@ -853,212 +1158,33 @@
   </div>
 </section>
 
-<!-- ======================= VSTUP — NEJDŘÍV DIAGNÓZA ======================= -->
-<section class="section sec-dark">
-  <div class="wrap" style="text-align:center">
-    <span class="lr-kicker">Vstup do Up-Grade</span>
-    <h2 class="display h-section">Nejdřív <span class="lr-grad-text">diagnóza</span>, pak doporučení</h2>
-    <p class="h-sub" style="margin:0 auto;max-width:680px">Nechceme, abys vybíral podle tabulky.
-    Na úvodní konzultaci zjistíme, <b>kde právě jsi, jaký je tvůj hlavní podnikatelský problém
-    a jak intenzivní pomoc skutečně potřebuješ</b> — a teprve potom doporučíme úroveň.</p>
-
-    <div class="entry-box reveal">
-      <div class="entry-price">
-        <small>Vstupní platba</small>
-        <b class="lr-grad-text">3 000 Kč</b>
-        <span>≈ 120 € · jednorázově</span>
-      </div>
-      <ol class="entry-steps">
-        <li><i>1</i><div><b>Onboarding lekce</b><span>Jak Up-Grade funguje a jak z něj vytěžit maximum.</span></div></li>
-        <li><i>2</i><div><b>Vstupní dotazník</b><span>Tvoje čísla, nabídka, akvizice a cíle.</span></div></li>
-        <li><i>3</i><div><b>Příprava</b><span>Projdeme podklady ještě před společným hovorem.</span></div></li>
-        <li><i>4</i><div><b>Strategická úvodní konzultace</b><span>Diagnóza + doporučení úrovně, která ti dá největší páku.</span></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= CENOVÉ KARTY ======================= -->
-<section class="section sec-dark cenik-sec">
-  <div class="wrap">
-    <div style="text-align:center;position:relative">
-      <span class="lr-kicker">Členství</span>
-      <h2 class="display h-section" style="color:#fff">Tři úrovně <span class="lr-grad-text">Up-Grade</span></h2>
-      <p class="h-sub" style="margin:0 auto;max-width:700px">Čím vyšší úroveň, tím víc individuální podpory,
-      rychlejší implementace a větší zapojení našeho týmu. <b>Mezi úrovněmi můžeš přecházet</b> podle toho,
-      co zrovna potřebuješ — nemusíš pokaždé kupovat nový program.</p>
-    </div>
-
-    <div class="cenik-group-h"><b>Členství</b><span>měsíčně · implementuješ ty, my tě vedeme</span></div>
-    <div class="cenik cenik-3">
-
-      <!-- BASIC (modrá) -->
-      <div class="lr-card cena-card v-basic reveal">
-        <div class="c-name">Basic</div>
-        <div class="c-tag">Udržovací / komunitní úroveň</div>
-        <div class="c-motto">Zůstaň v prostředí.</div>
-        <div class="c-price">3 000<small>Kč</small> <span class="c-per">/ měsíc</span></div>
-        <div class="c-eur">≈ 120 € měsíčně</div>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-users"/></svg><span><b>Komunita Leadership Up-Grade</b> — kontakt a inspirace od dalších podnikatelů</span></li>
-          <li><svg class="ico"><use href="#i-target"/></svg><span><b>Skupinové hovory</b> — průběžně konzultuješ směr ve skupině</span></li>
-          <li><svg class="ico"><use href="#i-template"/></svg><span><b>Vzdělávací obsah</b> — pochopíš, jak funguje akvizice a co budeš pro marketing potřebovat</span></li>
-          <li><svg class="ico"><use href="#i-compass"/></svg><span><b>Strategická revize 1× za 3 měsíce</b> — 30–45min individuální konzultace</span></li>
-          <li class="perk"><svg class="ico"><use href="#i-ticket"/></svg>20% sleva na osobní akce</li>
-        </ul>
-        <div class="c-note"><b>Není to implementační program.</b> Revize hlídá tvůj směr — a jestli už
-        nepotřebuješ víc (Grow, Mastery nebo Launch Boost).</div>
-        <a class="btn btn-basic" data-cta-pos="upgrade_basic" href="/up-great-dotaznik">Chci Basic</a>
-        <span class="c-pop"><i></i>„Nechci být na podnikání sám a chci si držet směr.“</span>
-      </div>
-
-      <!-- GROW (oranžová) -->
-      <div class="lr-card cena-card v-standard reveal">
-        <div class="c-rib-clip"><div class="c-ribbon">Hlavní program</div></div>
-        <div class="c-name">Grow</div>
-        <div class="c-tag">Aktivní růst s pravidelným vedením</div>
-        <div class="c-motto">Buduj a rosti.</div>
-        <div class="c-price p-standard">5 450<small>Kč</small> <span class="c-per">/ měsíc</span></div>
-        <div class="c-eur">≈ 218 € měsíčně</div>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-compass"/></svg><span><b>1× měsíčně individuální coaching / mentoring</b></span></li>
-          <li><svg class="ico"><use href="#i-users"/></svg><span><b>Skupinové hovory</b> + komunita Up-Grade</span></li>
-          <li><svg class="ico"><use href="#i-template"/></svg><span><b>Vzdělávací sekce</b> — marketingové návody, postupy, prompty a šablony</span></li>
-          <li><svg class="ico"><use href="#i-monitor"/></svg><span><b>Marketingový software</b> v ceně členství</span></li>
-          <li><svg class="ico"><use href="#i-route"/></svg><span><b>Pomoc s tvou strategií</b> — nabídka, positioning, akvizice, funnel, reklama, obsah, obchod</span></li>
-          <li class="perk"><svg class="ico"><use href="#i-ticket"/></svg>30% sleva na osobní akce</li>
-        </ul>
-        <div class="c-note"><b>Implementuješ ty, my tě vedeme.</b> Neděláme marketing za tebe —
-        naučíme tě nástroje a postupy, podle kterých dlouhodobě rosteš.</div>
-        <a class="btn btn-standard" data-cta-pos="upgrade_grow" href="/up-great-dotaznik">Chci Grow</a>
-        <span class="c-pop"><i></i>„Chci aktivně růst a potřebuji pravidelné vedení.“</span>
-      </div>
-
-      <!-- MASTERY (zlatá) -->
-      <div class="lr-card cena-card v-gold reveal">
-        <div class="c-name">Mastery</div>
-        <div class="c-tag">Intenzivní mentoring a optimalizace</div>
-        <div class="c-motto">Zrychli a optimalizuj.</div>
-        <div class="c-price p-gold">8 800<small>Kč</small> <span class="c-per">/ měsíc</span></div>
-        <div class="c-eur">≈ 352 € měsíčně</div>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-target"/></svg><span><b>2× měsíčně individuální konzultace</b></span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Kontrola tvé práce</b> — nabídka, texty, funnel, koncept kampaně, obsah: konkrétní připomínky a vedení k lepší verzi</span></li>
-          <li><svg class="ico"><use href="#i-trend"/></svg><span><b>Pravidelná optimalizace strategie</b> a intenzivnější zpětná vazba</span></li>
-          <li><svg class="ico"><use href="#i-users"/></svg><span>Všechny skupinové hovory + komunita</span></li>
-          <li><svg class="ico"><use href="#i-template"/></svg><span>Vzdělávací sekce, software, šablony, postupy a prompty</span></li>
-          <li class="perk"><svg class="ico"><use href="#i-ticket"/></svg>50% sleva na osobní akce — natrvalo, jakmile Mastery absolvuješ</li>
-        </ul>
-        <div class="c-note"><b>„Děláš to ty, ale máš velmi intenzivní vedení</b> někoho, kdo hlídá kvalitu
-        a dotáhne tě k výsledku.“ Opakováním a optimalizací získáš mistrovství ve vlastním byznysu.</div>
-        <a class="btn btn-gold" data-cta-pos="upgrade_mastery" href="/up-great-dotaznik">Chci Mastery</a>
-        <span class="c-pop"><i></i>„Chci intenzivní podporu a kontrolu své práce.“</span>
-      </div>
-    </div>
-
-    <div class="cenik-group-h"><b>Implementace</b><span>když nechceš jen vedení, ale postavit a spustit systém — detail na stránce Implementace</span></div>
-    <div class="cenik cenik-2">
-
-      <!-- LAUNCH BOOST — zjednodušeně, detail na /cenik-implementace -->
-      <div class="lr-card cena-card v-launch reveal">
-        <div class="c-rib-clip"><div class="c-ribbon r-launch">3 měsíce</div></div>
-        <div class="c-name">Launch Boost</div>
-        <div class="c-tag">3měsíční implementační program</div>
-        <div class="c-motto">Postavme a spusťme systém společně.</div>
-        <div class="c-price p-launch">45 000<small>Kč</small></div>
-        <div class="c-eur">≈ 1 800 € jednorázově · nebo 3× 16 000 Kč</div>
-        <ul class="c-list c-list-top">
-          <li class="gift"><svg class="ico"><use href="#i-rocket"/></svg>Funkční akviziční systém spuštěný do 3 měsíců</li>
-        </ul>
-        <p class="c-purpose">Pro ty, kdo chtějí systém postavit spolu s námi, naučit se ho řídit a mít předvídatelný přísun platících zákazníků.</p>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-wrench"/></svg><span><b>Stavíme společně</b> — ty připravíš základ, klíčové části dotáhneme my</span></li>
-          <li><svg class="ico"><use href="#i-compass"/></svg><span><b>Mentoring 2–4× měsíčně</b> + focus a strategické hovory</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Garance návratnosti 1 : 3</b></span></li>
-        </ul>
-        <a class="btn btn-launch" data-cta-pos="upgrade_launch_detail" href="/cenik-implementace">Detail Launch Boost →</a>
-      </div>
-
-      <!-- ELITE — zjednodušeně, detail na /cenik-implementace -->
-      <div class="lr-card cena-card v-elite reveal">
-        <div class="c-rib-clip"><div class="c-ribbon r-grad">Done for you</div></div>
-        <div class="c-name">Elite</div>
-        <div class="c-tag">VIP spolupráce · max. 4 klienti</div>
-        <div class="c-motto">Udělejte to za mě.</div>
-        <div class="c-price p-elite">120 000<small>Kč</small></div>
-        <div class="c-eur">≈ 4 800 €</div>
-        <ul class="c-list c-list-top">
-          <li class="gift"><svg class="ico"><use href="#i-crown"/></svg>Jen pár meetingů — vše spustíme za tebe</li>
-        </ul>
-        <p class="c-purpose">Pro ty, kdo nemají čas marketing stavět — dodáš sebe a rozhodnutí, celý systém postavíme a spustíme my.</p>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-trend"/></svg><span><b>Strategie s předvídatelným růstem</b>, akviziční systém a follow-up na klíč</span></li>
-          <li><svg class="ico"><use href="#i-magnet"/></svg><span><b>Kampaně, obsah i prodej</b> — vymyslíme, vytvoříme a spustíme</span></li>
-          <li class="gift"><svg class="ico"><use href="#i-gift"/></svg>Licence Velín v hodnotě 20 000 Kč zdarma</li>
-        </ul>
-        <a class="btn btn-elite" data-cta-pos="upgrade_elite_detail" href="/cenik-implementace">Detail Elite →</a>
-      </div>
-    </div>
-
-    <!-- žebřík odpovědnosti -->
-    <div class="ladder reveal">
-      <div class="ladder-h">
-        <b>Rozdíl není jen v počtu konzultací</b>
-        <span>…ale v tom, <b>kdo nese implementaci</b></span>
-      </div>
-      <div class="ladder-legend"><span class="lg-you">tvoříš ty</span><span class="lg-we">tvoříme my</span></div>
-      <div class="ladder-row r-basic"><b>Basic</b><div class="ladder-bar" style="--we:6%"><i></i></div><span>komunita a orientace</span></div>
-      <div class="ladder-row r-grow"><b>Grow</b><div class="ladder-bar" style="--we:18%"><i></i></div><span>implementuješ ty + my tě vedeme</span></div>
-      <div class="ladder-row r-mastery"><b>Mastery</b><div class="ladder-bar" style="--we:32%"><i></i></div><span>implementuješ ty + intenzivně vedeme a kontrolujeme</span></div>
-      <div class="ladder-row r-launch"><b>Launch Boost</b><div class="ladder-bar" style="--we:58%"><i></i></div><span>implementujeme společně, klíčové části dotahujeme my</span></div>
-      <div class="ladder-row r-elite"><b>Elite</b><div class="ladder-bar" style="--we:86%"><i></i></div><span>většinu strategie a exekuce přebíráme my</span></div>
-    </div>
-
-    <!-- pokračování po Launch Boostu + software -->
-    <div class="cenik-group-h"><b>Co dál</b><span>přirozená návaznost: Launch Boost → systém funguje → řídíš ho sám, nebo správu deleguješ</span></div>
-    <div class="extra-grid">
-      <div class="lr-card extra-card reveal">
-        <span class="extra-ico"><svg class="ico"><use href="#i-settings"/></svg></span>
-        <div>
-          <b>Mastery + správa</b>
-          <div class="extra-price">12 000–15 000 Kč <small>/ měsíc</small></div>
-          <p>Vše z Mastery (2 konzultace měsíčně, skupina, software, optimalizace)
-          + <b>naše přímá správa klíčových marketingových částí a kampaní</b>.
-          Pro ty, kdo mají funkční systém, ale nechtějí reklamu spravovat sami.</p>
-        </div>
-      </div>
-      <div class="lr-card extra-card reveal">
-        <span class="extra-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
-        <div>
-          <b>Aplikace Velín samostatně</b>
-          <div class="extra-price">400 Kč <small>/ měsíc · ≈ 16 €</small></div>
-          <p>Během programu máš Velín <b>v ceně</b>. Samostatné předplatné je dostupné
-          <b>jen absolventům programů</b> (Leadership Restart, Launch Boost a další).
-          Nebo si pořídíš <b>kopii celého kódu za 20 000 Kč</b>. <a href="#velin" style="color:var(--lr-gold-light)">Co Velín umí ↓</a></p>
-        </div>
-      </div>
-    </div>
-
-    <p class="cena-note">
-      Nevíš, která úroveň dává smysl právě pro tebe? To je v pořádku — od toho je úvodní diagnóza.
-      <a data-cta-pos="text" href="/up-great-dotaznik">Vyplň krátký dotazník</a>
-      a na schůzce ti doporučíme intenzitu.
-    </p>
-    <p class="cena-note" style="margin-top:14px;font-size:13px;opacity:.8">
-      Ceny v eurech jsou orientační (přepočet kurzem 25 Kč/€, zaokrouhleno). Fakturujeme v korunách.
-    </p>
-
-  </div>
-</section>
-
 <!-- ======================= APLIKACE VELÍN ======================= -->
 <section class="section sec-dark sec-tint-blue" id="velin">
   <div class="wrap" style="text-align:center">
-    <span class="lr-kicker">Aplikace Velín</span>
-    <h2 class="display h-section">Velín — <span class="lr-grad-text">centrála</span> tvého byznysu</h2>
-    <p class="h-sub" style="margin:0 auto;max-width:700px">Celý akviziční systém na jednom místě. Velín si propojíš
-    se svou AI (ChatGPT, Claude, Gemini…) a <b>ovládáš ho běžnou řečí v chatu</b> — tam ho spolu postavíme
-    a ty ho pak rozšiřuješ o další kanály a služby.</p>
+    <div class="vl-logo"><svg class="vl-mark" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="velGoldLp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="84" y2="84"><stop offset="0" stop-color="#F6D47C"/><stop offset=".45" stop-color="#E9B64F"/><stop offset="1" stop-color="#C8952F"/></linearGradient></defs><g fill="url(#velGoldLp)"><path d="M0 70a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z"/><path d="M35 28H49A7 7 0 0 1 56 35V49A7 7 0 0 1 49 56H35A7 7 0 0 1 28 49V35A7 7 0 0 1 35 28Z"/><path d="M56 0H84V28H56Z"/><path d="M14 56A14 14 0 0 0 28 42H42V56A14 14 0 0 0 28 70H14Z"/><path d="M42 28A14 14 0 0 0 56 14H70V28A14 14 0 0 0 56 42H42Z"/></g></svg><span><b>Velín</b><small>Leadership <em>Up</em>grade</small></span></div>
+    <h2 class="display h-section">Software, ve kterém tvůj byznys <span class="lr-grad-text">běží sám</span></h2>
+    <p class="h-sub" style="margin:0 auto;max-width:720px">Celý akviziční systém na jednom místě — klienti, rezervace,
+    e-maily, faktury i čísla. Propojíš ho se svou AI (ChatGPT, Claude, Gemini…) a <b>ovládáš ho běžnou řečí v chatu</b>.
+    V balíčku ho spolu postavíme a ty ho pak rozšiřuješ.</p>
+
+    <div class="vl-show reveal">
+      <div class="vl-tabs" role="tablist" aria-label="Ukázky z aplikace Velín"><button type="button" role="tab" data-shot="0" aria-selected="true"><svg class="ico"><use href="#i-chart"/></svg>Přehledy</button><button type="button" role="tab" data-shot="1" aria-selected="false"><svg class="ico"><use href="#i-template"/></svg>Stránky</button><button type="button" role="tab" data-shot="2" aria-selected="false"><svg class="ico"><use href="#i-route"/></svg>Mapa funnelu</button><button type="button" role="tab" data-shot="3" aria-selected="false"><svg class="ico"><use href="#i-users"/></svg>Klienti</button><button type="button" role="tab" data-shot="4" aria-selected="false"><svg class="ico"><use href="#i-calendar"/></svg>Rezervace</button><button type="button" role="tab" data-shot="5" aria-selected="false"><svg class="ico"><use href="#i-message"/></svg>Automatické e-maily</button><button type="button" role="tab" data-shot="6" aria-selected="false"><svg class="ico"><use href="#i-trend"/></svg>A/B testy</button><button type="button" role="tab" data-shot="7" aria-selected="false"><svg class="ico"><use href="#i-coins"/></svg>Fakturace</button><button type="button" role="tab" data-shot="8" aria-selected="false"><svg class="ico"><use href="#i-settings"/></svg>Napojení</button><button type="button" role="tab" data-shot="9" aria-selected="false"><svg class="ico"><use href="#i-bot"/></svg>AI asistent</button></div>
+      <div class="vl-window">
+        <div class="vl-bar"><i></i><i></i><i></i><span>Velín · Studio Klára – koučink · ukázková data</span></div>
+        <div class="vl-stage"><img src="assets/velin/prehledy-dark.webp" width="1440" height="810" alt="Velín – Přehledy (ukázková data)" data-cap="Tržby, zisk, leady, cena za lead i návratnost reklamy za libovolné období — na jednom místě." class="on"><img src="assets/velin/weby.webp" width="1440" height="810" alt="Velín – Stránky (ukázková data)" data-cap="Všechny stránky projektu na jednom místě — web, landing pages, dotazníky, verze a připomínky ke každé stránce." loading="lazy"><img src="assets/velin/weby-mapa.webp" width="1440" height="810" alt="Velín – Mapa funnelu (ukázková data)" data-cap="Mapa celého projektu: kam která stránka vede, kde je dotazník a kde rezervace — vidíš celý funnel najednou." loading="lazy"><img src="assets/velin/klienti.webp" width="1440" height="810" alt="Velín – Klienti (ukázková data)" data-cap="CRM: každý lead od dotazníku po platbu. Stav konzultace se počítá sám z rezervací." loading="lazy"><img src="assets/velin/rezervace.webp" width="1440" height="810" alt="Velín – Rezervace (ukázková data)" data-cap="Rezervační systém napojený na tvůj kalendář — termíny, připomínky a přeplánování." loading="lazy"><img src="assets/velin/au-editor.webp" width="1440" height="810" alt="Velín – Automatické e-maily (ukázková data)" data-cap="Automatizace poskládáš z kroků: spouštěč → e-mail → počkat → připomínka. Běží sama po dotazníku, rezervaci i změně v CRM." loading="lazy"><img src="assets/velin/ab.webp" width="1440" height="810" alt="Velín – A/B testy (ukázková data)" data-cap="A/B testy přímo na tvém webu — zobrazení, kliky, formuláře i rezervace pro každou variantu. Vítěz se servíruje sám." loading="lazy"><img src="assets/velin/faktury.webp" width="1440" height="810" alt="Velín – Fakturace (ukázková data)" data-cap="Faktury s QR platbou a automatické připomínky splátek — víš, kdo kolik dluží." loading="lazy"><img src="assets/velin/napojeni.webp" width="1440" height="810" alt="Velín – Napojení (ukázková data)" data-cap="Odpovědi, leady a platby tečou kam potřebuješ — tabulka, CRM, Meta, kalendář, banka. Seznam všech napojení najdeš níž." loading="lazy"><img src="assets/velin/claude.webp" width="1440" height="810" alt="Velín – AI asistent (ukázková data)" data-cap="Velín ovládáš běžnou řečí z Claude, ChatGPT, Gemini a dalších AI." loading="lazy"></div>
+        <div class="vl-chat" aria-hidden="true">
+          <div class="vl-q">Kolik leadů přišlo za 30 dní a kolik stál jeden?</div>
+          <div class="vl-a"><b>24 leadů</b> · cena za lead <b>420 Kč</b> · 6 schůzek, zisk 30 291 Kč</div>
+        </div>
+      </div>
+      <p class="vl-cap" id="vlCap">Tržby, zisk, leady, cena za lead i návratnost reklamy za libovolné období — na jednom místě.</p>
+    </div>
+
+    <div class="vl-ints reveal">
+      <h3 class="display">Napojíš, co už <span class="lr-grad-text">používáš</span></h3>
+      <p>Velín je centrála — data posílá i stahuje z nástrojů, které znáš. Co nemá přímé napojení, propojíš přes webhook.</p>
+      <div class="vl-int-grid"><div class="vl-int-g"><small>Reklama a měření</small><div><span class="vl-int"><i style="--c:#0866FF">M</i>Meta Pixel + Conversions API</span><span class="vl-int"><i style="--c:#0866FF">M</i>Meta Ads — útrata a cena za lead</span><span class="vl-int"><i style="--c:#e9b64f">AB</i>A/B testy na tvém webu</span></div></div><div class="vl-int-g"><small>Kalendář a e-maily</small><div><span class="vl-int"><i style="--c:#4285F4">G</i>Google Kalendář</span><span class="vl-int"><i style="--c:#EA4335">G</i>Gmail</span><span class="vl-int"><i style="--c:#9aa0a6">R</i>Resend — vlastní doména</span><span class="vl-int"><i style="--c:#0B996E">B</i>Brevo — newslettery</span></div></div><div class="vl-int-g"><small>Data a CRM</small><div><span class="vl-int"><i style="--c:#0F9D58">GS</i>Google tabulky</span><span class="vl-int"><i style="--c:#bdbdbd">N</i>Notion</span><span class="vl-int"><i style="--c:#2F6BFF">GHL</i>GoHighLevel / Swipescale</span><span class="vl-int"><i style="--c:#ff6339">⇄</i>Webhook → Make, n8n, Zapier a tisíce dalších aplikací</span></div></div><div class="vl-int-g"><small>Platby a e-shop</small><div><span class="vl-int"><i style="--c:#635BFF">S</i>Stripe — platby kartou</span><span class="vl-int"><i style="--c:#2A7DE1">F</i>Fio banka — párování plateb</span><span class="vl-int"><i style="--c:#5E8E3E">S</i>Shopify</span><span class="vl-int"><i style="--c:#E2231A">Z</i>Zásilkovna</span></div></div><div class="vl-int-g"><small>AI a vývoj</small><div><span class="vl-int"><i style="--c:#D97757">C</i>Claude</span><span class="vl-int"><i style="--c:#10A37F">AI</i>ChatGPT · Codex</span><span class="vl-int"><i style="--c:#8E75FF">G</i>Gemini</span><span class="vl-int"><i style="--c:#9aa0a6">⌘</i>Cursor · VS Code</span><span class="vl-int"><i style="--c:#bdbdbd">GH</i>GitHub — weby z repozitáře</span></div></div></div>
+    </div>
 
     <div class="obsah-grid velin-grid">
       <div class="lr-card ob-card reveal">
@@ -1116,15 +1242,15 @@
     <div class="velin-price reveal">
       <div class="big-extra-item big-extra-gold">
         <span class="big-extra-ico"><svg class="ico"><use href="#i-gift"/></svg></span>
-        <div><b>V programu zdarma</b><span>Po celou dobu členství Up-Grade, Launch Boostu nebo Elite.</span></div>
+        <div><b>V programu v ceně</b><span>Základní funkce Velínu po celou dobu programu. V Launch Boostu navíc bonusové funkce a strategie pro marketing a automatizaci.</span></div>
+      </div>
+      <div class="big-extra-item big-extra-hl">
+        <span class="big-extra-ico"><svg class="ico"><use href="#i-package"/></svg></span>
+        <div><b>Licence napořád za 20 000 Kč</b><span>Jako klient programu si můžeš koupit vlastní kopii Velínu natrvalo za 20 000 Kč místo <s>45 000 Kč</s>.</span></div>
       </div>
       <div class="big-extra-item">
         <span class="big-extra-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
-        <div><b>400 Kč / měsíc</b><span>Samostatné předplatné — jen pro absolventy programů (Leadership Restart, Launch Boost a další). ≈ 16 €</span></div>
-      </div>
-      <div class="big-extra-item">
-        <span class="big-extra-ico"><svg class="ico"><use href="#i-package"/></svg></span>
-        <div><b>20 000 Kč jednorázově</b><span>Kopie celého kódu Velínu — vlastní verze k přizpůsobení, provozuješ ji u sebe. ≈ 800 €</span></div>
+        <div><b>Po balíčku 400 Kč / měsíc</b><span>Předplatné jen pro absolventy programů (≈ 16 €). Nebo licence samostatně za 45 000 Kč (≈ 1 800 €).</span></div>
       </div>
     </div>
     <p class="cena-note" style="margin-top:18px;font-size:13.5px">
@@ -1134,13 +1260,200 @@
   </div>
 </section>
 
+<!-- ======================= INVESTICE — BALÍČEK + KALKULAČKA ======================= -->
+<section class="section sec-dark cenik-sec" id="investice">
+  <div class="wrap">
+    <div style="text-align:center;position:relative">
+      <span class="lr-kicker">Investice</span>
+      <h2 class="display h-section" style="color:#fff">Leadership Up-Grade <span class="lr-grad-text">Standard</span> nebo <span class="lr-grad-text">Launch Boost</span></h2>
+      <p class="h-sub" style="margin:0 auto;max-width:680px"><b>Up-Grade</b> je půlroční pokračování po Restartu.
+      <b>Launch Boost</b> k němu přidá protokol na dva funnely, moji pomoc s nastavením a garanci návratnosti.</p>
+      <div class="price-anchor reveal">
+        <span class="pa-ico"><svg class="ico"><use href="#i-coins"/></svg></span>
+        <p>Běžná cena podobných programů a spoluprací — mentoring, marketing, automatizace a implementace
+        dohromady — se pohybuje mezi <b>200 000 a 300 000 Kč</b>. Up-Grade jsme postavili tak, abys k tomu
+        se zálohou z Restartu došel <b>od 27 900 Kč</b>.</p>
+      </div>
+    </div>
+
+    <div class="lr-card cena-card v-launch lb-card reveal">
+      <div class="c-rib-clip"><div class="c-ribbon r-launch" id="lbRib">Půlroční program</div></div>
+
+      <!-- levá strana: co je v programu; .lb-proto je odemčený jen v Launch Boostu (třída .is-master na kartě) -->
+      <div class="lb-left">
+        <div class="c-name" id="lbName">Leadership Up-Grade</div>
+        <div class="c-tag" id="lbTag">Standard · půlroční program</div>
+        <div class="c-motto">Upgradujme tvé podnikání — a pak ho zrychleme.</div>
+        <div class="lb-result">
+          <small>Co si kupuješ</small>
+          <p class="only-ug"><b>Za 6 měsíců:</b> podnikání, které vydělává víc za méně tvého času — vyladěné ceny a prodej,
+          zautomatizovanou rutinu a marketingovou strategii, kterou umíš sám realizovat.</p>
+          <p class="only-lb"><b>Za 6 měsíců:</b> všechno ze Standardu — a navíc dva funnely nastavené se mnou ve Velínu
+          a reklamu, která vydělává aspoň 1 : 3.</p>
+        </div>
+        <ul class="c-list c-list-top">
+          <li class="gift"><svg class="ico"><use href="#i-target"/></svg>Cíl 4× tvůj byznys — plán, čísla a páky profitability hned na začátku</li>
+        </ul>
+        <ul class="c-list">
+          <li><svg class="ico"><use href="#i-compass"/></svg><span><b>Strategie</b> — úvodní strategická konzultace, optimalizace nabídky a plánu</span></li>
+          <li><svg class="ico"><use href="#i-trend"/></svg><span><b>Ceny a páky profitability</b> — ceny, procesy a delegování pro vyšší zisk z každé zakázky</span></li>
+          <li><svg class="ico"><use href="#i-phone"/></svg><span><b>Prodejní hovory</b> — zpětná vazba z nahrávek, prodejní scripty, ladění procesu</span></li>
+          <li><svg class="ico"><use href="#i-magnet"/></svg><span><b>Marketingová strategie</b> — funnel, reklama a texty: postupy a šablony</span></li>
+          <li><svg class="ico"><use href="#i-settings"/></svg><span><b>Automatizace ve Velínu</b> — implementace základních funkcí: CRM, dotazníky, rezervace, e-maily (po dobu programu)</span></li>
+          <li><svg class="ico"><use href="#i-users"/></svg><span><b>Skupinové hovory 2× měsíčně</b> — inspirační a statusové, jako v Leadership Restartu</span></li>
+          <li><svg class="ico"><use href="#i-message"/></svg><span><b>Individuální konzultace 1 : 1</b> 1× měsíčně</span></li>
+          <li><svg class="ico"><use href="#i-template"/></svg><span><b>Celé know-how bez omezení</b> — komunita Up-Grade, vzdělávací sekce, šablony a prompty</span></li>
+        </ul>
+
+        <div class="lb-proto">
+          <div class="lb-proto-h"><svg class="ico"><use href="#i-rocket"/></svg><b>Protokol Launch Boost</b>
+            <span class="only-ug"><svg class="ico"><use href="#i-lock"/></svg>v Launch Boostu</span><span class="only-lb"><svg class="ico"><use href="#i-check"/></svg>v ceně</span></div>
+          <ul class="c-list">
+            <li><svg class="ico"><use href="#i-route"/></svg><span><b>Postupy a šablony na 2 funnely</b> — a pomůžu ti je nastavit přímo ve Velínu</span></li>
+            <li><svg class="ico"><use href="#i-monitor"/></svg><span><b>Bonusové funkce Velínu</b> + strategie pro marketing a automatizaci</span></li>
+            <li><svg class="ico"><use href="#i-video"/></svg><span><b>Půldenní natáčení s námi</b></span></li>
+            <li><svg class="ico"><use href="#i-phone"/></svg><span><b>Přímá linka na Denise</b> (WhatsApp)</span></li>
+            <li><svg class="ico"><use href="#i-chart"/></svg><span><b>Garance návratnosti 1 : 3</b> — jinak další měsíce zdarma</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- pravá strana: kalkulačka ceny -->
+      <div class="lb-right">
+        <div class="lb-tabs lb-tabs-2" role="group" aria-label="Varianta programu">
+          <button type="button" data-tier="ug" aria-pressed="true"><b>Standard</b><small>půlroční program</small></button>
+          <button type="button" data-tier="lb" aria-pressed="false"><b>Launch Boost</b><small>+ 2 funnely a garance</small></button>
+        </div>
+        <div class="lb-paysw" role="group" aria-label="Způsob platby">
+          <button type="button" data-pay="once" aria-pressed="true">Kupuju hned <span class="lb-badge">−15 %</span></button>
+          <button type="button" data-pay="m" aria-pressed="false">Splátky</button>
+        </div>
+
+        <div class="lb-price">
+          <s class="lb-was" id="lbWas"></s>
+          <div class="c-price p-launch"><span id="lbBig">44 900</span><small>Kč</small><em id="lbPer">jednorázově</em></div>
+          <div class="lb-plan" id="lbPlan"></div>
+          <div class="lb-hint" id="lbHint"></div>
+        </div>
+
+        <!-- záloha z Restartu ×4 -->
+        <div class="lb-voucher" id="lbVoucherBox">
+          <div class="lb-v-head"><svg class="ico"><use href="#i-gift"/></svg><b>Pokračuješ z Leadership Restartu?</b></div>
+          <p>Tvou <b>vratnou motivační zálohu</b> při pokračování <b>×4 znásobíme</b> a odečteme z ceny.</p>
+          <div class="lb-v-math" aria-hidden="true">
+            <span>5 000 Kč</span><i>×4</i><b>20 000 Kč</b>
+          </div>
+          <button type="button" class="lb-v-btn" id="lbVoucher" aria-pressed="false">Uplatnit zálohu ×4 <span>−20 000 Kč</span></button>
+        </div>
+
+        <!-- rozpis -->
+        <dl class="lb-sum">
+          <div><dt>Cena programu</dt><dd><span id="lbList">52 700</span> Kč</dd></div>
+          <div id="lbRowV" hidden><dt>Záloha z Restartu ×4</dt><dd class="neg">−20 000 Kč</dd></div>
+          <div id="lbRowO" hidden><dt>Kupuješ hned −15 %</dt><dd class="neg">−<span id="lbOnceVal">7 800</span> Kč</dd></div>
+          <div class="tot"><dt>Celkem zaplatíš</dt><dd><span id="lbTotal">44 900</span> Kč</dd></div>
+        </dl>
+
+        <a class="btn btn-launch" data-cta-pos="lb_buy" href="/up-great-dotaznik">Chci začít</a>
+        <div class="c-note only-lb"><b>Garance návratnosti 1 : 3.</b> Pokud reklama po implementaci nevydělává aspoň 1 : 3,
+        pracuju s tebou další měsíce zdarma — dokud to nenastavíme.</div>
+      </div>
+
+      <!-- třetí sloupec: co navíc přináší Launch Boost -->
+      <aside class="lb-bonus" aria-label="Navíc v Launch Boostu">
+        <div class="lb-b-head">
+          <svg class="ico"><use href="#i-crown"/></svg>
+          <div><small id="lbBKick">Up-Grade Standard</small><b id="lbBTitle">Co máš v ceně</b></div>
+        </div>
+
+        <!-- dlaždice kreslí kalkulačka podle zvolené varianty a platby (BONUS ve skriptu níže) -->
+        <div class="lb-b-tiles" id="lbBonus"></div>
+
+        <table class="lb-b-cmp">
+          <thead><tr><th></th><th>Standard</th><th>Launch Boost</th></tr></thead>
+          <tbody>
+            <tr><td>Postupy na 2 funnely + nastavení</td><td>—</td><td>✓</td></tr>
+            <tr><td>Bonusové funkce a strategie</td><td>—</td><td>✓</td></tr>
+            <tr><td>Natáčení s námi</td><td>—</td><td>✓</td></tr>
+            <tr><td>Přímá linka</td><td>—</td><td>✓</td></tr>
+            <tr><td>Garance 1 : 3</td><td>—</td><td>✓</td></tr>
+            <tr><td>Osobní akce</td><td>−30 %</td><td>−50 %</td></tr>
+            <tr><td>Se zálohou ×4, hned</td><td id="cmpUgO"></td><td id="cmpLbO"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="lb-b-foot">
+          <button type="button" class="lb-b-cta" id="lbToMaster">Zrychlit s Launch Boostem</button>
+          <div class="lb-b-ok"><svg class="ico"><use href="#i-check"/></svg>Vybráno — všechno odemčené je v ceně</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- než začneme: strategická diagnóza (hodnota 6 000 Kč) — dá se ochutnat samostatně -->
+    <div class="cenik-group-h"><b>Než začneme</b><span>strategická diagnóza tvého byznysu — v programu v ceně</span></div>
+    <div class="entry-box reveal" style="margin-top:44px">
+      <div class="entry-price">
+        <small>Hodnota diagnózy</small>
+        <b class="lr-grad-text">6 000 Kč</b>
+        <span>v programu v ceně</span>
+      </div>
+      <div>
+        <ol class="entry-steps">
+          <li><i>1</i><div><b>Onboarding lekce</b><span>Jak Up-Grade funguje a jak z něj vytěžit maximum.</span></div></li>
+          <li><i>2</i><div><b>Vstupní dotazník</b><span>Tvoje čísla, nabídka, akvizice a cíle.</span></div></li>
+          <li><i>3</i><div><b>Příprava</b><span>Projdu tvoje podklady ještě před společným hovorem.</span></div></li>
+          <li><i>4</i><div><b>Strategická diagnóza</b><span>Kde jsi, co brzdí zisk a kde máš největší páku — plán na 4× byznys.</span></div></li>
+        </ol>
+        <div class="entry-try">
+          <p><b>Nechceš se rozhodnout hned?</b> Ochutnej nejdřív jen diagnózu — a o programu se rozhodni až po ní.</p>
+          <a class="btn btn-gold" data-cta-pos="lb_diag" href="/up-great-dotaznik">Chci nejdřív diagnózu</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- co dál / alternativy -->
+    <div class="cenik-group-h"><b>Další možnosti</b><span>když chceš všechno delegovat, nebo po programu pokračovat</span></div>
+    <div class="extra-grid">
+      <div class="lr-card extra-card reveal">
+        <span class="extra-ico"><svg class="ico"><use href="#i-crown"/></svg></span>
+        <div>
+          <b>Přímá implementace — všechno nastavím za tebe</b>
+          <div class="extra-price">170 000 Kč <small>· max. 4 klienti</small></div>
+          <p>Nechceš systém stavět sám ani se mnou? <b>Celý ho postavím a spustím za tebe</b> — ty dodáš sebe
+          a rozhodnutí. Navíc licence Velínu v hodnotě 45 000 Kč zdarma. <a href="/cenik-implementace" style="color:var(--lr-gold-light);font-weight:700">Více o přímé implementaci →</a></p>
+        </div>
+      </div>
+      <div class="lr-card extra-card reveal">
+        <span class="extra-ico"><svg class="ico"><use href="#i-settings"/></svg></span>
+        <div>
+          <b>Po balíčku: správa kampaní</b>
+          <div class="extra-price">12 000–15 000 Kč <small>/ měsíc</small></div>
+          <p>Systém máš postavený a funguje. Když nechceš reklamu spravovat sám,
+          <b>převezmeme přímou správu kampaní</b> a dál optimalizujeme. Velín samostatně
+          pro absolventy za 400 Kč / měsíc.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="cena-note">
+      Nevíš, jestli je balíček teď pro tebe? Od toho je úvodní schůzka.
+      <a data-cta-pos="text" href="/up-great-dotaznik">Vyplň krátký dotazník</a>
+      a projdeme tvůj byznys, čísla a to, kde máš největší páku.
+    </p>
+    <p class="cena-note" style="margin-top:14px;font-size:13px;opacity:.8">
+      Ceny v eurech jsou orientační (přepočet kurzem 25 Kč/€, zaokrouhleno). Fakturujeme v korunách.
+    </p>
+
+  </div>
+</section>
+
 <!-- ======================= ZÁVĚREČNÉ CTA ======================= -->
 <section class="section sec-dark sec-tint-warm">
   <div class="wrap" style="text-align:center">
     <span class="lr-kicker">Další krok</span>
     <h2 class="display h-section">Domluvme si <span class="lr-grad-text">informační schůzku</span></h2>
     <p class="h-sub" style="margin:0 auto 26px;max-width:640px">Vyplníš krátký dotazník, vybereš si termín a na schůzce
-    projdeme tvůj byznys, brzdy a to, která úroveň Up-Grade ti dá největší páku. <b>Nezávazně, bez tlaku.</b></p>
+    projdeme tvůj byznys, brzdy a to, jestli ti balíček dá největší páku. <b>Nezávazně, bez tlaku.</b></p>
     <a class="btn btn-lr" data-cta-pos="upgrade_final" href="/up-great-dotaznik">Chci informační schůzku</a>
   </div>
 </section>
@@ -1161,30 +1474,6 @@
 })();
 </script>
 <script src="assets/site.js?v=21"></script>
-<script>
-/* rozbalovací karty „Co v Up-Grade dostáváš“ — aktivní karta 5fr, ostatní 1fr (desktop sloupce, mobil řádky) */
-(function(){
-  var mq=window.matchMedia('(min-width:768px)');
-  document.querySelectorAll('[data-xcards]').forEach(function(ul){
-    var items=[].slice.call(ul.children), act=0;
-    ul.setAttribute('data-n',items.length);
-    function set(i){
-      act=i;
-      items.forEach(function(li,k){li.setAttribute('data-active',k===i?'true':'false');});
-      var tpl=items.map(function(_,k){return k===i?'5fr':'1fr';}).join(' ');
-      if(mq.matches){ul.style.gridTemplateColumns=tpl;ul.style.gridTemplateRows='1fr';}
-      else{ul.style.gridTemplateRows=tpl;ul.style.gridTemplateColumns='1fr';}
-    }
-    items.forEach(function(li,k){
-      li.addEventListener('mouseenter',function(){set(k);});
-      li.addEventListener('focus',function(){set(k);});
-      li.addEventListener('click',function(){set(k);});
-    });
-    (mq.addEventListener?mq.addEventListener('change',function(){set(act);}):mq.addListener(function(){set(act);}));
-    set(0);
-  });
-})();
-</script>
 <script>
 // LP: CTA v navigaci vede na dotazník Up-Grade (site.js jinak staví odkaz na kvalifikaci do výzvy)
 (function(){
@@ -1301,6 +1590,234 @@
   function init(){morphLogo();morphCta();upd();}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}
   else{init();}
+})();
+</script>
+<script>
+/* Kalkulačka ceny (draft 10. 11. 2026, v6)
+   Leadership Up-Grade Standard (půlroční program) · Launch Boost = Standard + protokol na 2 funnely, bonusové funkce Velínu, pomoc s nastavením.
+   Cena programu 52 700 / 97 400 Kč; vratná motivační záloha z Restartu 5 000 ×4 = −20 000 Kč → 6× 5 450 / 6× 12 900.
+   Kupuju hned −15 % ze zbytku, zaokrouhleno na „…900“ (absolventi 27 900 / 65 900). Výchozí volba = kupuju hned.
+   11. 11.: zeštíhleno — bez eur, bez „ušetříš“ duplicit a bez bonusového natáčení za platbu hned. */
+(function(){
+  var DEPOSIT = 5000, MULT = 4, ONCE_OFF = 0.15;
+  var VOUCHER = DEPOSIT * MULT;
+  var TIERS = { ug: { name: 'Leadership Up-Grade', tag: 'Standard · půlroční program', kick: 'Up-Grade Standard', rib: 'Půlroční program', months: 6, price: 52700, n: 6 },
+                lb: { name: 'Leadership Up-Grade Launch Boost', tag: 'Standard + protokol Launch Boost · 6 měsíců', kick: 'Up-Grade Launch Boost', rib: 'Nejrychlejší cesta', months: 6, price: 97400, n: 6 } };
+  /* sloupec bonusů: co je u které varianty odemčené (on) a co zamčené jen pro Launch Boost */
+  var T = {
+    grp:    { on: 1, ico: 'users',    b: 'Skupinové hovory 2× měsíčně', t: 'Inspirační a statusové' },
+    c1:     { on: 1, ico: 'message',  b: 'Konzultace 1 : 1 1× měsíčně', t: 'Osobní čas jen pro tebe' },
+    velb:   { on: 1, ico: 'settings', b: 'Velín — základní funkce', t: 'Po celou dobu programu' },
+    proto:  { on: 1, ico: 'route',    b: '2 funnely s nastavením', t: 'Postupy, šablony a moje pomoc' },
+    protox: { on: 0, ico: 'route',    b: '2 funnely s nastavením', t: 'Odemkne Launch Boost' },
+    velp:   { on: 1, ico: 'monitor',  b: 'Bonusové funkce Velínu', t: 'Strategie pro marketing a automatizaci' },
+    film:   { on: 1, ico: 'video',    b: 'Natáčení s námi', t: 'Reklamy, reference, obsah' },
+    line:   { on: 1, ico: 'phone',    b: 'Přímá linka na Denise', t: 'WhatsApp' },
+    gar:    { on: 1, ico: 'chart',    b: 'Garance návratnosti 1 : 3', t: 'Jinak další měsíce zdarma' },
+    garx:   { on: 0, ico: 'chart',    b: 'Garance návratnosti 1 : 3', t: 'Odemkne Launch Boost' }
+  };
+  var BONUS = { ug: ['grp', 'c1', 'velb', 'protox', 'garx'],
+                lb: ['proto', 'velp', 'film', 'line', 'gar'] };
+  var charm = function (x) { return Math.round((x - 900) / 1000) * 1000 + 900; };  /* 27 795 → 27 900 */
+  var q = new URLSearchParams(location.search);
+  var tier = q.get('v') === 'launch' ? 'lb' : 'ug', pay = 'once', voucher = q.get('a') === '1';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function (n) { return Math.round(n).toLocaleString('cs-CZ'); };
+  var big = $('lbBig'); big._cur = 0;
+
+  function tween(el, to) {
+    cancelAnimationFrame(el._raf); clearTimeout(el._done);
+    if (reduce) { el._cur = to; el.textContent = fmt(to); return; }
+    /* pojistka: když prohlížeč rAF pozastaví (skrytá karta), ukaž aspoň konečnou hodnotu */
+    el._done = setTimeout(function () { cancelAnimationFrame(el._raf); el._cur = to; el.textContent = fmt(to); }, 900);
+    var from = el._cur, t0 = performance.now(), dur = 800;
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el._cur = from + (to - from) * e;
+      el.textContent = fmt(el._cur);
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  /* ceny jedné varianty: inst = na splátky (po odečtení zálohy ×4), rate = splátka zaokrouhlená nahoru na desítky, last = poslední splátka */
+  function prices(t, abs) {
+    var x = TIERS[t], inst = x.price - (abs ? VOUCHER : 0), rate = Math.ceil(inst / x.n / 10) * 10;
+    return { full: x.price, inst: inst, rate: rate, last: inst - rate * (x.n - 1), once: charm(inst * (1 - ONCE_OFF)) };
+  }
+  function planText(t, pr) {
+    var n = TIERS[t].n;
+    return pr.last === pr.rate ? n + '× ' + fmt(pr.rate) : (n - 1) + '× ' + fmt(pr.rate) + ' + 1× ' + fmt(pr.last);
+  }
+
+  function render(pop) {
+    var plan = TIERS[tier], pr = prices(tier, voucher), total = pay === 'once' ? pr.once : pr.inst;
+
+    if (pay === 'once') {
+      tween(big, total);
+      $('lbPer').textContent = 'jednorázově';
+      $('lbWas').textContent = fmt(pr.full) + ' Kč';
+      $('lbPlan').textContent = '';
+      $('lbHint').textContent = '';
+    } else {
+      tween(big, pr.rate);
+      $('lbPer').textContent = '/ měsíc';
+      $('lbWas').textContent = '';
+      $('lbPlan').textContent = planText(tier, pr) + ' Kč';
+      $('lbHint').innerHTML = 'Když zaplatíš hned, ušetříš <b>' + fmt(pr.inst - pr.once) + ' Kč</b>';
+    }
+
+    if ($('lbBonus').dataset.key !== tier) renderBonus(tier);
+    $('lbName').textContent = plan.name;
+    $('lbTag').textContent = plan.tag;
+    $('lbRib').textContent = plan.rib;
+    $('lbName').closest('.lb-card').classList.toggle('is-master', tier === 'lb');
+    $('lbList').textContent = fmt(pr.full);
+    $('lbRowV').hidden = !voucher;
+    $('lbRowO').hidden = pay !== 'once';
+    $('lbOnceVal').textContent = fmt(pr.inst - pr.once);
+    $('lbTotal').textContent = fmt(total);
+
+    /* srovnávací tabulka: ceny se zálohou ×4 */
+    $('cmpUgO').textContent = fmt(prices('ug', true).once);
+    $('cmpLbO').textContent = fmt(prices('lb', true).once);
+
+    if (pop) {
+      var p = big.closest('.c-price');
+      p.classList.remove('lb-pop'); void p.offsetWidth; p.classList.add('lb-pop');
+    }
+  }
+
+  function renderBonus(key) {
+    var box = $('lbBonus'), keys = BONUS[tier].slice();
+    box.dataset.key = key;
+    $('lbBKick').textContent = TIERS[tier].kick;
+    $('lbBTitle').textContent = tier === 'lb' ? 'Všechno odemčené' : 'Co máš v ceně';
+    box.innerHTML = keys.map(function (k, i) {
+      var x = T[k];
+      return '<div class="lb-b-tile' + (x.on ? ' on' : '') + '" style="--i:' + i + '">' +
+        '<svg class="ico"><use href="#i-' + x.ico + '"/></svg><b>' + x.b + '</b><span>' + x.t + '</span>' +
+        '<svg class="lb-b-st" aria-label="' + (x.on ? 'v ceně' : 'zamčeno') + '"><use href="#i-' + (x.on ? 'check' : 'lock') + '"/></svg></div>';
+    }).join('');
+  }
+
+  function confetti(from) {
+    if (reduce) return;
+    var cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.className = 'lb-confetti';
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    var colors = ['#F6D47C', '#E9B64F', '#C8952F', '#ff6339', '#ffffff'], ps = [];
+    var r = from.getBoundingClientRect();
+    for (var i = 0; i < 90; i++) {
+      var a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 5 + Math.random() * 9;
+      ps.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .4,
+        c: colors[i % colors.length], life: 1 });
+    }
+    (function frame() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      var alive = false;
+      ps.forEach(function (p) {
+        p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .011;
+        if (p.life <= 0) return;
+        alive = true;
+        ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 2); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      });
+      if (alive) requestAnimationFrame(frame); else cv.remove();
+    })();
+  }
+
+  /* přepínače: varianta (Up-Grade / Launch Boost) a platba (kupuju hned / splátky) */
+  function group(sel, attr, get, set, onPick) {
+    var btns = [].slice.call(document.querySelectorAll(sel));
+    function sync() { btns.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset[attr] === get() ? 'true' : 'false'); }); }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset[attr] === get()) return;
+        set(b.dataset[attr]); sync(); render(true); if (onPick) onPick();
+      });
+    });
+    sync();
+  }
+  group('.lb-tabs button', 'tier', function () { return tier; }, function (v) { tier = v; },
+    function () { if (tier === 'lb') confetti(big); });
+  group('.lb-paysw button', 'pay', function () { return pay; }, function (v) { pay = v; },
+    function () { if (pay === 'once') confetti(big); });
+
+  /* tlačítko ve sloupci bonusů přepne na Launch Boost stejně jako záložka nahoře */
+  $('lbToMaster').addEventListener('click', function () {
+    document.querySelector('.lb-tabs button[data-tier="lb"]').click();
+  });
+
+  var vBtn = $('lbVoucher');
+  function syncVoucher() {
+    vBtn.setAttribute('aria-pressed', voucher ? 'true' : 'false');
+    vBtn.innerHTML = voucher ? '✓ Záloha ×4 uplatněna · zrušit'
+      : 'Uplatnit zálohu ×4 <span>−' + fmt(VOUCHER) + ' Kč</span>';
+    $('lbVoucherBox').classList.toggle('on', voucher);
+  }
+  vBtn.addEventListener('click', function () {
+    voucher = !voucher;
+    syncVoucher();
+    render(true);
+    if (voucher) confetti(big);
+  });
+
+  syncVoucher();
+  render(false);
+})();
+</script>
+<script>
+/* rozbalovací karty „Co v Up-Grade dostáváš“ — aktivní karta 5fr, ostatní 1fr (desktop sloupce, mobil řádky) */
+(function(){
+  var mq=window.matchMedia('(min-width:768px)');
+  document.querySelectorAll('[data-xcards]').forEach(function(ul){
+    var items=[].slice.call(ul.children), act=0;
+    ul.setAttribute('data-n',items.length);
+    function set(i){
+      act=i;
+      items.forEach(function(li,k){li.setAttribute('data-active',k===i?'true':'false');});
+      var tpl=items.map(function(_,k){return k===i?'5fr':'1fr';}).join(' ');
+      if(mq.matches){ul.style.gridTemplateColumns=tpl;ul.style.gridTemplateRows='1fr';}
+      else{ul.style.gridTemplateRows=tpl;ul.style.gridTemplateColumns='1fr';}
+    }
+    items.forEach(function(li,k){
+      li.addEventListener('mouseenter',function(){set(k);});
+      li.addEventListener('focus',function(){set(k);});
+      li.addEventListener('click',function(){set(k);});
+    });
+    (mq.addEventListener?mq.addEventListener('change',function(){set(act);}):mq.addListener(function(){set(act);}));
+    set(0);
+  });
+})();
+</script>
+<script>
+/* Velín — přepínání ukázek (záložky + automatické střídání, stop po kliknutí / na hover) */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.vl-tabs button')), imgs=[].slice.call(document.querySelectorAll('.vl-stage img'));
+  if(!tabs.length) return;
+  var cap=document.getElementById('vlCap'), cur=0, timer=null, show=document.querySelector('.vl-show');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){
+    cur=i;
+    tabs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');});
+    imgs.forEach(function(m,k){m.classList.toggle('on',k===i);});
+    cap.textContent=imgs[i].dataset.cap;
+    var chat=document.querySelector('.vl-chat'); if(chat) chat.classList.toggle('off',i!==0);
+    var t=tabs[i], bar=t.parentNode; if(bar.scrollWidth>bar.clientWidth) bar.scrollTo({left:t.offsetLeft-16,behavior:'smooth'});
+  }
+  function stop(){clearInterval(timer);timer=null;}
+  function start(){if(reduce||timer) return; timer=setInterval(function(){go((cur+1)%tabs.length);},5000);}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){stop();go(i);});});
+  show.addEventListener('mouseenter',stop); show.addEventListener('mouseleave',function(){if(!show.dataset.clicked) start();});
+  tabs.forEach(function(b){b.addEventListener('click',function(){show.dataset.clicked='1';});});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&!show.dataset.clicked) start(); else stop(); });},{threshold:.35}).observe(show);
+  } else start();
 })();
 </script>
 </body>

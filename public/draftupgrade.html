@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Draft: Leadership Up-Grade Standard a Launch Boost — půlroční program, se zálohou z Restartu ×4 od 6× 5 450 Kč, při koupi hned −15 %.">
 <!--
+  12. 11. 2026 (v7, PUBLIKOVÁNO jako /cenik-upgrade): hero se scroll morphem Restart → Up-Grade (jako dřív na /cenik-upgrade),
+  obsah ve 3 skupinách po 3 kartách (nově Dva protokoly: ohřáté + studené publikum, šablony na spuštění), cenová kotva
+  200–300 tis. Kč nad kalkulačkou, „Než začneme“ — diagnóza v hodnotě 6 000 Kč (ochutnat samostatně), Elite → Přímá implementace 170 000 Kč.
+  cenik-upgrade.html = tento soubor bez draft pilulky, s ostrými odkazy v přepínači (vygenerováno, obsah upravovat tady a zkopírovat).
   10. 11. 2026 (v6): Leadership Up-Grade Standard (52 700) / Launch Boost (97 400, protokol na 2 funnely); záloha z Restartu 5 000 ×4 = −20 000
   → 6× 5 450 / 6× 12 900; skupinové hovory 2× měsíčně; obsah Launch Boostu jako zamčený blok „Protokol Launch Boost“ na kartě.
   10. 11. 2026 (v5): dvě varianty na 6 měsíců — Leadership Up-Grade (pokračování, 6× 5 450 pro absolventy) a Launch Boost
@@ -845,13 +849,27 @@
   .xc-body p a{color:var(--lr-gold-light)}
   @media(max-width:767px){
     .xcards{height:auto;min-height:0}
-    .xcards[data-n="5"]{height:680px}.xcards[data-n="4"]{height:600px}
+    .xcards[data-n="5"]{height:680px}.xcards[data-n="4"]{height:600px}.xcards[data-n="3"]{height:540px}
     .xc-vt{writing-mode:horizontal-tb;transform:translateY(50%);left:20px;right:70px;bottom:50%;max-height:none;font-size:13px}
     .xc-num{font-size:30px;top:50%;transform:translateY(-50%)}
     .xcard[data-active="true"] .xc-num{top:14px;transform:none}
     .xc-body{min-width:0}
   }
   @media(prefers-reduced-motion:reduce){.xcards,.xcard img,.xc-body>*{transition:none}}
+
+  /* cenová kotva nad kalkulačkou + „ochutnej diagnózu“ (12. 11. 2026) */
+  .price-anchor{display:flex;gap:16px;align-items:center;max-width:760px;margin:26px auto 0;padding:16px 22px;text-align:left;
+    border-radius:18px;border:1px dashed rgba(233,182,79,.5);background:rgba(233,182,79,.05)}
+  .price-anchor p{margin:0;font-size:14.5px;line-height:1.6;color:var(--dk-muted)}
+  .price-anchor p b{color:#fff}
+  .pa-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#f6d47c;
+    background:rgba(233,182,79,.12);border:1px solid rgba(233,182,79,.4)}
+  .pa-ico .ico{width:22px;height:22px}
+  .entry-try{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(233,182,79,.25)}
+  .entry-try p{flex:1;min-width:220px;margin:0;font-size:14.5px;line-height:1.55;color:var(--dk-muted)}
+  .entry-try p b{color:#fff}
+  .entry-try .btn{flex:none}
+  @media(max-width:560px){.price-anchor{flex-direction:column;text-align:center}.entry-try .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -892,31 +910,60 @@
 
 <div id="siteNav"></div>
 
-<!-- ======================= HERO — FILOZOFIE CELÉHO BALÍČKU ======================= -->
+<!-- ======================= HERO — RESTART → UP-GRADE (scroll morph z /cenik-upgrade) ======================= -->
 <div class="hero-pin">
-<section class="hero-up hero-impl">
+<section class="hero-up">
   <div class="wrap">
-    <span class="lr-kicker">Leadership Up-Grade · půlroční program</span>
-    <h1 class="display">Půl roku. Jeden cíl:<br><span class="lr-grad-text">4× tvůj byznys</span></h1>
-    <p class="h-sub" style="font-size:clamp(16px,1.6vw,19px);max-width:700px;margin:0 auto">
-    Marketing, automatizace a zefektivnění všeho, co dnes brzdí tvůj zisk.
-    A když chceš zrychlit, <b>Launch Boost</b> — nastavíme to spolu a dotáhneme do výsledku.</p>
+    <span class="lr-kicker">Půlroční program · pokračování po Restartu</span>
+    <h1 class="display">Leadership <span class="morph-word" id="morphWord"><span class="w-restart lr-grad-text">Restart</span><span class="w-upgrade lr-grad-text">Up-Grade</span></span></h1>
 
-    <div class="anchor-band" style="margin-top:34px">
-      <div class="lr-card anchor-card">
-        <small><svg class="ico"><use href="#i-target"/></svg>Náš společný cíl</small>
-        <b>4× byznys</b>
-        <span>marketing × automatizace × zefektivnění = vyšší zisk</span>
+    <div class="sub-stack">
+      <p class="h-sub sub-a" style="font-size:clamp(16px,1.6vw,19px);max-width:640px;margin:0 auto">
+      Restart je splněný — teď je čas <b>růst</b>:
+      disciplína, pozornost a jasný cíl a vize.</p>
+      <p class="h-sub sub-b" style="font-size:clamp(16px,1.6vw,19px);max-width:700px;margin:0 auto">
+      Půl roku, jeden cíl: <b>4× tvůj byznys</b>. Marketing, automatizace a zefektivnění všeho, co dnes brzdí tvůj zisk.
+      A když chceš zrychlit, <b>Launch Boost</b> — nastavíme to spolu a dotáhneme do výsledku.</p>
+    </div>
+
+    <div class="hero-stage">
+      <!-- stav A: Restart je splněný (gp=0) -->
+      <div class="stage stage-restart">
+        <div class="pillar-band">
+          <figure class="pillar-card">
+            <img src="assets/img/symf/princ-disciplina.jpg" alt="Disciplína" loading="eager">
+            <figcaption><i>✓</i>Disciplína</figcaption>
+          </figure>
+          <figure class="pillar-card">
+            <img src="assets/img/symf/princ-pozornost.jpg" alt="Pozornost" loading="eager">
+            <figcaption><i>✓</i>Pozornost</figcaption>
+          </figure>
+          <figure class="pillar-card">
+            <img src="assets/img/symf/princ-vysledky.jpg" alt="Výsledky" loading="eager">
+            <figcaption><i>✓</i>Výsledky</figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="lr-card anchor-card anchor-hero">
-        <small>Garance návratnosti</small>
-        <b class="lr-grad-text">1 : 3</b>
-        <span>v Launch Boostu — jinak další měsíce zdarma</span>
-      </div>
-      <div class="lr-card anchor-card">
-        <small><svg class="ico"><use href="#i-calendar"/></svg>Pro absolventy Restartu</small>
-        <b>od 5 450 Kč</b>
-        <span>měsíčně · se zálohou z Restartu ×4</span>
+
+      <!-- stav B: Up-Grade (gp=1) -->
+      <div class="stage stage-upgrade">
+        <div class="anchor-band">
+          <div class="lr-card anchor-card">
+            <small><svg class="ico"><use href="#i-target"/></svg>Náš společný cíl</small>
+            <b>4× byznys</b>
+            <span>marketing × automatizace × zefektivnění = vyšší zisk</span>
+          </div>
+          <div class="lr-card anchor-card anchor-hero">
+            <small>Garance návratnosti</small>
+            <b class="lr-grad-text">1 : 3</b>
+            <span>v Launch Boostu — jinak další měsíce zdarma</span>
+          </div>
+          <div class="lr-card anchor-card">
+            <small><svg class="ico"><use href="#i-calendar"/></svg>Pro absolventy Restartu</small>
+            <b>od 5 450 Kč</b>
+            <span>měsíčně · se zálohou z Restartu ×4</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -926,6 +973,7 @@
     </div>
   </div>
 </section>
+<div class="hero-spacer" aria-hidden="true"></div>
 </div>
 
 <!-- ======================= TŘI PÁKY + PRŮBĚH ======================= -->
@@ -982,24 +1030,54 @@
     a šablony, software i praktickou implementaci</b> — na podnikání už nejsi sám.</p>
 
     <div class="xc-group">
-      <div class="xc-head"><b>Postupy a nástroje</b><span>co tě naučíme a čím systém postavíš</span></div>
+      <div class="xc-head"><b>Dva protokoly na spuštění</b><span>dva konkrétní funnely a šablony — nejdřív první klienti, pak velký trh</span></div>
       <ul class="xcards" data-xcards>
         <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-onboarding.jpg" alt="Kompas v ruce" loading="lazy">
+          <img src="assets/img/symf/symf-podpora.jpg" alt="Kontakty v telefonu a počítači" loading="lazy">
           <div class="xc-shade"></div>
           <span class="xc-num">01</span>
-          <span class="xc-vt">Marketingový funnel</span>
+          <span class="xc-vt">Ohřáté publikum</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-route"/></svg></span>
-            <span class="xc-tag">Postup</span>
-            <h3 class="display">Marketingový funnel krok za krokem</h3>
-            <p>Konkrétní postup pro nasazení <b>marketingového funnelu</b>, který má <b>100% úspěšnost už od 2 dnů od spuštění</b>. Žádná teorie — přesné kroky v přesném pořadí, od první reklamy po první poptávku.</p>
+            <span class="xc-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
+            <span class="xc-tag">Protokol 1 · Launch Boost</span>
+            <h3 class="display">Funnel na ohřáté publikum — první klienti co nejrychleji</h3>
+            <p>Lidé, kteří tě už znají — sledující, kontakty, bývalí klienti a zájemci. <b>Přesný postup a šablony</b>, jak z nich udělat <b>první platící klienty v řádu dnů</b>, ne měsíců.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
-          <img src="assets/img/gold-graph.webp" alt="Zlatý rostoucí graf" loading="lazy">
+          <img src="assets/img/hero-brand-wave.webp" alt="Široká vlna barev" loading="lazy">
           <div class="xc-shade"></div>
           <span class="xc-num">02</span>
+          <span class="xc-vt">Studené publikum</span>
+          <article class="xc-body">
+            <span class="xc-ico"><svg class="ico"><use href="#i-trend"/></svg></span>
+            <span class="xc-tag">Protokol 2 · Launch Boost</span>
+            <h3 class="display">Funnel na studené publikum — mnohem větší trh</h3>
+            <p>Dlouhodobý systém pro lidi, kteří tě ještě neznají. Cílíš na <b>mnohonásobně větší kapacitu trhu</b> — tam, <b>kam se většina podnikatelů neumí dostat</b>. Reklama, která přivádí nové zákazníky stabilně.</p>
+          </article>
+        </li>
+        <li class="xcard" tabindex="0">
+          <img src="assets/img/symf/symf-onboarding.jpg" alt="Kompas v ruce" loading="lazy">
+          <div class="xc-shade"></div>
+          <span class="xc-num">03</span>
+          <span class="xc-vt">Šablony na spuštění</span>
+          <article class="xc-body">
+            <span class="xc-ico"><svg class="ico"><use href="#i-route"/></svg></span>
+            <span class="xc-tag">Šablony</span>
+            <h3 class="display">Šablony na spuštění krok za krokem</h3>
+            <p>Reklamy, stránky, dotazníky i follow-up e-maily pro oba funnely — <b>přesné kroky v přesném pořadí</b>, od první reklamy po první poptávku. V Launch Boostu je se mnou <b>nastavíš přímo ve Velínu</b>.</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+
+    <div class="xc-group">
+      <div class="xc-head"><b>Postupy a nástroje</b><span>čím systém postavíš a co ti ušetří čas</span></div>
+      <ul class="xcards" data-xcards>
+        <li class="xcard" tabindex="0">
+          <img src="assets/img/gold-graph.webp" alt="Zlatý rostoucí graf" loading="lazy">
+          <div class="xc-shade"></div>
+          <span class="xc-num">04</span>
           <span class="xc-vt">Šablony 4× zisk</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-template"/></svg></span>
@@ -1011,37 +1089,25 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/marble-face.webp" alt="Mramorové oko" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">03</span>
-          <span class="xc-vt">Web s AI agenty</span>
+          <span class="xc-num">05</span>
+          <span class="xc-vt">AI agenti</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
             <span class="xc-tag">AI agenti</span>
-            <h3 class="display">Stylový web se srdcem tvé firmy</h3>
-            <p>AI agenti, kteří za tebe <b>postaví web</b> — s designem, tónem a příběhem, jako bys ho <b>navrhoval sám</b>. Ty dodáš vizi, oni ji přetaví do stránek.</p>
-          </article>
-        </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-reflexe.jpg" alt="Aplikace v telefonu" loading="lazy">
-          <div class="xc-shade"></div>
-          <span class="xc-num">04</span>
-          <span class="xc-vt">36 hodin ušetřených</span>
-          <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
-            <span class="xc-tag">AI agenti</span>
-            <h3 class="display">Přes 36 hodin práce ušetřených</h3>
-            <p>Agenti, kteří ti ušetří <b>36+ hodin ruční práce</b> — nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému. Rutina jede sama, ty děláš jen to, co byznys posouvá.</p>
+            <h3 class="display">Web s AI agenty a 36+ hodin ušetřených</h3>
+            <p>AI agenti, kteří za tebe <b>postaví stylový web</b> se srdcem tvé firmy — a ušetří ti <b>36+ hodin ruční práce</b> nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
           <img src="assets/img/symf/symf-materialy.jpg" alt="Přehledy na obrazovkách" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">05</span>
+          <span class="xc-num">06</span>
           <span class="xc-vt">Aplikace Velín</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-chart"/></svg></span>
             <span class="xc-tag">Software</span>
             <h3 class="display">Aplikace Velín — ušetří 2 000+ Kč měsíčně</h3>
-            <p>CRM, dotazníky, rezervace, e-maily, stránky, fakturace i přehledy na jednom místě — <b>v ceně programu</b> (základní funkce), v Launch Boostu i bonusové funkce. Vč. Interaktivního Remind Systému. <a href="#velin">Více o Velínu ↓</a></p>
+            <p>CRM, dotazníky, rezervace, e-maily, stránky, fakturace i přehledy na jednom místě — <b>v ceně programu</b> (základní funkce), v Launch Boostu i bonusové funkce. <a href="#velin">Více o Velínu ↓</a></p>
           </article>
         </li>
       </ul>
@@ -1053,7 +1119,7 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/denis.webp" alt="Denis Novotný" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">06</span>
+          <span class="xc-num">07</span>
           <span class="xc-vt">Mentoring 1 : 1</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-compass"/></svg></span>
@@ -1065,37 +1131,25 @@
         <li class="xcard" tabindex="0">
           <img src="assets/img/symf/symf-status.jpg" alt="Skupinový online hovor" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">07</span>
+          <span class="xc-num">08</span>
           <span class="xc-vt">Skupinové hovory</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-target"/></svg></span>
+            <span class="xc-ico"><svg class="ico"><use href="#i-users"/></svg></span>
             <span class="xc-tag">Skupina</span>
-            <h3 class="display">Skupinové strategické hovory</h3>
+            <h3 class="display">Skupinové hovory a komunita</h3>
             <p>Pravidelné <b>strategické hovory</b> pro <b>implementaci celého systému</b> — vyhodnotíme, kde jsi, odblokujeme, co drhne, a nastavíme další kroky. Plus komunita podnikatelů, se kterými sdílíš cestu.</p>
           </article>
         </li>
         <li class="xcard" tabindex="0">
           <img src="assets/img/welcome-box.webp" alt="Zlatě zářící krabice" loading="lazy">
           <div class="xc-shade"></div>
-          <span class="xc-num">08</span>
-          <span class="xc-vt">Vstupní balíček</span>
-          <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-package"/></svg></span>
-            <span class="xc-tag">Start</span>
-            <h3 class="display">Vstupní balíček pro implementaci</h3>
-            <p>Všechno, co potřebuješ, abys systém <b>rozjel hned první týden</b> — ne až „někdy".</p>
-          </article>
-        </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/bg-consistency.webp" alt="Trénink za úsvitu" loading="lazy">
-          <div class="xc-shade"></div>
           <span class="xc-num">09</span>
-          <span class="xc-vt">Akce až −50 %</span>
+          <span class="xc-vt">Start a výhody</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-gift"/></svg></span>
-            <span class="xc-tag">Výhody</span>
-            <h3 class="display">Osobní akce se slevou až 50 %</h3>
-            <p>Retreaty, workshopy a živé akce za zvýhodněnou cenu — <b>Standard 30 %, Launch Boost 50 %</b>.</p>
+            <span class="xc-tag">Start a výhody</span>
+            <h3 class="display">Vstupní balíček a akce až −50 %</h3>
+            <p>Všechno, abys systém <b>rozjel hned první týden</b>. A retreaty, workshopy a živé akce za zvýhodněnou cenu — <b>Standard −30 %, Launch Boost −50 %</b>.</p>
           </article>
         </li>
       </ul>
@@ -1213,6 +1267,12 @@
       <h2 class="display h-section" style="color:#fff">Leadership Up-Grade <span class="lr-grad-text">Standard</span> nebo <span class="lr-grad-text">Launch Boost</span></h2>
       <p class="h-sub" style="margin:0 auto;max-width:680px"><b>Up-Grade</b> je půlroční pokračování po Restartu.
       <b>Launch Boost</b> k němu přidá protokol na dva funnely, moji pomoc s nastavením a garanci návratnosti.</p>
+      <div class="price-anchor reveal">
+        <span class="pa-ico"><svg class="ico"><use href="#i-coins"/></svg></span>
+        <p>Běžná cena podobných programů a spoluprací — mentoring, marketing, automatizace a implementace
+        dohromady — se pohybuje mezi <b>200 000 a 300 000 Kč</b>. Up-Grade jsme postavili tak, abys k tomu
+        se zálohou z Restartu došel <b>od 27 900 Kč</b>.</p>
+      </div>
     </div>
 
     <div class="lr-card cena-card v-launch lb-card reveal">
@@ -1328,16 +1388,38 @@
       </aside>
     </div>
 
+    <!-- než začneme: strategická diagnóza (hodnota 6 000 Kč) — dá se ochutnat samostatně -->
+    <div class="cenik-group-h"><b>Než začneme</b><span>strategická diagnóza tvého byznysu — v programu v ceně</span></div>
+    <div class="entry-box reveal" style="margin-top:44px">
+      <div class="entry-price">
+        <small>Hodnota diagnózy</small>
+        <b class="lr-grad-text">6 000 Kč</b>
+        <span>v programu v ceně</span>
+      </div>
+      <div>
+        <ol class="entry-steps">
+          <li><i>1</i><div><b>Onboarding lekce</b><span>Jak Up-Grade funguje a jak z něj vytěžit maximum.</span></div></li>
+          <li><i>2</i><div><b>Vstupní dotazník</b><span>Tvoje čísla, nabídka, akvizice a cíle.</span></div></li>
+          <li><i>3</i><div><b>Příprava</b><span>Projdu tvoje podklady ještě před společným hovorem.</span></div></li>
+          <li><i>4</i><div><b>Strategická diagnóza</b><span>Kde jsi, co brzdí zisk a kde máš největší páku — plán na 4× byznys.</span></div></li>
+        </ol>
+        <div class="entry-try">
+          <p><b>Nechceš se rozhodnout hned?</b> Ochutnej nejdřív jen diagnózu — a o programu se rozhodni až po ní.</p>
+          <a class="btn btn-gold" data-cta-pos="lb_diag" href="/up-great-dotaznik">Chci nejdřív diagnózu</a>
+        </div>
+      </div>
+    </div>
+
     <!-- co dál / alternativy -->
-    <div class="cenik-group-h"><b>Další možnosti</b><span>když chceš všechno delegovat, nebo po balíčku pokračovat</span></div>
+    <div class="cenik-group-h"><b>Další možnosti</b><span>když chceš všechno delegovat, nebo po programu pokračovat</span></div>
     <div class="extra-grid">
       <div class="lr-card extra-card reveal">
         <span class="extra-ico"><svg class="ico"><use href="#i-crown"/></svg></span>
         <div>
-          <b>Elite — udělejte to za mě</b>
-          <div class="extra-price">120 000 Kč <small>· max. 4 klienti</small></div>
-          <p>Vše z Launch Boostu, ale <b>celý systém postavíme a spustíme za tebe</b> — ty dodáš sebe
-          a rozhodnutí. Navíc licence Velínu v hodnotě 45 000 Kč zdarma.</p>
+          <b>Přímá implementace — všechno nastavím za tebe</b>
+          <div class="extra-price">170 000 Kč <small>· max. 4 klienti</small></div>
+          <p>Nechceš systém stavět sám ani se mnou? <b>Celý ho postavím a spustím za tebe</b> — ty dodáš sebe
+          a rozhodnutí. Navíc licence Velínu v hodnotě 45 000 Kč zdarma. <a href="/cenik-implementace" style="color:var(--lr-gold-light);font-weight:700">Více o přímé implementaci →</a></p>
         </div>
       </div>
       <div class="lr-card extra-card reveal">
@@ -1360,19 +1442,6 @@
     <p class="cena-note" style="margin-top:14px;font-size:13px;opacity:.8">
       Ceny v eurech jsou orientační (přepočet kurzem 25 Kč/€, zaokrouhleno). Fakturujeme v korunách.
     </p>
-
-    <!-- poznámky k draftu — před publikací smazat -->
-    <div class="draft-notes">
-      <b>Poznámky k draftu (11. 11. 2026) — před publikací smazat</b>
-      <ul>
-        <li><b>Ceny</b> (schváleno, otestovat): program 52 700 / 97 400 Kč; se zálohou ×4 (−20 000) 6× 5 450 / 6× 12 900; hned −15 %: 27 900 / 65 900 Kč.
-          Launch Boost případně později zdražit.</li>
-        <li><b>Garance 1 : 3:</b> když reklama po implementaci nevydělává aspoň 1 : 3, další měsíce zdarma, dokud to nenastavíme.</li>
-        <li><b>Záloha:</b> vrací se jen při plném nasazení? Do kdy od konce Restartu ji musí klient ×4 uplatnit?</li>
-        <li><b>Koučink s Mirkem</b> zatím ne — nejdřív vyzkoušet s 2–3 klienty, pak 1 sezení do Launch Boostu.</li>
-        <li><b>Elite (120 000 Kč)</b> — délka? A je jen o kousek dražší než Launch Boost bez zálohy (97 400).</li>
-      </ul>
-    </div>
 
   </div>
 </section>
@@ -1482,7 +1551,9 @@
     }
     lastY=y;
   }
-  /* implementace: bez scroll morphu — --gp zůstává 1 (Up-Grade) */
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',function(){range0=null;upd();});
+  window.addEventListener('load',function(){range0=null;upd();});
 
   function morphLogo(){
     var svg=document.querySelector('.nav .brand-logo');
@@ -1515,7 +1586,7 @@
     cta.innerHTML='<span class="cta-stack"><span class="cta-a">'+a+
       '</span><span class="cta-b">Chci svůj Up-Grade</span></span>';
   }
-  function init(){morphLogo();morphCta();}
+  function init(){morphLogo();morphCta();upd();}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}
   else{init();}
 })();
