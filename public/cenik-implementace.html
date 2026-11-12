@@ -8,7 +8,7 @@
 <meta name="description" content="Přímá implementace: celý akviziční systém — strategii, funnely, reklamu, automatizace i Velín — postavím a spustím za tebe. 170 000 Kč, max. 4 klienti, licence Velínu zdarma. Domluv si informační schůzku.">
 <!--
   12. 11. 2026: Launch Boost se přesunul do programu Up-Grade (/cenik-upgrade). Tady jen Přímá implementace
-  (dřív Elite) — „všechno nastavím za tebe“, 170 000 Kč; Launch Boost jen jako odkazová karta.
+  (dřív Elite) — „všechno nastavím za tebe“, 170 000 Kč. 13. 11.: Launch Boost z této stránky úplně pryč (karta i žebřík).
   /cenik-implementace (14. 10. 2026): odvozeno z /cenik-upgrade — jen Launch Boost + Elite, statický hero (bez scroll morphu, --gp zůstává 1), sekce Velín, Co dál.
   Při změně Launch Boost / Elite / Velín upravit i cenik-upgrade.html (Velín + Co dál jsou na obou).
   ---- původní poznámka z cenik-upgrade: ----
@@ -472,6 +472,7 @@
   .cenik-group-h span{font-size:14px;color:var(--dk-muted)}
   .cenik.cenik-3{grid-template-columns:repeat(3,1fr)}
   .cenik.cenik-2{grid-template-columns:repeat(2,1fr)}
+  .cenik.cenik-1{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
   @media(max-width:980px){.cenik.cenik-3,.cenik.cenik-2{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
   .c-motto{font-family:"League Spartan",sans-serif;font-weight:700;font-size:16px;color:var(--dk-text);margin:-10px 0 14px;opacity:.9}
   .c-list li.perk{color:var(--dk-text);font-weight:700;font-size:13.5px}
@@ -651,18 +652,17 @@
   </div>
 </section>
 
-<!-- ======================= CENOVÉ KARTY (12. 11. 2026: Přímá implementace 170 000 Kč; Launch Boost je v Up-Grade) ======================= -->
+<!-- ======================= CENOVÉ KARTY (12. 11. 2026: Přímá implementace 170 000 Kč, bez Launch Boostu) ======================= -->
 <section class="section sec-dark cenik-sec">
   <div class="wrap">
     <div style="text-align:center;position:relative">
       <span class="lr-kicker">Investice</span>
       <h2 class="display h-section" style="color:#fff">Přímá implementace <span class="lr-grad-text">pro tebe</span></h2>
       <p class="h-sub" style="margin:0 auto;max-width:700px">Všechno postavím, nastavím a spustím za tebe — strategii, funnely,
-      reklamu, automatizace i Velín. Cílem je reklama, která přináší <b>platící zákazníky</b> — stabilně a předvídatelně.
-      Když chceš systém stavět se mnou a naučit se ho řídit, je tu <b>Launch Boost</b> v programu Up-Grade.</p>
+      reklamu, automatizace i Velín. Cílem je reklama, která přináší <b>platící zákazníky</b> — stabilně a předvídatelně.</p>
     </div>
 
-    <div class="cenik cenik-2">
+    <div class="cenik cenik-1">
 
       <!-- PŘÍMÁ IMPLEMENTACE (gradient) — done for you, dřív Elite -->
       <div class="lr-card cena-card v-elite reveal">
@@ -693,29 +693,6 @@
         <a class="btn btn-elite" data-cta-pos="impl_direct" href="/up-great-dotaznik">Chci přímou implementaci</a>
         <span class="c-pop"><i></i>„Nechci marketing stavět sám. Chci ho delegovat.“</span>
       </div>
-
-      <!-- LAUNCH BOOST — teď součást programu Up-Grade (jen odkaz) -->
-      <div class="lr-card cena-card v-launch reveal">
-        <div class="c-rib-clip"><div class="c-ribbon r-launch">V Up-Grade</div></div>
-        <div class="c-name">Launch Boost</div>
-        <div class="c-tag">součást půlročního programu Up-Grade</div>
-        <div class="c-motto">Postavme to spolu — a nauč se to řídit.</div>
-        <div class="c-price p-launch">97 400<small>Kč</small></div>
-        <div class="c-eur">pro absolventy Restartu od 6× 12 900 Kč · hned −15 %</div>
-        <ul class="c-list c-list-top">
-          <li class="gift"><svg class="ico"><use href="#i-rocket"/></svg>Dva protokoly na spuštění — nastavíme je spolu ve Velínu</li>
-        </ul>
-        <p class="c-purpose">Pro ty, kdo chtějí systém postavit se mnou, rozumět mu a dál ho řídit sami.</p>
-        <ul class="c-list">
-          <li><svg class="ico"><use href="#i-zap"/></svg><span><b>Funnel na ohřáté publikum</b> — první klienti co nejrychleji</span></li>
-          <li><svg class="ico"><use href="#i-trend"/></svg><span><b>Funnel na studené publikum</b> — mnohem větší kapacita trhu</span></li>
-          <li><svg class="ico"><use href="#i-monitor"/></svg><span><b>Bonusové funkce Velínu</b> + strategie pro marketing a automatizaci</span></li>
-          <li><svg class="ico"><use href="#i-video"/></svg><span><b>Půldenní natáčení</b> a <b>přímá linka na Denise</b></span></li>
-          <li><svg class="ico"><use href="#i-chart"/></svg><span><b>Garance návratnosti 1 : 3</b> — jinak další měsíce zdarma</span></li>
-        </ul>
-        <a class="btn btn-launch" data-cta-pos="impl_to_launch" href="/cenik-upgrade?v=launch#investice">Ceník Up-Grade a Launch Boost</a>
-        <span class="c-pop"><i></i>„Chci to postavit sám — ale s tebou po boku.“</span>
-      </div>
     </div>
 
     <!-- žebřík odpovědnosti -->
@@ -726,7 +703,6 @@
       </div>
       <div class="ladder-legend"><span class="lg-you">tvoříš ty</span><span class="lg-we">tvořím já</span></div>
       <div class="ladder-row r-mastery"><b>Up-Grade</b><div class="ladder-bar" style="--we:22%"><i></i></div><span>implementuješ ty + vedu tě a kontroluju</span></div>
-      <div class="ladder-row r-launch"><b>Launch Boost</b><div class="ladder-bar" style="--we:55%"><i></i></div><span>funnely nastavujeme společně, klíčové části dotahuju já</span></div>
       <div class="ladder-row r-elite"><b>Přímá implementace</b><div class="ladder-bar" style="--we:90%"><i></i></div><span>strategii i exekuci přebírám já — ty rozhoduješ</span></div>
     </div>
 
@@ -835,7 +811,7 @@
       </div>
       <div class="big-extra-item">
         <span class="big-extra-ico"><svg class="ico"><use href="#i-monitor"/></svg></span>
-        <div><b>V Up-Grade v ceně</b><span>Základní funkce po celou dobu programu, v Launch Boostu i bonusové funkce. Licence napořád pro klienty programu za 20 000 Kč místo 45 000 Kč.</span></div>
+        <div><b>V Up-Grade v ceně</b><span>Základní funkce po celou dobu programu. Licence napořád pro klienty programu za 20 000 Kč místo 45 000 Kč.</span></div>
       </div>
       <div class="big-extra-item">
         <span class="big-extra-ico"><svg class="ico"><use href="#i-package"/></svg></span>
