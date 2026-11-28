@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop: Automatizuj své podnikání s AI | Leadership Restart</title>
+<meta name="description" content="Online workshop: postav si agentské flow, které za tebe automatizuje procesy v podnikání. 2 setkání po 1,5 hodině. Pro členy Leadership Restart a Leadership Up-Grade zdarma.">
+<link rel="canonical" href="https://leadershiprestart.cz/workshop-ai">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Automatizuj své podnikání. Jednodušeji než dřív.">
+<meta property="og:description" content="Online workshop Leadership Restart: agentské flow pro automatizaci procesů v tvém podnikání. 2 setkání × 1,5 h.">
+<!--
+  /workshop-ai – bonusový online workshop „Automatizuj své podnikání s AI“ (prosinec 2026).
+  Cena: 6 000 Kč za setkání, 12 000 Kč za obě; členové s předplaceným Leadership Restart / Up-Grade zdarma.
+  TERMÍNY: jediné místo je objekt TERMINY ve skriptu dole (datum, čas, Meet). Uzávěrka registrace = 4 dny před začátkem
+  (počítá se sama, po ní se termín na stránce zavře). Při změně termínu upravit ještě:
+    - události v Google Kalendáři denis@leadershiprestart.cz („🤖 Workshop: Automatizuj své podnikání s AI – 1./2. setkání“),
+    - popisky možností v dotazníku Velínu „Workshop AI – registrace“ (slug workshop-ai, id a4f974b8-2a7a-4229-9b90-35279f1c517d),
+    - texty a odkazy „přidat do kalendáře“ v automatizacích Velínu „Workshop AI: potvrzení registrace – 1./2. setkání“,
+    - soubory assets/workshop-ai/setkani-1.ics a setkani-2.ics.
+  Registrace: formulář níže posílá odpověď do Velínu (POST /api/submit/workshop-ai → worker přepošle do Dotazníků).
+  Štítky workshop-ai-1 / workshop-ai-2 spouští potvrzovací e-mail s odkazem na Meet; seznam přihlášených = odpovědi dotazníku ve Velínu.
+-->
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+<link rel="alternate icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=22">
+<style>
+  body{padding-top:58px}
+  .ws .wrap{max-width:1120px}
+
+  /* ---------- hero ---------- */
+  .ws-hero{position:relative;padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,90px);overflow:hidden}
+  .ws-hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;
+    background:radial-gradient(closest-side,rgba(0,128,255,.22),transparent 70%);pointer-events:none}
+  .ws-hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:55vw;height:55vw;max-width:700px;max-height:700px;
+    background:radial-gradient(closest-side,rgba(255,99,57,.16),transparent 70%);pointer-events:none}
+  .ws-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .ws-h1{font-size:clamp(36px,5.6vw,72px);color:#fff;margin:22px 0 18px}
+  .ws-lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink-soft);max-width:560px}
+  .ws-lead b{color:var(--ink)}
+  .ws-facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px;padding:0;list-style:none}
+  .ws-facts li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);
+    background:rgba(255,255,255,.05);border:1px solid var(--glass-brd);border-radius:999px;padding:8px 14px}
+  .ws-facts svg{width:16px;height:16px;flex:none;color:var(--teal-deep)}
+  .ws-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .ws-ctas .btn{padding:14px 26px 12px;font-size:13.5px}
+  .ws-free{margin-top:16px;font-size:14px;color:var(--ink-soft)}
+  .ws-free b{color:#7ee2a8}
+
+  /* agentské flow (vizuál) */
+  .flow{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--glass-brd);border-radius:28px;padding:clamp(20px,3vw,30px);
+    box-shadow:0 40px 90px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .flow-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:12px;
+    font-family:"League Spartan",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .flow-live{display:inline-flex;align-items:center;gap:7px;color:#7ee2a8}
+  .flow-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .node{position:relative;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;
+    background:rgba(11,14,19,.65);border:1px solid rgba(255,255,255,.08)}
+  .node + .link{height:26px;margin-left:34px;border-left:2px dashed rgba(126,193,255,.35);position:relative}
+  .link::after{content:"";position:absolute;left:-5px;top:0;width:8px;height:8px;border-radius:50%;background:var(--azure);
+    animation:travel 2.4s ease-in-out infinite}
+  @keyframes travel{0%{top:-4px;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:22px;opacity:0}}
+  .node-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:19px}
+  .n-trig .node-ico{background:rgba(255,99,57,.16);color:#ff8a66}
+  .n-ai{border-color:rgba(0,128,255,.4);background:linear-gradient(120deg,rgba(0,128,255,.16),rgba(11,14,19,.7))}
+  .n-ai .node-ico{background:var(--r21-grad);color:#fff}
+  .n-act .node-ico{background:rgba(52,211,153,.14);color:#7ee2a8}
+  .node b{display:block;color:#fff;font-size:14.5px;line-height:1.3}
+  .node span{display:block;color:var(--ink-soft);font-size:12.5px;line-height:1.4}
+  .node .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts .node{padding:12px}
+  .acts .node-ico{width:34px;height:34px;font-size:16px;border-radius:10px}
+  .flow-foot{margin-top:16px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft)}
+  .flow-foot b{color:#7ee2a8}
+
+  /* ---------- sekce ---------- */
+  .ws-sec{padding:clamp(60px,8vw,104px) 0;position:relative}
+  .ws-sec.alt{background:linear-gradient(180deg,var(--dark),var(--pearl))}
+  .ws-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+  .ws-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .ws-head.center .h-sub{margin:0 auto}
+
+  .gain{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .gain .glass-card{padding:24px}
+  .gain-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;
+    background:rgba(0,128,255,.14);color:var(--azure);font-size:20px}
+  .gain h3{font-size:18px}
+
+  /* program 2 setkání */
+  .prog{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .prog .glass-card{position:relative;overflow:hidden}
+  .prog-n{font-family:"League Spartan",sans-serif;font-weight:800;font-size:68px;line-height:1;position:absolute;right:20px;top:14px;
+    background:var(--r21-grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.28}
+  .prog-k{font-family:"League Spartan",sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep)}
+  .prog h3{margin:10px 0 12px;font-size:22px}
+  .prog ul{list-style:none;display:grid;gap:9px;margin-top:6px}
+  .prog li{position:relative;padding-left:26px;color:var(--ink-soft);font-size:15px}
+  .prog li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border-radius:4px;background:var(--r21-grad)}
+  .prog-note{margin-top:18px;text-align:center;color:var(--ink-soft);font-size:15px}
+  .prog-note b{color:var(--ink)}
+
+  /* cena */
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:920px;margin:0 auto}
+  .price-card{border-radius:26px;padding:clamp(24px,3.4vw,36px);border:1px solid var(--glass-brd);background:var(--glass);position:relative}
+  .price-card.member{border-color:rgba(52,211,153,.45);background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(255,255,255,.02));
+    box-shadow:0 30px 80px rgba(52,211,153,.12)}
+  .price-badge{position:absolute;top:-13px;left:24px;font-family:"League Spartan",sans-serif;font-weight:700;font-size:11.5px;
+    letter-spacing:.14em;text-transform:uppercase;padding:7px 12px 5px;border-radius:999px;background:#34d399;color:#06281a}
+  .price-k{font-family:"League Spartan",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .price-v{font-family:"League Spartan",sans-serif;font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;color:#fff;margin:14px 0 6px}
+  .price-v s{font-size:.42em;color:var(--ink-soft);font-weight:700;margin-left:8px}
+  .price-v.free{color:#7ee2a8}
+  .price-d{color:var(--ink-soft);font-size:15px}
+  .price-rows{margin-top:18px;border-top:1px solid var(--glass-brd);padding-top:14px;display:grid;gap:8px;font-size:15px}
+  .price-rows div{display:flex;justify-content:space-between;gap:12px;color:var(--ink-soft)}
+  .price-rows b{color:var(--ink);white-space:nowrap}
+
+  /* termíny + registrace */
+  .reg{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,3vw,36px);align-items:start}
+  .slots{display:grid;gap:14px}
+  .slot{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-brd)}
+  .slot-date{flex:none;width:64px;height:68px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(0,128,255,.12);border:1px solid rgba(0,128,255,.3)}
+  .slot-date b{font-family:"League Spartan",sans-serif;font-size:28px;line-height:1;color:#fff}
+  .slot-date span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azure);margin-top:3px}
+  .slot-t b{display:block;color:#fff;font-size:16px}
+  .slot-t span{display:block;color:var(--ink-soft);font-size:14px}
+  .slot-t em{display:block;font-style:normal;font-size:13px;color:#ffb199;margin-top:4px}
+  .slot.closed{opacity:.55}
+  .slot.closed em{color:var(--ink-soft)}
+  .reg-note{color:var(--ink-soft);font-size:14px;margin-top:4px}
+
+  .form{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);
+    border-radius:28px;padding:clamp(22px,3.4vw,36px);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  .form h3{font-family:"League Spartan",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.4vw,28px);color:#fff;margin-bottom:6px}
+  .form > p{color:var(--ink-soft);font-size:15px;margin-bottom:20px}
+  .fld{display:grid;gap:7px;margin-bottom:16px}
+  .fld > label,.fld > .lbl{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .fld .opt{font-weight:500;color:var(--ink-soft)}
+  .fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld textarea{
+    width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(11,14,19,.7);border:1.5px solid rgba(255,255,255,.14);
+    border-radius:13px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .fld textarea{min-height:88px;resize:vertical}
+  .fld input:focus,.fld textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,128,255,.18)}
+  .fld input::placeholder,.fld textarea::placeholder{color:#5f6878}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .choice{display:grid;gap:9px}
+  .ch{position:relative;display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:14px;cursor:pointer;
+    background:rgba(11,14,19,.55);border:1.5px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
+  .ch:hover{border-color:rgba(255,255,255,.26)}
+  .ch input{position:absolute;opacity:0;pointer-events:none}
+  .ch .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.3);margin-top:1px;display:grid;place-items:center;transition:all .2s}
+  .ch input[type=radio] + .box{border-radius:50%}
+  .ch .box::after{content:"";width:10px;height:10px;border-radius:3px;background:#fff;transform:scale(0);transition:transform .2s}
+  .ch input[type=radio] + .box::after{border-radius:50%}
+  .ch input:checked + .box{background:var(--teal);border-color:var(--teal)}
+  .ch input:checked + .box::after{transform:scale(1)}
+  .ch input:focus-visible + .box{box-shadow:0 0 0 4px rgba(0,128,255,.3)}
+  .ch:has(input:checked){border-color:rgba(0,128,255,.7);background:rgba(0,128,255,.1)}
+  .ch-t{font-size:15px;color:var(--ink);line-height:1.45}
+  .ch-t small{display:block;color:var(--ink-soft);font-size:13px}
+  .ch.off{opacity:.5;cursor:not-allowed}
+  .ch .free-pill{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:#06281a;background:#34d399;border-radius:999px;padding:2px 8px;vertical-align:1px}
+  .consent{font-size:13px;color:var(--ink-soft);margin:6px 0 18px}
+  .consent a{color:var(--teal-deep);font-weight:700}
+  .err{display:none;margin:0 0 14px;padding:11px 14px;border-radius:12px;background:rgba(255,99,57,.12);border:1px solid rgba(255,99,57,.4);color:#ffb199;font-size:14px}
+  .err.on{display:block}
+  .submit{width:100%;padding:16px 22px 14px;font-size:14px}
+  .submit[disabled]{opacity:.6;cursor:wait;transform:none}
+  .sum{margin:-4px 0 16px;font-size:14px;color:var(--ink-soft)}
+  .sum b{color:#fff}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  .done{display:none;text-align:center;padding:10px 4px}
+  .done.on{display:block}
+  .done-ico{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(52,211,153,.16);color:#7ee2a8;font-size:30px}
+  .done h3{margin-bottom:10px}
+  .done p{color:var(--ink-soft);font-size:15px}
+  .done-list{list-style:none;display:grid;gap:10px;margin:20px 0 0;text-align:left}
+  .done-list li{padding:14px 16px;border-radius:14px;background:rgba(11,14,19,.55);border:1px solid var(--glass-brd)}
+  .done-list b{display:block;color:#fff}
+  .done-list a{display:inline-block;margin-top:8px;margin-right:14px;font-size:13.5px;font-weight:700;color:var(--teal-deep)}
+  .closed-all{display:none;text-align:center;padding:24px 6px}
+  .closed-all.on{display:block}
+
+  .faq summary{color:#fff;font-weight:700}
+
+  /* ---------- závěr ---------- */
+  .ws-final{text-align:center}
+  .ws-final .h-section{max-width:820px;margin-left:auto;margin-right:auto}
+
+  @media(max-width:960px){
+    .ws-hero-grid,.reg{grid-template-columns:1fr}
+    .gain{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:680px){
+    .prog,.price,.two{grid-template-columns:1fr}
+    .gain{grid-template-columns:1fr}
+    .acts{grid-template-columns:1fr}
+    .price-card.member{margin-top:8px}
+    .ws-ctas .btn{width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){.link::after,.flow-live::before{animation:none}}
+</style>
+</head>
+<body class="ws">
+<div id="siteNav"></div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="ws-hero">
+  <div class="wrap ws-hero-grid">
+    <div>
+      <span class="kicker">Online workshop · prosinec 2026</span>
+      <h1 class="display ws-h1">Automatizuj své podnikání. <span class="grad-text">Jednodušeji než dřív.</span></h1>
+      <p class="ws-lead">Online workshop, na kterém si <b>postavíš agentské flow</b>. To za tebe automatizuje procesy v podnikání, které teď děláš ručně a pořád dokola.</p>
+      <ul class="ws-facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 setkání × 1,5 hodiny</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online přes Google Meet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span data-hero-dates>9. a 16. 12. 2026</span></li>
+      </ul>
+      <div class="ws-ctas">
+        <a href="#registrace" class="btn btn-r21" data-cta-pos="hero">Chci místo na workshopu</a>
+        <a href="#program" class="btn btn-ghost on-dark">Co se naučíš</a>
+      </div>
+      <p class="ws-free">Máš předplacený <b>Leadership Restart</b> nebo <b>Leadership Up-Grade</b>? Workshop máš <b>zdarma</b>.</p>
+    </div>
+
+    <div class="flow" aria-hidden="true">
+      <div class="flow-top"><span>Tvoje agentské flow</span><span class="flow-live">Běží samo</span></div>
+      <div class="node n-trig"><div class="node-ico">✉</div><div><b>Přijde poptávka</b><span>e-mail, formulář, zpráva</span></div><span class="tag">spouštěč</span></div>
+      <div class="link"></div>
+      <div class="node n-ai"><div class="node-ico">✦</div><div><b>AI agent ji zpracuje</b><span>pochopí, roztřídí, připraví odpověď</span></div><span class="tag">agent</span></div>
+      <div class="link"></div>
+      <div class="acts">
+        <div class="node n-act"><div class="node-ico">↩</div><div><b>Odpoví</b><span>tvým tónem</span></div></div>
+        <div class="node n-act"><div class="node-ico">▦</div><div><b>Zapíše</b><span>do CRM / tabulky</span></div></div>
+        <div class="node n-act"><div class="node-ico">◷</div><div><b>Naplánuje</b><span>schůzku v kalendáři</span></div></div>
+        <div class="node n-act"><div class="node-ico">↻</div><div><b>Připomene</b><span>follow-up za 3 dny</span></div></div>
+      </div>
+      <div class="flow-foot"><span>Bez programování</span><span>Ušetřený čas: <b>hodiny týdně</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CO SI ODNESEŠ ================= -->
+<section class="ws-sec alt">
+  <div class="wrap">
+    <div class="ws-head">
+      <span class="kicker">Co si odneseš</span>
+      <h2 class="display h-section">Ne přednáška. <span class="grad-text">Hotové flow.</span></h2>
+      <p class="h-sub">Pracujeme na tvém podnikání. Z workshopu odcházíš s automatizací, která běží, ne se zápiskem, ke kterému se už nevrátíš.</p>
+    </div>
+    <div class="gain">
+      <div class="glass-card reveal"><div class="gain-ico">◎</div><h3>Najdeš, co automatizovat</h3><p>Projdeme tvoje procesy a vybereme ty, které ti berou nejvíc času a dají se předat AI.</p></div>
+      <div class="glass-card reveal"><div class="gain-ico">✦</div><h3>Postavíš agentské flow</h3><p>Krok za krokem: spouštěč, AI agent, akce. Bez programování, s nástroji, které zvládneš sám/sama.</p></div>
+      <div class="glass-card reveal"><div class="gain-ico">⇄</div><h3>Napojíš své nástroje</h3><p>E-mail, kalendář, tabulky, CRM. Flow pracuje s tím, co už v podnikání používáš.</p></div>
+      <div class="glass-card reveal"><div class="gain-ico">↗</div><h3>Získáš zpátky čas</h3><p>Rutinu převezme agent. Ty se můžeš věnovat klientům, strategii a růstu.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAM ================= -->
+<section class="ws-sec" id="program">
+  <div class="wrap">
+    <div class="ws-head center">
+      <span class="kicker">Program</span>
+      <h2 class="display h-section">Dvě setkání, <span class="grad-text">jeden výsledek</span></h2>
+      <p class="h-sub">Každé setkání trvá 1,5 hodiny a dává smysl i samo o sobě. Nejvíc si ale odneseš, když přijdeš na obě.</p>
+    </div>
+    <div class="prog">
+      <div class="glass-card reveal">
+        <span class="prog-n">01</span>
+        <span class="prog-k" data-prog-date="0">1. setkání</span>
+        <h3 class="display">Od rutiny k prvnímu agentovi</h3>
+        <ul>
+          <li>Jak funguje agentské flow a proč je dnes jednodušší než dřív</li>
+          <li>Mapa tvých procesů: co ti bere nejvíc času</li>
+          <li>Vybereme jeden proces a postavíme na něm prvního agenta</li>
+          <li>Odcházíš s fungujícím flow, které si můžeš hned pustit</li>
+        </ul>
+      </div>
+      <div class="glass-card reveal">
+        <span class="prog-n">02</span>
+        <span class="prog-k" data-prog-date="1">2. setkání</span>
+        <h3 class="display">Napojení, ladění a další procesy</h3>
+        <ul>
+          <li>Napojíme flow na tvůj e-mail, kalendář, tabulky nebo CRM</li>
+          <li>Doladíme, aby agent psal a rozhodoval tak, jak chceš ty</li>
+          <li>Pojistky: kdy má agent počkat na tvoje schválení</li>
+          <li>Plán, co automatizovat dál, aby podnikání běželo samo</li>
+        </ul>
+      </div>
+    </div>
+    <p class="prog-note">Můžeš přijít <b>na jedno nebo na obě setkání</b>. Vybereš si při registraci.</p>
+  </div>
+</section>
+
+<!-- ================= CENA ================= -->
+<section class="ws-sec alt" id="cena">
+  <div class="wrap">
+    <div class="ws-head center">
+      <span class="kicker">Cena</span>
+      <h2 class="display h-section">Kolik workshop <span class="grad-text">stojí</span></h2>
+    </div>
+    <div class="price">
+      <div class="price-card reveal">
+        <div class="price-k">Hodnota workshopu</div>
+        <div class="price-v">12 000 Kč</div>
+        <p class="price-d">Celková cena za obě setkání.</p>
+        <div class="price-rows">
+          <div><span>1. setkání (1,5 h)</span><b>6 000 Kč</b></div>
+          <div><span>2. setkání (1,5 h)</span><b>6 000 Kč</b></div>
+        </div>
+      </div>
+      <div class="price-card member reveal">
+        <span class="price-badge">Pro členy programu</span>
+        <div class="price-k">Leadership Restart / Up-Grade</div>
+        <div class="price-v free">Zdarma <s>12 000 Kč</s></div>
+        <p class="price-d">Máš předplacené členství v programu Leadership Restart nebo Leadership Up-Grade? Workshop je pro tebe celý zdarma, na jedno i na obě setkání.</p>
+        <div class="price-rows">
+          <div><span>1. setkání</span><b>0 Kč</b></div>
+          <div><span>2. setkání</span><b>0 Kč</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TERMÍNY + REGISTRACE ================= -->
+<section class="ws-sec" id="registrace">
+  <div class="wrap">
+    <div class="ws-head">
+      <span class="kicker">Registrace</span>
+      <h2 class="display h-section">Zarezervuj si <span class="grad-text">místo</span></h2>
+      <p class="h-sub">Místo je potřeba si zarezervovat nejpozději <b style="color:#fff">4 dny před setkáním</b>. Po registraci ti přijde e-mail s odkazem na Google Meet a pozvánkou do kalendáře.</p>
+    </div>
+    <div class="reg">
+      <div>
+        <div class="slots" id="slots"></div>
+        <p class="reg-note" style="margin-top:16px">Obě setkání jsou online přes Google Meet. Stačí notebook a připojení k internetu.</p>
+      </div>
+
+      <div class="form">
+        <form id="wsForm" novalidate>
+          <h3>Registrace na workshop</h3>
+          <p>Zabere to minutu.</p>
+          <div class="err" id="wsErr" role="alert"></div>
+
+          <div class="fld">
+            <span class="lbl">Na které setkání chceš přijít?</span>
+            <div class="choice" id="wsTerms"></div>
+          </div>
+
+          <div class="two">
+            <div class="fld"><label for="f-name">Jméno a příjmení</label><input type="text" id="f-name" name="fullname" autocomplete="name" placeholder="Jana Nováková" required></div>
+            <div class="fld"><label for="f-email">E-mail</label><input type="email" id="f-email" name="email" autocomplete="email" placeholder="jmeno@email.cz" required></div>
+          </div>
+          <div class="fld"><label for="f-phone">Telefon</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="+420 603 123 456" required></div>
+
+          <div class="fld">
+            <span class="lbl">Jsi v programu?</span>
+            <div class="choice">
+              <label class="ch"><input type="radio" name="clenstvi" value="restart"><span class="box"></span><span class="ch-t">Mám předplacený Leadership Restart<span class="free-pill">ZDARMA</span></span></label>
+              <label class="ch"><input type="radio" name="clenstvi" value="upgrade"><span class="box"></span><span class="ch-t">Mám předplacený Leadership Up-Grade<span class="free-pill">ZDARMA</span></span></label>
+              <label class="ch"><input type="radio" name="clenstvi" value="ne"><span class="box"></span><span class="ch-t">Zatím nejsem v programu<small>6 000 Kč za setkání. Platební údaje ti pošleme e-mailem.</small></span></label>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label for="f-what">Co bys chtěl/a automatizovat jako první? <span class="opt">(nepovinné)</span></label>
+            <textarea id="f-what" name="what" placeholder="Např. odpovídání na poptávky, fakturace, follow-upy po hovorech…"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label>Nevyplňuj <input type="text" name="web" tabindex="-1" autocomplete="off" data-hp></label></div>
+
+          <p class="sum" id="wsSum"></p>
+          <p class="consent">Odesláním registrace souhlasíš se zpracováním osobních údajů podle <a href="gdpr.html" target="_blank" rel="noopener">těchto zásad</a> za účelem organizace workshopu.</p>
+          <button type="submit" class="btn btn-r21 submit" id="wsSubmit">Zarezervovat místo</button>
+        </form>
+
+        <div class="done" id="wsDone" aria-live="polite">
+          <div class="done-ico">✓</div>
+          <h3>Máš místo!</h3>
+          <p>Potvrzení s odkazem na Google Meet ti právě letí do e-mailu. Ulož si setkání do kalendáře:</p>
+          <ul class="done-list" id="wsDoneList"></ul>
+        </div>
+
+        <div class="closed-all" id="wsClosed">
+          <h3>Registrace je uzavřená</h3>
+          <p style="color:var(--ink-soft);margin-top:8px">Na workshop se už registrovat nedá. Napiš nám na <a href="mailto:podpora@leadershiprestart.cz" style="color:var(--teal-deep);font-weight:700">podpora@leadershiprestart.cz</a> a dáme ti vědět o dalším termínu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="ws-sec alt">
+  <div class="wrap">
+    <div class="ws-head center">
+      <span class="kicker">Časté otázky</span>
+      <h2 class="display h-section">Než se <span class="grad-text">zaregistruješ</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Musím umět programovat?</summary><div class="faq-a">Ne. Flow skládáme z hotových nástrojů a AI agentů. Když umíš používat e-mail a tabulku, zvládneš to.</div></details>
+      <details><summary>Můžu přijít jen na jedno setkání?</summary><div class="faq-a">Ano. Každé setkání dává smysl samo o sobě. Na prvním postavíš prvního agenta, na druhém ho napojíš na své nástroje a doladíš. Nejvíc si odneseš z obou.</div></details>
+      <details><summary>Je to pro členy programu opravdu zdarma?</summary><div class="faq-a">Ano. Pokud máš předplacené členství v programu Leadership Restart nebo Leadership Up-Grade, máš obě setkání zdarma. Při registraci jen zaškrtni svůj program.</div></details>
+      <details><summary>Co si mám připravit?</summary><div class="faq-a">Notebook (ne jen telefon), připojení k internetu a 2–3 činnosti, které v podnikání děláš pořád dokola. Z jedné z nich postavíme tvoje první flow.</div></details>
+      <details><summary>Do kdy se musím registrovat?</summary><div class="faq-a">Nejpozději 4 dny před setkáním. Potřebujeme se na tebe a tvoje procesy připravit. Po uzávěrce se termín na stránce sám zavře.</div></details>
+      <details><summary>Co když mi termín nakonec nevyjde?</summary><div class="faq-a">Stačí odpovědět na potvrzovací e-mail nebo napsat na <a href="mailto:podpora@leadershiprestart.cz" style="color:var(--teal-deep);font-weight:700">podpora@leadershiprestart.cz</a>.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZÁVĚR ================= -->
+<section class="ws-sec ws-final">
+  <div class="wrap">
+    <span class="kicker">Míst je omezeně</span>
+    <h2 class="display h-section">Ať tvoje podnikání <span class="grad-text">pracuje za tebe</span></h2>
+    <p class="h-sub" style="margin:0 auto 28px">2 online setkání po 1,5 hodině. Pro členy Leadership Restart a Up-Grade zdarma.</p>
+    <a href="#registrace" class="btn btn-r21" style="padding:14px 28px 12px;font-size:13.5px" data-cta-pos="final">Chci místo na workshopu</a>
+  </div>
+</section>
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="assets/site.js?v=21"></script>
+<script>
+// CTA v navigaci vede na registraci workshopu (site.js jinak staví odkaz na kvalifikaci do výzvy)
+(function(){
+  function fix(){ var c=document.querySelector('.nav-links a.nav-cta'); if(!c) return false; c.href='#registrace'; c.removeAttribute('target'); c.textContent='Registrace'; c.dataset.ctaPos='nav_workshop'; return true; }
+  if(!fix()){ document.addEventListener('DOMContentLoaded', fix); var n=0, t=setInterval(function(){ if(fix()||++n>20) clearInterval(t); },100); }
+})();
+</script>
+<script>
+/* ===== TERMÍNY – jediné místo na stránce, kde se mění datum a čas (Europe/Prague, v prosinci CET = UTC+1) =====
+   start/end = ISO s posunem +01:00; uzávěrka registrace = 4 dny před startem (DEADLINE_DAYS).
+   value = hodnota možnosti v dotazníku Velínu (neměnit), tag = štítek, který spustí potvrzovací e-mail s Meetem. */
+var TERMINY = [
+  { value:'termin-1', tag:'workshop-ai-1', nazev:'1. setkání', start:'2026-12-09T15:00:00+01:00', end:'2026-12-09T16:30:00+01:00',
+    ics:'assets/workshop-ai/setkani-1.ics', gcal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Workshop%3A%20Automatizuj%20sv%C3%A9%20podnik%C3%A1n%C3%AD%20s%20AI%20%E2%80%93%201.%20setk%C3%A1n%C3%AD&dates=20261209T140000Z/20261209T153000Z&details=Online%20workshop%20Leadership%20Restart%20%281%2C5%20h%29.%0AP%C5%99ipojen%C3%AD%3A%20https%3A//meet.google.com/syi-omfh-zda%0Ahttps%3A//leadershiprestart.cz/workshop-ai&location=https%3A//meet.google.com/syi-omfh-zda&ctz=Europe/Prague' },
+  { value:'termin-2', tag:'workshop-ai-2', nazev:'2. setkání', start:'2026-12-16T15:00:00+01:00', end:'2026-12-16T16:30:00+01:00',
+    ics:'assets/workshop-ai/setkani-2.ics', gcal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Workshop%3A%20Automatizuj%20sv%C3%A9%20podnik%C3%A1n%C3%AD%20s%20AI%20%E2%80%93%202.%20setk%C3%A1n%C3%AD&dates=20261216T140000Z/20261216T153000Z&details=Online%20workshop%20Leadership%20Restart%20%281%2C5%20h%29.%0AP%C5%99ipojen%C3%AD%3A%20https%3A//meet.google.com/vxo-xjqr-juz%0Ahttps%3A//leadershiprestart.cz/workshop-ai&location=https%3A//meet.google.com/vxo-xjqr-juz&ctz=Europe/Prague' }
+];
+var DEADLINE_DAYS = 4;
+var CLENSTVI = {
+  restart: { label:'Mám předplacený Leadership Restart', tag:'workshop-zdarma' },
+  upgrade: { label:'Mám předplacený Leadership Up-Grade', tag:'workshop-zdarma' },
+  ne:      { label:'Zatím nejsem v programu', tag:'workshop-placeny' }
+};
+var FORM = { id:'workshop-ai', name:'Workshop AI – registrace', url:'/api/submit/workshop-ai' };
+
+(function(){
+  var TZ = 'Europe/Prague';
+  var DAYS = ['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+  var DAYS_S = ['ne','po','út','st','čt','pá','so'];
+  function parts(d){
+    var f = new Intl.DateTimeFormat('cs-CZ',{timeZone:TZ,weekday:'short',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    var o = {}; f.formatToParts(d).forEach(function(p){ o[p.type]=p.value; });
+    var wd = new Date(d.toLocaleString('en-US',{timeZone:TZ})).getDay();
+    return { day:+o.day, month:+o.month, year:+o.year, time:o.hour+':'+o.minute, wd:wd };
+  }
+  TERMINY.forEach(function(t){
+    t.s = new Date(t.start); t.e = new Date(t.end);
+    t.dl = new Date(t.s.getTime() - DEADLINE_DAYS*864e5);
+    var p = parts(t.s), pe = parts(t.e), pd = parts(t.dl);
+    t.p = p;
+    t.kratce = DAYS_S[p.wd]+' '+p.day+'. '+p.month+'. '+p.year+', '+p.time+'–'+pe.time;
+    t.dlouze = DAYS[p.wd]+' '+p.day+'. '+p.month+'. '+p.year+', '+p.time+'–'+pe.time;
+    t.uzaverka = DAYS_S[pd.wd]+' '+pd.day+'. '+pd.month+'. v '+pd.time;
+  });
+  function isOpen(t){ return Date.now() < t.dl.getTime(); }
+  var MONTHS = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+
+  // hero + program: datum z TERMINY
+  var hd = document.querySelector('[data-hero-dates]');
+  if(hd){ var a=TERMINY[0].p, b=TERMINY[1].p; hd.textContent = (a.month===b.month ? a.day+'. a '+b.day+'. '+a.month+'. ' : a.day+'. '+a.month+'. a '+b.day+'. '+b.month+'. ')+a.year; }
+  document.querySelectorAll('[data-prog-date]').forEach(function(el){
+    var t = TERMINY[+el.dataset.progDate]; if(t) el.textContent = t.nazev+' · '+DAYS_S[t.p.wd]+' '+t.p.day+'. '+t.p.month+'. v '+t.p.time;
+  });
+
+  // karty termínů
+  var slots = document.getElementById('slots');
+  slots.innerHTML = TERMINY.map(function(t){
+    var open = isOpen(t);
+    return '<div class="slot'+(open?'':' closed')+'"><div class="slot-date"><b>'+t.p.day+'.</b><span>'+MONTHS[t.p.month-1]+'</span></div>'+
+      '<div class="slot-t"><b>'+t.nazev+' · '+DAYS[t.p.wd]+'</b><span>'+t.p.time+'–'+parts(t.e).time+' · online, 1,5 hodiny</span>'+
+      '<em>'+(open ? 'Registrace do '+t.uzaverka : 'Registrace uzavřena')+'</em></div></div>';
+  }).join('');
+
+  // volby termínů ve formuláři
+  var terms = document.getElementById('wsTerms');
+  terms.innerHTML = TERMINY.map(function(t){
+    var open = isOpen(t);
+    return '<label class="ch'+(open?'':' off')+'"><input type="checkbox" name="terminy" value="'+t.value+'"'+(open?'':' disabled')+'><span class="box"></span>'+
+      '<span class="ch-t">'+t.nazev+' – '+t.kratce+'<small>'+(open ? 'Registrace do '+t.uzaverka : 'Registrace uzavřena')+'</small></span></label>';
+  }).join('');
+
+  var form = document.getElementById('wsForm');
+  if(!TERMINY.some(isOpen)){ form.style.display='none'; document.getElementById('wsClosed').classList.add('on'); return; }
+
+  // souhrn ceny podle výběru
+  var sum = document.getElementById('wsSum');
+  function chosen(){ return [].slice.call(form.querySelectorAll('input[name=terminy]:checked')).map(function(i){ return i.value; }); }
+  function member(){ var r = form.querySelector('input[name=clenstvi]:checked'); return r ? r.value : ''; }
+  function updateSum(){
+    var n = chosen().length, m = member();
+    if(!n || !m){ sum.innerHTML=''; return; }
+    var price = (m==='ne') ? (n*6000).toLocaleString('cs-CZ')+' Kč' : '0 Kč (máš v rámci programu)';
+    sum.innerHTML = 'Vybráno: <b>'+n+'× setkání</b> · cena: <b>'+price+'</b>';
+  }
+  form.addEventListener('change', updateSum);
+
+  var err = document.getElementById('wsErr');
+  function fail(msg, el){ err.textContent = msg; err.classList.add('on'); if(el && el.focus) el.focus(); err.scrollIntoView({behavior:'smooth',block:'center'}); }
+  var params = {}; new URLSearchParams(location.search).forEach(function(v,k){ params[k]=v; });
+  var TEST = params.test === '1';
+  var startedAt = Date.now();
+  var sid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+  function cookie(n){ var m = document.cookie.match('(?:^|; )'+n+'=([^;]*)'); return m ? decodeURIComponent(m[1]) : undefined; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.classList.remove('on');
+    var t = chosen().filter(function(v){ var x = TERMINY.find(function(y){ return y.value===v; }); return x && isOpen(x); });
+    var F = function(id){ return document.getElementById(id); };
+    var name = F('f-name').value.trim(), email = F('f-email').value.trim(), phone = F('f-phone').value.trim(), m = member(), what = F('f-what').value.trim();
+    if(!t.length) return fail('Vyber aspoň jedno setkání.', form.querySelector('input[name=terminy]:not([disabled])'));
+    if(name.length < 2) return fail('Napiš své jméno a příjmení.', F('f-name'));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Zadej platný e-mail.', F('f-email'));
+    if(!/^[+\d][\d\s()./-]{6,}$/.test(phone) || phone.replace(/\D/g,'').length < 9) return fail('Zadej platné telefonní číslo.', F('f-phone'));
+    if(!m) return fail('Vyber, jestli jsi v programu.', form.querySelector('input[name=clenstvi]'));
+
+    var sel = TERMINY.filter(function(x){ return t.indexOf(x.value) > -1; });
+    var tags = sel.map(function(x){ return x.tag; }).concat([CLENSTVI[m].tag]);
+    var termText = sel.map(function(x){ return x.nazev+' – '+x.kratce; }).join(', ');
+    var answers = { email:email, jmeno:name, telefon:phone, terminy:t, clenstvi:m, souhlas:'Souhlasím' };
+    var list = [
+      { key:'email', question:'Tvůj e-mail', value:email, text:email },
+      { key:'jmeno', question:'Jméno a příjmení', value:name, text:name },
+      { key:'telefon', question:'Telefon', value:phone, text:phone },
+      { key:'terminy', question:'Na který termín se registruješ?', value:t, text:termText },
+      { key:'clenstvi', question:'Jsi v programu?', value:m, text:CLENSTVI[m].label }
+    ];
+    if(what){ answers.co_automatizovat = what; list.push({ key:'co_automatizovat', question:'Co bys chtěl/a ve svém podnikání automatizovat jako první?', value:what, text:what }); }
+    list.push({ key:'souhlas', question:'Souhlas se zpracováním údajů', value:'Souhlasím', text:'Souhlasím' });
+    var parts2 = name.split(/\s+/);
+    var utm = {}; Object.keys(params).filter(function(k){ return k.indexOf('utm_')===0; }).forEach(function(k){ utm[k]=params[k]; });
+    var payload = {
+      form: { id:FORM.id, version:1, name:FORM.name },
+      submission_id: sid,
+      status: 'qualified',
+      submitted_at: new Date().toISOString(),
+      disqualified_by: null,
+      contact: { email:email, name:name, phone:phone, first_name:parts2[0], last_name:parts2.slice(1).join(' ') },
+      crm: {},
+      tags: tags,
+      score: 0,
+      answers: answers,
+      answers_list: list,
+      answers_text: list.map(function(x){ return x.question+'\n→ '+x.text; }).join('\n\n'),
+      meta: { url:location.href, referrer:document.referrer||null, params:params, utm:utm, user_agent:navigator.userAgent,
+        duration_s: Math.round((Date.now()-startedAt)/1000), fbp:cookie('_fbp'), fbc:cookie('_fbc'),
+        test:TEST, debug:false, hp:(form.querySelector('[data-hp]')||{}).value||'', draft:false }
+    };
+    var btn = document.getElementById('wsSubmit'); btn.disabled = true; btn.textContent = 'Odesílám…';
+    fetch(FORM.url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); done(sel); })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Zarezervovat místo';
+        fail('Registraci se nepodařilo odeslat. Zkus to prosím znovu, nebo napiš na podpora@leadershiprestart.cz.'); });
+  });
+
+  function done(sel){
+    form.style.display = 'none';
+    document.getElementById('wsDoneList').innerHTML = sel.map(function(x){
+      return '<li><b>'+x.nazev+' – '+x.dlouze+'</b><a href="'+x.gcal+'" target="_blank" rel="noopener">+ Google Kalendář</a><a href="'+x.ics+'" download>+ Apple / Outlook (.ics)</a></li>';
+    }).join('');
+    document.getElementById('wsDone').classList.add('on');
+    try { if(window.fbq) fbq('track','CompleteRegistration',{content_name:'Workshop AI'}); } catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

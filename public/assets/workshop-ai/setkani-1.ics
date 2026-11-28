@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Leadership Restart//Workshop AI//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:workshop-ai-1-2026@leadershiprestart.cz
+DTSTAMP:20261128T183000Z
+DTSTART:20261209T140000Z
+DTEND:20261209T153000Z
+SUMMARY:Workshop: Automatizuj své podnikání s AI – 1. setkání
+DESCRIPTION:Online workshop Leadership Restart (1\,5 h).\nPřipojení: https://meet.google.com/syi-omfh-zda\nhttps://leadershiprestart.cz/workshop-ai
+LOCATION:https://meet.google.com/syi-omfh-zda
+URL:https://meet.google.com/syi-omfh-zda
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Workshop AI začíná za hodinu
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

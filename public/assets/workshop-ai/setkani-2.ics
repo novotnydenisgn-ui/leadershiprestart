@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Leadership Restart//Workshop AI//CS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:workshop-ai-2-2026@leadershiprestart.cz
+DTSTAMP:20261128T183000Z
+DTSTART:20261216T140000Z
+DTEND:20261216T153000Z
+SUMMARY:Workshop: Automatizuj své podnikání s AI – 2. setkání
+DESCRIPTION:Online workshop Leadership Restart (1\,5 h).\nPřipojení: https://meet.google.com/vxo-xjqr-juz\nhttps://leadershiprestart.cz/workshop-ai
+LOCATION:https://meet.google.com/vxo-xjqr-juz
+URL:https://meet.google.com/vxo-xjqr-juz
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Workshop AI začíná za hodinu
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
