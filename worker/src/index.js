@@ -15,6 +15,7 @@ import { isBot, isExcluded, previewVariant } from './bots.js';
 import { logView, logClick, logGoal, deviceFrom } from './log.js';
 import { handleForms } from './forms.js';
 import { bfStock } from './bf.js';
+import { handleKlient } from './klient.js';
 
 const APEX = 'leadershiprestart.cz';
 const VELIN = 'https://admin.leadershiprestart.cz';
@@ -70,6 +71,10 @@ export default {
     }
     if (url.pathname === '/api/goal') {
       return handleGoal(request, env, ctx, url);
+    }
+    // Klientská sekce: volitelné přihlášení přes Google → program a konzultace z Velínu (klient.js)
+    if (url.pathname.startsWith('/api/klient/')) {
+      return handleKlient(request, env, url);
     }
     if (url.pathname === '/ab' || url.pathname.startsWith('/ab/')) {
       // A/B se řídí ve Velínu; návštěva /ab/ zároveň vyřadí tento prohlížeč z měření (jako dřív)
