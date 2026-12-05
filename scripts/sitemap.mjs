@@ -21,6 +21,7 @@ const EXCLUDE = new Set([
   'letak-A5.html',         // letáček k tisku
   'brand.html',            // brand design (interní)
   'black-friday-karta.html', // dárkový poukaz k vytištění (otevírá se z e-mailu, ne z webu)
+  'klientska-sekce.html',  // klientská sekce (kalendář hovorů) – jen pro klienty přes odkaz ve WhatsApp komunitě
 ]);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
