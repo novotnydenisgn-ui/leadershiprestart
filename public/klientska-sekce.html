@@ -502,7 +502,7 @@ const KALENDAR = {
       const delka = k.do ? Math.max(15, Math.round((Date.parse(k.do) - Date.parse(k.kdy)) / 60000)) : 60;
       const pozn = k.stav === 'no_show' ? 'Neproběhla (nepřišel/a)' : k.stav === 'done' ? 'Proběhla' : '';
       return { typ: 'osobni', datum: key, cas: p.cas, stav: k.stav === 'no_show' ? 'zruseno' : 'probehne', pozn, k,
-        t: { nazev: `Konzultace · ${k.s_kym}`, dlouhy: `${k.nazev && !/^Konzultace$/.test(k.nazev) ? k.nazev : 'Individuální konzultace s ' + k.s_kym}`, delka,
+        t: { nazev: `Konzultace · ${k.s_kym}`, dlouhy: `${k.nazev === 'Schůzka' ? 'Schůzka' : 'Individuální konzultace'} · ${k.s_kym}`, delka,
           odkaz: k.meet || '', popis: `Tvoje individuální konzultace (${k.s_kym}).${k.meet ? '' : ' Odkaz na hovor najdeš v pozvánce v kalendáři a v e-mailu.'}` } };
     }).filter(Boolean);
   }

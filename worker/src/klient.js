@@ -100,12 +100,13 @@ const secureFlag = (url) => (url.protocol === 'https:' ? '; Secure' : '');
 const setCookie = (url, value, maxAge) => `${COOKIE}=${value}; Path=/api/klient; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secureFlag(url)}`;
 
 // ---------- Velín ----------
-async function velinInfo(env, email) {
+async function velinInfo(env, email, ip) {
   if (!env.FORMS_ORIGIN || !env.VELIN_SITE || !env.VELIN_KLIENT_KEY) return { chyba: 'nenastaveno' };
   try {
     const r = await fetch(`${env.FORMS_ORIGIN}/api/public/klient/${encodeURIComponent(env.VELIN_SITE)}`, {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + env.VELIN_KLIENT_KEY, 'Content-Type': 'application/json', Accept: 'application/json', 'X-Forwarded-Host': env.SITE_HOST || '' },
+      // X-Forwarded-For = IP návštěvníka → rate limit Velínu se počítá na člověka, ne na celý web
+      headers: { Authorization: 'Bearer ' + env.VELIN_KLIENT_KEY, 'Content-Type': 'application/json', Accept: 'application/json', 'X-Forwarded-Host': env.SITE_HOST || '', ...(ip ? { 'X-Forwarded-For': ip } : {}) },
       body: JSON.stringify({ email }),
       signal: AbortSignal.timeout(8000),
     });
@@ -128,7 +129,7 @@ export async function handleKlient(request, env, url) {
   if (path === '/api/klient/ja' && request.method === 'GET') {
     const s = await readSession(env.KLIENT_SESSION_SECRET, readCookie(request));
     if (!s) return json({ prihlasen: false, client_id: env.GOOGLE_CLIENT_ID || null });
-    return json({ prihlasen: true, email: s.email, jmeno_google: s.name, ...(await velinInfo(env, s.email)) });
+    return json({ prihlasen: true, email: s.email, jmeno_google: s.name, ...(await velinInfo(env, s.email, request.headers.get('CF-Connecting-IP'))) });
   }
 
   if (path === '/api/klient/google' && request.method === 'POST') {
