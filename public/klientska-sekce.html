@@ -155,6 +155,8 @@
   .dlg{margin:auto;max-height:calc(100vh - 32px);overflow:auto;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:0;background:#0f1726;color:var(--ink);width:min(440px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(0,0,0,.6)}
   .dlg::backdrop{background:rgba(3,6,12,.65);backdrop-filter:blur(3px)}
   .dlg-in{padding:22px 22px 20px;position:relative}
+  .dlg.uvod .gwrap{display:flex;justify-content:center;min-height:44px}
+  .dlg.uvod .fine{font-size:12.5px;opacity:.75;margin-top:14px;text-align:center}
   .dlg-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer}
   .dlg .d{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--ink-soft)}
   .dlg h3{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;line-height:1.15;color:#fff;margin:6px 40px 4px 0}
@@ -565,11 +567,11 @@ const KALENDAR = {
   function pill() {
     const el = document.getElementById('progPill');
     const p = progDef(), k = progKey();
-    const jm = found() ? KL.data.jmeno || KL.data.jmeno_google || '' : '';
+    const jm = KL.stav === 'prihlasen' && KL.data ? KL.data.jmeno || KL.data.jmeno_google || '' : '';
     el.classList.toggle('empty', !k);
     el.innerHTML = progAuto ? `<small>${jm ? esc(jm) + ' ·' : 'Můj program:'}</small> ${esc(p.nazev)} <span class="ok" aria-hidden="true">✓</span>`
-      : !k ? 'Vybrat program'
-      : `<small>Můj program:</small> ${esc(p ? p.nazev : 'vše')} <span class="ed" aria-hidden="true">✎</span>`;
+      : !k ? (jm ? `<small>${esc(jm)} ·</small> Vybrat program` : 'Vybrat program')
+      : `<small>${jm ? esc(jm) + ' ·' : 'Můj program:'}</small> ${esc(p ? p.nazev : 'vše')} <span class="ed" aria-hidden="true">✎</span>`;
     el.setAttribute('aria-label', progAuto ? `Můj program podle přihlášení: ${p.nazev}` : !k ? 'Vybrat můj program' : `Můj program: ${p ? p.nazev : 'všechny hovory'}. Změnit`);
     document.getElementById('lgLock').hidden = !p;
     document.getElementById('lgOsb').hidden = !konzultace().length;
@@ -741,6 +743,13 @@ const KALENDAR = {
       html += `<li class="warn"><span class="ico">${KL.pozn.ico}</span><span class="txt">${KL.pozn.text}</span>
         <span class="acts">${KL.pozn.znovu ? '<button type="button" class="mini" data-relogin>Zkusit jiný účet</button>' : ''}<button type="button" class="mini" data-dismiss>Pokračovat bez přihlášení</button></span></li>`;
     }
+    if (KL.stav === 'prihlasen' && KL.data) {
+      const kdo = KL.data.jmeno || KL.data.jmeno_google || KL.data.email || '';
+      const pd = progDef();
+      const co = !found() ? '' : progAuto ? ` Program <b>${esc(pd.nazev)}</b> jsme vzali z naší evidence.` : ' Program v naší evidenci zatím nemáš, vyber si ho níž ručně.';
+      html += `<li class="login"><span class="ico">✅</span><span class="txt"><b>Přihlášen(a) jako ${esc(kdo)}</b>${kdo !== KL.data.email ? ` <span style="opacity:.75">(${esc(KL.data.email || '')})</span>` : ''}.${co}</span>
+        <span class="acts">${found() ? '<a class="mini" href="#konzultace">Moje konzultace</a>' : ''}<button type="button" class="mini" data-logout>Odhlásit se</button></span></li>`;
+    }
     if (KL.stav === 'anonym' && KL.clientId && !KL.pozn) {
       html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). Program se nastaví sám a uvidíš, kolik konzultací máš za sebou a s kým máš další.</span>
         <span class="acts"><span id="gBtn"></span></span></li>`;
@@ -823,7 +832,7 @@ const KALENDAR = {
     s.onload = () => {
       try {
         google.accounts.id.initialize({ client_id: KL.clientId, callback: onCredential, auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_button: true, itp_support: true, context: 'signin' });
-        gis = 'ok'; drawGBtn();
+        gis = 'ok'; drawGBtn(); maybeUvod();
       } catch (_) { gis = 'chyba'; KL.clientId = null; refresh(); }
     };
     s.onerror = () => { gis = 'chyba'; KL.clientId = null; refresh(); }; // Google nedostupný → stránka jako bez přihlášení
@@ -836,7 +845,31 @@ const KALENDAR = {
     if (gis !== 'ok' || el.childElementCount) return;
     google.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'cs', logo_alignment: 'left' });
   }
+  // ---- úvodní okno: přihlásit se přes Google, nebo pokračovat bez (ukáže se jednou na prohlížeč) ----
+  const UKEY = 'lr-klient-uvod';
+  let uvodVideno = false;
+  try { uvodVideno = !!localStorage.getItem(UKEY); } catch (_) {}
+  function maybeUvod() {
+    if (uvodVideno || gis !== 'ok' || KL.stav !== 'anonym' || !KL.clientId || KL.pozn || dlg.open) return;
+    uvodVideno = true;
+    try { localStorage.setItem(UKEY, '1'); } catch (_) {}
+    document.getElementById('dlgIn').innerHTML = `
+      <button type="button" class="dlg-x" aria-label="Zavřít" data-close>×</button>
+      <div class="d">Klientská sekce</div>
+      <h3 id="dlgTitle">Přihlásíš se přes Google?</h3>
+      <p>Použij Google účet s e-mailem, který u nás máš v programu. Program se nastaví sám a uvidíš svoje konzultace: kolik máš za sebou a s kým máš další.</p>
+      <div class="acts">
+        <div class="gwrap" id="gBtnDlg"></div>
+        <button type="button" class="mini" data-close>Pokračovat bez přihlášení</button>
+      </div>
+      <p class="fine">Přihlášení je nepovinné. Kalendář hovorů funguje i bez něj.</p>`;
+    dlg.className = 'dlg uvod';
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+    try { google.accounts.id.renderButton(document.getElementById('gBtnDlg'), { type: 'standard', theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'cs', logo_alignment: 'left', width: 280 }); }
+    catch (_) { closeDlg(); }
+  }
   async function onCredential(resp) {
+    if (dlg.open && dlg.classList.contains('uvod')) closeDlg();
     try {
       const r = await fetch('/api/klient/google', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ credential: resp.credential }) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
