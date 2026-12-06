@@ -122,6 +122,7 @@
 
   .legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
   .legend span{display:inline-flex;align-items:center;gap:8px}
+  .legend span[hidden]{display:none}
   .legend i{width:16px;height:12px;border-radius:4px;display:inline-block;flex:none}
   .lg-str{background:var(--gold-soft);border:1px solid rgba(244,208,119,.6)}
   .lg-sta{background:var(--blue-soft);border:1px solid rgba(55,126,247,.7)}
@@ -338,7 +339,7 @@
         </div>
         <div class="k-people">
           <a class="k-person" href="/schuzka-denis">
-            <img src="assets/img/denis.webp" alt="" width="48" height="48" loading="lazy">
+            <img src="assets/img/denis-bali.webp" alt="" width="48" height="48" loading="lazy">
             <div><b>Denis Novotný</b><span>Tvůj program, strategie a další kroky</span></div>
             <span class="go" aria-hidden="true">→</span>
           </a>
@@ -348,7 +349,7 @@
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="k-person" href="/schuzka-mirek">
-            <span class="av" aria-hidden="true">M</span>
+            <img src="assets/img/mirek.webp" alt="" width="48" height="48" loading="lazy">
             <div><b>Mirek Švingr</b><span>Konzultace k programu a dalšímu dobrému kroku</span></div>
             <span class="go" aria-hidden="true">→</span>
           </a>
@@ -407,6 +408,8 @@ const KALENDAR = {
   typy: {
     strategicky: {
       nazev: 'Strategický hovor', dlouhy: 'Leadership Up-Grade – strategický hovor', delka: 60,
+      // text pro klienta, který hovor v programu nemá (šedý hovor po kliknutí)
+      proKoho: 'Tento hovor je pro účastníky programů Momentum a Privátní a navazujícího programu Leadership Up-Grade, kde řešíme rozvoj tvého podnikání.',
       odkaz: 'https://meet.google.com/ded-wqxq-dke',
       popis: 'Řešíme překážky na tvé cestě. Začínáme přesně. Když dotazy vyřešíme dřív, končíme do 30 minut, při více dotazech prodloužíme.',
     },
@@ -642,8 +645,7 @@ const KALENDAR = {
         <div class="d">${DNY_PLNE[d.getDay()]} ${fmt(d)} ${d.getFullYear()}</div>
         <h3 id="dlgTitle">${esc(t.dlouhy)}</h3>
         <span class="st off">Není ve tvém programu</span>
-        <p>Tento hovor je pro účastníky programů ${esc(kdoMa(e.typ))}. Ve tvém programu (${esc(progDef().nazev)}) není.</p>
-        <div class="acts"><button type="button" class="mini" data-pick>Vybral(a) jsem špatně, změnit program</button></div>`;
+        <p>${esc(t.proKoho || `Tento hovor je pro účastníky programů ${kdoMa(e.typ)}.`)}</p>`;
       dlg.className = 'dlg';
       if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
       return;
@@ -748,7 +750,7 @@ const KALENDAR = {
   // ---- karta „Moje konzultace“ (jen přihlášený klient nalezený ve Velínu) ----
   const plural = (n, a, b, c) => (n === 1 ? a : n >= 2 && n <= 4 ? b : c);
   const datum = (s) => { const d = parse(s); return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`; };
-  const FOTO = { Denis: 'assets/img/denis.webp', Ivet: 'assets/img/iveta.webp' };
+  const FOTO = { Denis: 'assets/img/denis-bali.webp', Ivet: 'assets/img/iveta.webp', Mirek: 'assets/img/mirek.webp' };
   const SCHUZKA = { Denis: '/schuzka-denis', Ivet: '/schuzka-ivet', Mirek: '/schuzka-mirek' };
   function renderMine() {
     const box = document.getElementById('mine');
