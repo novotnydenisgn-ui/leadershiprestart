@@ -25,7 +25,10 @@
     // A/B testy: id projektu ve Velínu (konfigurace /api/public/ab/config, měření /api/public/ab/event)
     "VELIN_SITE": "fo-lr",
     "SITE_HOST": "leadershiprestart.cz",
-    "AB_ADMIN_URL": "https://admin.leadershiprestart.cz/admin/#/ab/fo-lr"
+    "AB_ADMIN_URL": "https://admin.leadershiprestart.cz/admin/#/ab/fo-lr",
+    // Klientská sekce: přihlášení přes Google (Google Cloud projekt lr-klientska-sekce, klient „Klientska sekce web“; Client ID je veřejné)
+    // Tajemství (wrangler secret put): KLIENT_SESSION_SECRET (podpis cookie), VELIN_KLIENT_KEY (= KLIENT_SEKCE_KEY_fo_lr ve workeru dotazniky)
+    "GOOGLE_CLIENT_ID": "763580766421-f04j3is8phmq75nq57av0b2be11s4qtn.apps.googleusercontent.com"
   },
 
   // Logy requestů v dashboardu (Workers → leadershiprestart → Logs).
