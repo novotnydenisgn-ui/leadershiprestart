@@ -117,6 +117,8 @@
   .chip.zruseno{background:transparent;border:1px dashed rgba(255,255,255,.25);color:#8a94a5}
   .chip.zruseno .nm{text-decoration:line-through}
   .chip.lock{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);color:#6b7586;box-shadow:none}
+  .chip.workshop{background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.5);color:#e4dcff}
+  .lg-wks{background:rgba(167,139,250,.22);border:1px solid rgba(167,139,250,.75)}
   .chip.lock b{color:#7c8698}
   .lg-lock{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18)}
 
@@ -157,7 +159,7 @@
   .dlg .d{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--ink-soft)}
   .dlg h3{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;line-height:1.15;color:#fff;margin:6px 40px 4px 0}
   .dlg .t{font-family:"League Spartan",sans-serif;font-weight:800;font-size:30px;line-height:1}
-  .dlg.strategicky .t{color:var(--gold-hi)} .dlg.status .t{color:var(--blue-hi)}
+  .dlg.strategicky .t{color:var(--gold-hi)} .dlg.status .t{color:var(--blue-hi)} .dlg.workshop .t{color:#c4b5fd}
   .dlg .st{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 4px;border-radius:999px}
   .dlg .st.ok{background:rgba(52,211,153,.14);color:#7ee2a8}
   .dlg .st.off{background:rgba(255,255,255,.08);color:#a3acba}
@@ -315,6 +317,7 @@
       <div class="legend">
         <span><i class="lg-str"></i>Strategický hovor (Up-Grade)</span>
         <span><i class="lg-sta"></i>Status hovor</span>
+        <span><i class="lg-wks"></i>Workshop</span>
         <span><i class="lg-spc"></i>Speciál</span>
         <span><i class="lg-off"></i>Nebude</span>
         <span><i class="lg-vol"></i>Vánoční režim</span>
@@ -333,24 +336,24 @@
       <div class="k-cons-grid">
         <div>
           <h2 class="display k-h2">Individuální konzultace</h2>
-          <p class="k-note" style="font-size:15.5px;margin-top:10px">Chceš něco probrat jen sám za sebe? Vyber si, s kým se chceš potkat, a rovnou si zarezervuj termín, který ti sedí. Bez dotazníku.</p>
+          <p class="k-note" style="font-size:15.5px;margin-top:10px">Chybí ti konzultace, nebo ti odpadl termín? Zarezervuj si nový se svým koučem nebo s tím, s kým máš schůzku mít. Vyber si termín, který ti sedí, bez dotazníku.</p>
           <a class="btn btn-r21" href="/schuzka">Individuální konzultace</a>
           <p class="k-facts">60 minut online přes Google Meet · termín se zapíše do kalendáře · změna nebo zrušení nejpozději 12 h předem</p>
         </div>
         <div class="k-people">
           <a class="k-person" href="/schuzka-denis">
             <img src="assets/img/denis-bali.webp" alt="" width="48" height="48" loading="lazy">
-            <div><b>Denis Novotný</b><span>Tvůj program, strategie a další kroky</span></div>
+            <div><b>Denis Novotný</b><span>Kouč · marketingový a reklamní specialista</span></div>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="k-person" href="/schuzka-ivet">
             <img src="assets/img/iveta.webp" alt="" width="48" height="48" loading="lazy">
-            <div><b>Iveta Bartošíková</b><span>Technika, přístupy, termíny, faktury a platby</span></div>
+            <div><b>Iveta Bartošíková</b><span>Technická podpora</span></div>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="k-person" href="/schuzka-mirek">
             <img src="assets/img/mirek.webp" alt="" width="48" height="48" loading="lazy">
-            <div><b>Mirek Švingr</b><span>Konzultace k programu a dalšímu dobrému kroku</span></div>
+            <div><b>Mirek Švingr</b><span>Kouč</span></div>
             <span class="go" aria-hidden="true">→</span>
           </a>
         </div>
@@ -375,6 +378,8 @@
    programy    = programy klientů a které hovory obsahují (klient si program vybere, prohlížeč si ho pamatuje).
    aktualizace = řádky v boxu „Aktuálně“ nahoře (do = poslední den, kdy se ukazuje; text smí obsahovat <b>).
    typy        = druhy hovorů: název, délka v minutách, odkaz na hovor (Meet), krátký popis.
+                 vsichni:true = vidí každý program (skupinové akce: workshopy, webináře…); odkazText = text tlačítka.
+   SKUPINOVÉ AKCE PRO KLIENTY (workshop, webinář, speciální hovor…) přidávej sem vždy: typ + výjimka s datem a časem.
    pravidla    = opakované hovory (den v týdnu + čas, platnost od/do).
    vyjimky     = konkrétní datum: hovor zrušit (stav:'zruseno'), zvýraznit (stav:'special'),
                  změnit čas (cas:'10:00') nebo přidat hovor navíc (datum, typ, cas).
@@ -401,6 +406,7 @@ const KALENDAR = {
   // typ: '…' = řádek uvidí jen ten, kdo má tento druh hovoru v programu
   aktualizace: [
     { do: '2026-12-17', ico: '🕘', typ: 'strategicky', text: '<b>Nové časy strategických hovorů</b> od út 8. 12.: úterý 9:00 a čtvrtek 15:00.' },
+    { do: '2026-12-16', ico: '🤖', text: '<b>AI workshop</b> st 9. a 16. 12. v 15:00, pro klienty zdarma. <a href="/workshop-ai" style="color:inherit">Registrace a detaily</a>' },
     { do: '2026-12-21', ico: '✦',  text: '<b>Po 21. 12. vánoční status hovor</b>, speciální vydání.' },
     { do: '2027-01-03', ico: '🎄', text: '<b>Dobrovolné klientské volno 22. 12. – 3. 1.</b> Jedeme dál, jen 24., 25. a 31. 12. a 1. 1. hovory nebudou. Od 4. 1. naplno.' },
   ],
@@ -412,6 +418,11 @@ const KALENDAR = {
       proKoho: 'Tento hovor je pro účastníky programů Momentum a Privátní a navazujícího programu Leadership Up-Grade, kde řešíme rozvoj tvého podnikání.',
       odkaz: 'https://meet.google.com/ded-wqxq-dke',
       popis: 'Řešíme překážky na tvé cestě. Začínáme přesně. Když dotazy vyřešíme dřív, končíme do 30 minut, při více dotazech prodloužíme.',
+    },
+    workshop: {
+      nazev: 'AI workshop', dlouhy: 'Workshop: Automatizuj své podnikání s AI', delka: 90, vsichni: true,
+      odkaz: 'https://leadershiprestart.cz/workshop-ai', odkazText: 'Registrace a detaily',
+      popis: 'Online workshop na 1,5 hodiny: 30 minut teorie a pak společně nastavíme AI agenta na tvoje podnikání. Pro klienty Leadership Restart a Up-Grade zdarma, jen je potřeba se registrovat. Odkaz na Google Meet ti přijde e-mailem.',
     },
     status: {
       nazev: 'Status hovor', dlouhy: 'Status hovor', delka: 30,
@@ -426,6 +437,8 @@ const KALENDAR = {
     { typ: 'status',      den: 'pa', cas: STATUS_CAS, od: '2026-12-07' },
   ],
   vyjimky: [
+    { datum: '2026-12-09', typ: 'workshop', cas: '15:00', pozn: '1. setkání' },
+    { datum: '2026-12-16', typ: 'workshop', cas: '15:00', pozn: '2. setkání' },
     { datum: '2026-12-21', typ: 'status',      stav: 'special', pozn: 'Vánoční status hovor ✦ speciál' },
     { datum: '2026-12-22', typ: 'strategicky', pozn: 'Proběhne i ve svátcích' },
     { datum: '2026-12-24', typ: 'strategicky', stav: 'zruseno', pozn: 'Štědrý den' },
@@ -539,7 +552,7 @@ const KALENDAR = {
   let progAuto = null;                               // program podle Velínu (po přihlášení) – má přednost před ruční volbou
   const progKey = () => progAuto || prog;
   const progDef = () => { const k = progKey(); return k && k !== 'vse' ? KALENDAR.programy[k] : null; };
-  const hasAccess = (typ) => { const p = progDef(); return typ === 'osobni' || !p || p.hovory.includes(typ); };
+  const hasAccess = (typ) => { const p = progDef(); return (KALENDAR.typy[typ] || {}).vsichni || typ === 'osobni' || !p || p.hovory.includes(typ); };
   const kdoMa = (typ) => {
     const n = Object.values(KALENDAR.programy).filter((p) => p.hovory.includes(typ)).map((p) => p.nazev);
     return n.length > 1 ? n.slice(0, -1).join(', ') + ' a ' + n[n.length - 1] : (n[0] || '');
@@ -617,6 +630,9 @@ const KALENDAR = {
       evs.push(vevent(`lr-${r.typ}-${r.den}-${i}`, { typ: r.typ, cas: r.cas, datum: key }, extra));
       ex.filter((v) => v.stav !== 'zruseno' && v.cas).forEach((v) => evs.push(vevent(`lr-${r.typ}-${v.datum}`, { typ: r.typ, cas: v.cas, datum: v.datum })));
     });
+    const sPravidlem = new Set(KALENDAR.pravidla.map((r) => r.typ));
+    KALENDAR.vyjimky.filter((v) => !sPravidlem.has(v.typ) && v.stav !== 'zruseno' && hm(v.cas) && v.datum >= todayIso && hasAccess(v.typ))
+      .forEach((v) => evs.push(vevent(`lr-${v.typ}-${v.datum}`, { typ: v.typ, cas: v.cas, datum: v.datum, stav: v.stav, pozn: v.pozn })));
     return icsHref(evs);
   }
   function recurOf(r) {
@@ -656,7 +672,7 @@ const KALENDAR = {
       : e.stav === 'special' ? `<span class="st spc">${esc(e.pozn || 'Speciál')}</span>`
       : `<span class="st ok">Proběhne${e.pozn ? ' · ' + esc(e.pozn) : ''}</span>`;
     const acts = off || past ? '' : `<div class="acts">
-        ${t.odkaz ? `<a class="mini join" href="${esc(t.odkaz)}" target="_blank" rel="noopener">▶ Připojit se na hovor</a>` : ''}
+        ${t.odkaz ? `<a class="mini join" href="${esc(t.odkaz)}" target="_blank" rel="noopener">${esc(t.odkazText || '▶ Připojit se na hovor')}</a>` : ''}
         <div class="row2">
           <a class="mini" href="${esc(googleUrl(e))}" target="_blank" rel="noopener">+ Google Kalendář</a>
           <a class="mini" href="${icsHref([vevent('lr-' + e.typ + '-' + e.datum, e)])}" download="hovor-${e.datum}.ics">+ iPhone / Outlook</a>
@@ -738,7 +754,7 @@ const KALENDAR = {
       const when = nxt.datum === todayIso ? 'dnes' : `${DNY_PLNE[nd.getDay()]} ${fmt(nd)}`;
       const id = 'e' + (seq++); REG[id] = nxt;
       html += `<li class="next"><span class="ico">📅</span><span class="txt">Nejbližší hovor: <b>${esc(when)} ${esc(casText(nxt.cas))}</b> · ${esc(t.dlouhy)}</span>
-        <span class="acts">${t.odkaz ? `<a class="mini join" href="${esc(t.odkaz)}" target="_blank" rel="noopener">▶ Připojit se</a>` : ''}<button type="button" class="mini" data-ev="${id}">Do kalendáře</button></span></li>`;
+        <span class="acts">${t.odkaz ? `<a class="mini join" href="${esc(t.odkaz)}" target="_blank" rel="noopener">${esc(t.odkazText || '▶ Připojit se')}</a>` : ''}<button type="button" class="mini" data-ev="${id}">Do kalendáře</button></span></li>`;
     }
     KALENDAR.aktualizace.filter((a) => (!a.do || a.do >= todayIso) && (!a.typ || hasAccess(a.typ))).forEach((a) => {
       html += `<li><span class="ico">${a.ico || '•'}</span><span class="txt">${a.text}</span></li>`;
