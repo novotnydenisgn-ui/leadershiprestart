@@ -6,6 +6,7 @@
 <title>Klientská sekce | Leadership Restart</title>
 <meta name="description" content="Kalendář skupinových hovorů Leadership Restart, aktuální změny a rezervace individuální konzultace.">
 <meta name="robots" content="noindex,nofollow">
+<script>try{if(localStorage.getItem('lr-klient-tema')==='svetly')document.documentElement.dataset.tema='svetly'}catch(e){}</script>
 <!--
   Klientská sekce – stránka pro klienty (odkaz připnutý ve WhatsApp komunitě).
   Není v hlavním menu webu ani v sitemap.xml (výjimka v scripts/sitemap.mjs), má noindex.
@@ -26,8 +27,12 @@
     --gold-hi:#F4D077; --gold-soft:rgba(244,208,119,.14);
     --blue:#377EF7; --blue-hi:#8DB8FF; --blue-soft:rgba(55,126,247,.16);
     --xmas:#E5484D; --xmas-soft:rgba(229,72,77,.10); --xmas-brd:rgba(229,72,77,.35);
-    --line:rgba(255,255,255,.09);
+    --line:rgba(var(--wc),.09);
     --navh:64px;
+    /* barvy podle režimu (tmavý = výchozí; světlý přes html[data-tema="svetly"] níž) */
+    --fg:#fff; --wc:255,255,255;
+    --panel:rgba(8,12,20,.55); --dlg-bg:#0f1726; --menu-bg:#0d1524; --nav-bg:rgba(11,19,32,.88);
+    --green-tx:#7ee2a8;
   }
   html{scroll-padding-top:calc(var(--navh) + 12px)}
   body{padding-top:0;background-color:var(--navy);
@@ -36,19 +41,19 @@
   .wrap{max-width:1120px}
 
   /* ---------- menu ---------- */
-  .k-nav{position:sticky;top:0;z-index:50;background-color:rgba(11,19,32,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .k-nav{position:sticky;top:0;z-index:50;background-color:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .k-nav .wrap{display:flex;align-items:center;gap:18px;height:var(--navh)}
   .k-nav .brand svg{height:38px;width:auto;display:block}
   .k-links{display:flex;align-items:center;gap:4px;margin-left:auto}
   .k-links a{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;
     color:var(--ink-soft);text-decoration:none;padding:9px 12px 7px;border-radius:10px;white-space:nowrap}
-  .k-links a:hover,.k-links a.on{color:#fff;background:rgba(255,255,255,.06)}
-  .k-links a.velin{color:#fff;border:1px solid rgba(244,208,119,.45);margin-left:8px;display:inline-flex;align-items:center;gap:8px}
+  .k-links a:hover,.k-links a.on{color:var(--fg);background:rgba(var(--wc),.06)}
+  .k-links a.velin{color:var(--fg);border:1px solid rgba(244,208,119,.45);margin-left:8px;display:inline-flex;align-items:center;gap:8px}
   .k-links a.velin small{font-family:"Manrope",sans-serif;font-weight:700;font-size:10px;letter-spacing:.04em;color:var(--gold-hi);text-transform:none}
-  .k-burger{display:none;margin-left:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:10px;
+  .k-burger{display:none;margin-left:auto;background:rgba(var(--wc),.05);border:1px solid rgba(var(--wc),.16);color:var(--fg);border-radius:10px;
     font-size:18px;line-height:1;padding:9px 12px;cursor:pointer}
   /* můj program (pamatuje si prohlížeč) */
-  .k-prog{display:inline-flex;align-items:center;gap:6px;font-family:"Manrope",sans-serif;font-weight:700;font-size:12.5px;color:#fff;
+  .k-prog{display:inline-flex;align-items:center;gap:6px;font-family:"Manrope",sans-serif;font-weight:700;font-size:12.5px;color:var(--fg);
     background:rgba(55,126,247,.14);border:1px solid rgba(55,126,247,.5);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
   .k-prog:hover{background:rgba(55,126,247,.24)}
   .k-prog small{font-size:12px;color:var(--ink-soft);font-weight:600}
@@ -58,42 +63,42 @@
   /* ---------- úvod + aktualizace ---------- */
   .k-hero{padding:clamp(22px,4vw,40px) 0 0}
   .k-hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
-  .k-h1{font-size:clamp(26px,3.4vw,40px);color:#fff}
+  .k-h1{font-size:clamp(26px,3.4vw,40px);color:var(--fg)}
   .k-sub{color:var(--ink-soft);font-size:15px}
-  .k-upd{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035);overflow:hidden}
+  .k-upd{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:rgba(var(--wc),.035);overflow:hidden}
   .k-upd-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);
     font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--ink-soft)}
   .k-upd-head::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 0 4px rgba(244,208,119,.15)}
   .k-upd ul{list-style:none;margin:0;padding:0}
   .k-upd li{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:14.5px;color:var(--ink-soft);border-bottom:1px solid var(--line)}
   .k-upd li:last-child{border-bottom:0}
-  .k-upd li b{color:#fff;font-weight:700}
+  .k-upd li b{color:var(--fg);font-weight:700}
   .k-upd .ico{flex:none;width:26px;text-align:center;font-size:16px}
   .k-upd .txt{flex:1;min-width:0}
   .k-upd li.next{background:linear-gradient(90deg,rgba(55,126,247,.12),transparent 70%)}
   .k-upd li .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .k-upd li.pick{flex-wrap:wrap;background:linear-gradient(90deg,rgba(244,208,119,.12),transparent 75%)}
   .k-upd li.pick .acts{margin-left:auto}
-  .pbtn.on{background:var(--blue);border-color:var(--blue)}
+  .pbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
 
   /* malá tlačítka */
   .mini{display:inline-flex;align-items:center;gap:6px;font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
-    font-size:11.5px;text-decoration:none;color:#fff;padding:8px 12px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);white-space:nowrap;cursor:pointer}
-  .mini:hover{background:rgba(255,255,255,.1)}
-  .mini.join{background:var(--blue);border-color:var(--blue)}
+    font-size:11.5px;text-decoration:none;color:var(--fg);padding:8px 12px 6px;border-radius:9px;border:1px solid rgba(var(--wc),.18);background:rgba(var(--wc),.05);white-space:nowrap;cursor:pointer}
+  .mini:hover{background:rgba(var(--wc),.1)}
+  .mini.join{background:var(--blue);border-color:var(--blue);color:#fff}
   .mini.join:hover{background:#2b6be0}
 
   /* ---------- kalendář ---------- */
   .k-sec{padding:clamp(22px,4vw,40px) 0}
-  .k-h2{font-size:clamp(22px,2.6vw,30px);color:#fff}
+  .k-h2{font-size:clamp(22px,2.6vw,30px);color:var(--fg)}
   .k-note{color:var(--ink-soft);font-size:14px;margin-top:4px}
-  .cal{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:rgba(8,12,20,.6);overflow:hidden}
+  .cal{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);overflow:hidden}
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-  .cal-title{font-family:"League Spartan",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(18px,2.2vw,22px);color:#fff;letter-spacing:.02em}
+  .cal-title{font-family:"League Spartan",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(18px,2.2vw,22px);color:var(--fg);letter-spacing:.02em}
   .cal-nav{display:flex;gap:8px}
   .cal-nav button{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px;
-    color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 13px 7px;cursor:pointer}
-  .cal-nav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+    color:var(--ink);background:rgba(var(--wc),.05);border:1px solid rgba(var(--wc),.16);border-radius:10px;padding:9px 13px 7px;cursor:pointer}
+  .cal-nav button:hover:not(:disabled){background:rgba(var(--wc),.1)}
   .cal-nav button:disabled{opacity:.35;cursor:default}
   .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
   .cal-dow div{padding:9px 10px 7px;font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--ink-soft);border-bottom:1px solid var(--line)}
@@ -113,14 +118,14 @@
   .chip small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:1px}
   .chip.strategicky{background:var(--gold-soft);border-color:rgba(244,208,119,.4);color:#FBE7A9}
   .chip.status{background:var(--blue-soft);border-color:rgba(55,126,247,.45);color:#cfe0ff}
-  .chip.special{background:linear-gradient(140deg,rgba(244,208,119,.32),rgba(206,157,55,.18));border-color:var(--gold-hi);color:#fff;box-shadow:0 0 18px rgba(244,208,119,.25)}
-  .chip.zruseno{background:transparent;border:1px dashed rgba(255,255,255,.25);color:#8a94a5}
+  .chip.special{background:linear-gradient(140deg,rgba(244,208,119,.32),rgba(206,157,55,.18));border-color:var(--gold-hi);color:var(--fg);box-shadow:0 0 18px rgba(244,208,119,.25)}
+  .chip.zruseno{background:transparent;border:1px dashed rgba(var(--wc),.25);color:#8a94a5}
   .chip.zruseno .nm{text-decoration:line-through}
-  .chip.lock{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.1);color:#6b7586;box-shadow:none}
+  .chip.lock{background:rgba(var(--wc),.025);border:1px solid rgba(var(--wc),.1);color:#6b7586;box-shadow:none}
   .chip.workshop{background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.5);color:#e4dcff}
   .lg-wks{background:rgba(167,139,250,.22);border:1px solid rgba(167,139,250,.75)}
   .chip.lock b{color:#7c8698}
-  .lg-lock{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18)}
+  .lg-lock{background:rgba(var(--wc),.04);border:1px solid rgba(var(--wc),.18)}
 
   .legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
   .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -129,7 +134,7 @@
   .lg-str{background:var(--gold-soft);border:1px solid rgba(244,208,119,.6)}
   .lg-sta{background:var(--blue-soft);border:1px solid rgba(55,126,247,.7)}
   .lg-spc{background:linear-gradient(140deg,rgba(244,208,119,.5),rgba(206,157,55,.3));border:1px solid var(--gold-hi)}
-  .lg-off{border:1px dashed rgba(255,255,255,.4)}
+  .lg-off{border:1px dashed rgba(var(--wc),.4)}
   .lg-vol{background:rgba(229,72,77,.3);border:1px solid var(--xmas)}
 
   .cal-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
@@ -144,7 +149,7 @@
   .cal-list .row.past{opacity:.55}
   .cal-list .dt{flex:none;width:46px;text-align:center}
   .cal-list .dt .w{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--ink-soft)}
-  .cal-list .dt .n{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;color:#fff;line-height:1.05}
+  .cal-list .dt .n{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;color:var(--fg);line-height:1.05}
   .cal-list .evs{flex:1;min-width:0}
   .cal-list .evs .chip{margin-top:0;margin-bottom:6px;font-size:13.5px;padding:8px 10px 7px}
   .cal-list .evs .chip:last-child{margin-bottom:0}
@@ -152,19 +157,19 @@
   .cal-list .empty{padding:22px 16px;color:var(--ink-soft);font-size:14px}
 
   /* detail hovoru */
-  .dlg{margin:auto;max-height:calc(100vh - 32px);overflow:auto;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:0;background:#0f1726;color:var(--ink);width:min(440px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  .dlg{margin:auto;max-height:calc(100vh - 32px);overflow:auto;border:1px solid rgba(var(--wc),.14);border-radius:22px;padding:0;background:var(--dlg-bg);color:var(--ink);width:min(440px,calc(100vw - 32px));box-shadow:0 40px 100px rgba(0,0,0,.6)}
   .dlg::backdrop{background:rgba(3,6,12,.65);backdrop-filter:blur(3px)}
   .dlg-in{padding:22px 22px 20px;position:relative}
   .dlg.uvod .gwrap{display:flex;justify-content:center;min-height:44px}
   .dlg.uvod .fine{font-size:12.5px;opacity:.75;margin-top:14px;text-align:center}
-  .dlg-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer}
+  .dlg-x{position:absolute;top:12px;right:12px;background:rgba(var(--wc),.06);border:1px solid rgba(var(--wc),.14);color:var(--fg);border-radius:10px;width:34px;height:34px;font-size:18px;cursor:pointer}
   .dlg .d{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--ink-soft)}
-  .dlg h3{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;line-height:1.15;color:#fff;margin:6px 40px 4px 0}
+  .dlg h3{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;line-height:1.15;color:var(--fg);margin:6px 40px 4px 0}
   .dlg .t{font-family:"League Spartan",sans-serif;font-weight:800;font-size:30px;line-height:1}
   .dlg.strategicky .t{color:var(--gold-hi)} .dlg.status .t{color:var(--blue-hi)} .dlg.workshop .t{color:#c4b5fd}
   .dlg .st{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 4px;border-radius:999px}
-  .dlg .st.ok{background:rgba(52,211,153,.14);color:#7ee2a8}
-  .dlg .st.off{background:rgba(255,255,255,.08);color:#a3acba}
+  .dlg .st.ok{background:rgba(52,211,153,.14);color:var(--green-tx)}
+  .dlg .st.off{background:rgba(var(--wc),.08);color:#a3acba}
   .dlg .st.spc{background:rgba(244,208,119,.18);color:var(--gold-hi)}
   .dlg p{font-size:14.5px;color:var(--ink-soft);margin-top:12px}
   .dlg .acts{display:grid;gap:8px;margin-top:18px}
@@ -174,15 +179,15 @@
 
   /* ---------- konzultace ---------- */
   .k-cons{border-radius:26px;padding:clamp(22px,4vw,36px);border:1px solid rgba(244,208,119,.3);
-    background:linear-gradient(150deg,rgba(244,208,119,.10),rgba(55,126,247,.08) 60%,rgba(255,255,255,.02))}
+    background:linear-gradient(150deg,rgba(244,208,119,.10),rgba(55,126,247,.08) 60%,rgba(var(--wc),.02))}
   .k-cons-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:center}
   .k-people{display:grid;gap:10px}
-  .k-person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(8,12,20,.55);
+  .k-person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--panel);
     border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
   .k-person:hover{border-color:rgba(244,208,119,.55);transform:translateY(-2px)}
   .k-person img,.k-person .av{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
   .k-person .av{display:grid;place-items:center;background:var(--blue);color:#fff;font-family:"League Spartan",sans-serif;font-weight:800;font-size:20px}
-  .k-person b{display:block;color:#fff;font-size:15.5px}
+  .k-person b{display:block;color:var(--fg);font-size:15.5px}
   .k-person span{display:block;color:var(--ink-soft);font-size:13px;line-height:1.4}
   .k-person .go{margin-left:auto;color:var(--gold-hi);font-size:20px;flex:none}
   .k-cons .btn{margin-top:18px;padding:14px 26px 12px;font-size:13.5px}
@@ -192,44 +197,123 @@
   .k-upd li.login{flex-wrap:wrap;background:linear-gradient(90deg,rgba(55,126,247,.12),transparent 75%)}
   .k-upd li.login .acts{min-height:44px;align-items:center}
   .k-upd li.warn{background:linear-gradient(90deg,rgba(244,208,119,.14),transparent 75%);flex-wrap:wrap}
-  .k-prog .ok{color:#7ee2a8;font-size:12px}
+  .k-prog .ok{color:var(--green-tx);font-size:12px}
   .chip.osobni{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.45);color:#c9f5dd}
   .lg-osb{background:rgba(52,211,153,.2);border:1px solid rgba(52,211,153,.7)}
-  .dlg.osobni .t{color:#7ee2a8}
+  .dlg.osobni .t{color:var(--green-tx)}
   .k-mine{margin-bottom:clamp(18px,3vw,28px);border:1px solid rgba(52,211,153,.32);border-radius:26px;padding:clamp(20px,3.5vw,32px);
-    background:linear-gradient(150deg,rgba(52,211,153,.10),rgba(55,126,247,.07) 60%,rgba(255,255,255,.02))}
+    background:linear-gradient(150deg,rgba(52,211,153,.10),rgba(55,126,247,.07) 60%,rgba(var(--wc),.02))}
   .k-mine-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
   .k-mine-head .hi{color:var(--ink-soft);font-size:14px}
   .m-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,3vw,32px);margin-top:16px}
-  .m-card{border-radius:18px;background:rgba(8,12,20,.55);border:1px solid var(--line);padding:16px 18px}
+  .m-card{border-radius:18px;background:var(--panel);border:1px solid var(--line);padding:16px 18px}
   .m-card + .m-card{margin-top:12px}
   .m-lbl{font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--ink-soft)}
   .m-prog-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:4px}
-  .m-prog-name b{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;color:#fff}
+  .m-prog-name b{font-family:"League Spartan",sans-serif;font-weight:800;font-size:22px;color:var(--fg)}
   .m-prog-name span{color:var(--ink-soft);font-size:13.5px}
   .m-count{margin-top:12px;color:var(--ink-soft);font-size:15px}
-  .m-count .big{font-family:"League Spartan",sans-serif;font-weight:800;font-size:40px;line-height:1;color:#7ee2a8;margin-right:6px;vertical-align:-4px}
-  .m-count b{color:#fff}
+  .m-count .big{font-family:"League Spartan",sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--green-tx);margin-right:6px;vertical-align:-4px}
+  .m-count b{color:var(--fg)}
   .m-bar{display:flex;gap:4px;margin-top:12px}
-  .m-bar i{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .m-bar i{flex:1;height:10px;border-radius:999px;background:rgba(var(--wc),.1)}
   .m-bar i.d{background:#34d399}
   .m-bar i.p{background:transparent;border:2px solid var(--blue-hi);height:10px;box-sizing:border-box}
   .m-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--ink-soft)}
-  .m-legend b{color:#fff}
+  .m-legend b{color:var(--fg)}
   .m-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
-  .m-legend i.d{background:#34d399} .m-legend i.p{border:2px solid var(--blue-hi)} .m-legend i.r{background:rgba(255,255,255,.18)}
+  .m-legend i.d{background:#34d399} .m-legend i.p{border:2px solid var(--blue-hi)} .m-legend i.r{background:rgba(var(--wc),.18)}
   .m-cta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-soft)}
   .m-who{display:grid;gap:8px;margin-top:10px}
-  .m-who div{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .m-who div{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:rgba(var(--wc),.04);border:1px solid var(--line)}
   .m-who .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--blue);color:#fff;font-family:"League Spartan",sans-serif;font-weight:800;font-size:15px;object-fit:cover}
-  .m-who b{color:#fff;font-size:15px}
+  .m-who b{color:var(--fg);font-size:15px}
   .m-who .cnt{margin-left:auto;font-size:13px;color:var(--ink-soft);text-align:right}
   .m-next{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
   .m-next li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:14px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.25)}
-  .m-next .w{font-family:"League Spartan",sans-serif;font-weight:800;color:#fff;font-size:15px}
+  .m-next .w{font-family:"League Spartan",sans-serif;font-weight:800;color:var(--fg);font-size:15px}
   .m-next .s{color:var(--ink-soft);font-size:13.5px}
   .m-next .acts{margin-left:auto;display:flex;gap:6px}
   .m-empty{color:var(--ink-soft);font-size:14px;margin-top:8px}
+
+
+  /* ---------- přepínač režimu + uživatel vpravo nahoře ---------- */
+  .k-right{display:flex;align-items:center;gap:8px;margin-left:10px}
+  .k-tema{width:38px;height:38px;border-radius:11px;border:1px solid rgba(var(--wc),.16);background:rgba(var(--wc),.05);color:var(--fg);cursor:pointer;font-size:17px;line-height:1;display:grid;place-items:center}
+  .k-tema:hover{background:rgba(var(--wc),.1)}
+  .k-user{position:relative}
+  .k-ubtn{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 12px 0 4px;border-radius:999px;border:1px solid rgba(var(--wc),.18);background:rgba(var(--wc),.05);color:var(--fg);cursor:pointer;
+    font-family:"Manrope",sans-serif;font-weight:700;font-size:13.5px;white-space:nowrap}
+  .k-ubtn:hover{background:rgba(var(--wc),.1)}
+  .k-ubtn.anon{padding:0 14px;font-family:"League Spartan",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:12px;border-color:rgba(55,126,247,.6);background:rgba(55,126,247,.14)}
+  .k-ubtn .car{opacity:.6;font-size:11px}
+  .k-ubtn.anon .ic{display:none}
+  @media (max-width:480px){.k-ubtn.anon .ic{display:inline}}
+  .k-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(140deg,#377EF7,#ED6D47);color:#fff;
+    font-family:"League Spartan",sans-serif;font-weight:800;font-size:15px;object-fit:cover;overflow:hidden}
+  .k-av.lg{width:46px;height:46px;font-size:20px}
+  .k-umenu{position:absolute;right:0;top:calc(100% + 10px);width:290px;border-radius:18px;border:1px solid rgba(var(--wc),.14);background:var(--dlg-bg);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);padding:14px;z-index:60}
+  .k-umenu[hidden]{display:none}
+  .k-umenu .who{display:flex;align-items:center;gap:12px;padding:2px 2px 12px;border-bottom:1px solid var(--line)}
+  .k-umenu .who div b{display:block;color:var(--fg);font-size:15px}
+  .k-umenu .who div span{display:block;color:var(--ink-soft);font-size:12.5px;word-break:break-all}
+  .k-umenu .bal{margin:12px 2px 4px;font-size:13px;color:var(--ink-soft)}
+  .k-umenu .bal b{color:var(--fg)}
+  .k-umenu a,.k-umenu button.it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;
+    background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer}
+  .k-umenu a:hover,.k-umenu button.it:hover{background:rgba(var(--wc),.07)}
+  .k-umenu .sep{height:1px;background:var(--line);margin:6px 0}
+
+  /* ---------- můj přehled (po přihlášení) ---------- */
+  .k-prehled{padding-top:clamp(18px,3vw,28px)}
+  .k-prehled .k-mine{margin-bottom:0}
+  .m-stav{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px 3px;border-radius:999px;margin-left:2px}
+  .m-stav.on{background:rgba(52,211,153,.16);color:var(--green-tx)}
+  .m-stav.fut{background:var(--blue-soft);color:var(--blue-hi)}
+  .m-stav.off{background:rgba(var(--wc),.08);color:var(--ink-soft)}
+  .m-obsah{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .m-obsah span{font-size:12.5px;font-weight:700;color:var(--ink);padding:5px 10px 4px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--wc),.04)}
+
+  /* ---------- aplikace ---------- */
+  .k-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+  .k-app{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+  .k-app:hover{border-color:rgba(55,126,247,.55);transform:translateY(-2px)}
+  .k-app .top{display:flex;align-items:center;gap:12px}
+  .k-app .ic{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"League Spartan",sans-serif;font-weight:800;font-size:20px;color:#fff}
+  .k-app .ic.velin{background:linear-gradient(140deg,#F4D077,#c8952f);color:#1b1404}
+  .k-app .ic.dimi{background:linear-gradient(140deg,#377EF7,#8b5cf6)}
+  .k-app b{display:block;color:var(--fg);font-size:17px}
+  .k-app .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .k-app p{color:var(--ink-soft);font-size:14px;line-height:1.5;margin:0}
+  .k-app .go{margin-top:auto;font-family:"League Spartan",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:var(--blue-hi)}
+
+  /* ---------- SVĚTLÝ REŽIM (přepínač vpravo nahoře, volbu si pamatuje prohlížeč) ---------- */
+  html[data-tema="svetly"]{color-scheme:light;
+    --navy:#f5f3ee; --ink:#1c2433; --ink-soft:#5a6476; --fg:#0f1726; --wc:15,23,42;
+    --line:rgba(15,23,42,.10); --panel:#fff; --dlg-bg:#fff; --menu-bg:#fff; --nav-bg:rgba(255,255,255,.88);
+    --gold-hi:#a8740c; --gold-soft:rgba(233,182,79,.16); --blue-hi:#1d5fd1; --blue-soft:rgba(55,126,247,.12); --green-tx:#15803d}
+  html[data-tema="svetly"] body{background-color:#f5f3ee;color:var(--ink);
+    background-image:radial-gradient(900px 520px at 85% -10%,rgba(233,182,79,.16),transparent 60%),radial-gradient(800px 520px at -10% 10%,rgba(55,126,247,.10),transparent 60%)}
+  html[data-tema="svetly"] .k-nav .brand .lt{fill:#0f1726}
+  html[data-tema="svetly"] .k-upd,html[data-tema="svetly"] .cal{background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+  html[data-tema="svetly"] .chip.strategicky{color:#6b4a05;border-color:rgba(200,149,47,.55)}
+  html[data-tema="svetly"] .chip.status{color:#1747a6}
+  html[data-tema="svetly"] .chip.workshop{color:#5b3fc4;background:rgba(139,92,246,.10)}
+  html[data-tema="svetly"] .chip.osobni{color:#11683a;background:rgba(52,211,153,.14)}
+  html[data-tema="svetly"] .chip.special{background:linear-gradient(140deg,rgba(244,208,119,.55),rgba(233,182,79,.3));color:#3d2a02;box-shadow:0 0 14px rgba(233,182,79,.3)}
+  html[data-tema="svetly"] .chip.zruseno{color:#7a8496}
+  html[data-tema="svetly"] .chip.lock,html[data-tema="svetly"] .chip.lock b{color:#9aa3b2}
+  html[data-tema="svetly"] .cal-day .num .per,html[data-tema="svetly"] .cal-list .tag{color:#c0353a}
+  html[data-tema="svetly"] .dlg.workshop .t{color:#6d4fd6}
+  html[data-tema="svetly"] .dlg .st.off{color:#5a6476}
+  html[data-tema="svetly"] .dlg{box-shadow:0 30px 80px rgba(15,23,42,.25)}
+  html[data-tema="svetly"] .dlg::backdrop{background:rgba(15,23,42,.35)}
+  html[data-tema="svetly"] .k-cons{background:linear-gradient(150deg,rgba(244,208,119,.22),rgba(55,126,247,.08) 60%,#fff)}
+  html[data-tema="svetly"] .k-mine{background:linear-gradient(150deg,rgba(52,211,153,.14),rgba(55,126,247,.06) 60%,#fff)}
+  html[data-tema="svetly"] .k-person,html[data-tema="svetly"] .m-card,html[data-tema="svetly"] .k-app{box-shadow:0 6px 20px rgba(15,23,42,.05)}
+  html[data-tema="svetly"] .k-umenu{box-shadow:0 24px 60px rgba(15,23,42,.18)}
+  html[data-tema="svetly"] .k-upd li.next{background:linear-gradient(90deg,rgba(55,126,247,.10),transparent 70%)}
 
   .k-foot{padding:30px 0 44px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);margin-top:clamp(20px,4vw,40px)}
   .k-foot a{color:var(--ink-soft)}
@@ -238,9 +322,12 @@
     .k-cons-grid,.m-grid{grid-template-columns:1fr}
   }
   @media (max-width:820px){
-    .k-burger{display:block}
+    .k-burger{display:block;margin-left:0}
+    .k-right{margin-left:auto}
+    .k-ubtn .nm,.k-ubtn .car{display:none}
+    .k-ubtn:not(.anon){padding:0 4px}
     .k-links{display:none;position:absolute;left:0;right:0;top:var(--navh);flex-direction:column;align-items:stretch;gap:2px;
-      background-color:#0d1524;border-bottom:1px solid var(--line);padding:10px 16px 16px;margin:0}
+      background-color:var(--menu-bg);border-bottom:1px solid var(--line);padding:10px 16px 16px;margin:0}
     .k-links.open{display:flex}
     .k-links a{padding:13px 12px 11px;font-size:13.5px}
     .k-links a.velin{margin:8px 0 0;justify-content:space-between}
@@ -252,6 +339,16 @@
     .k-upd li.next{flex-wrap:wrap}
     .k-sub{display:none}
     .k-upd li .acts{margin-left:38px;justify-content:flex-start;width:100%}
+  }
+  @media (max-width:560px){
+    .k-prog small{display:none}
+    .k-ubtn.anon{padding:0 10px;font-size:11px}
+  }
+  @media (max-width:480px){
+    .k-nav .brand{width:34px;overflow:hidden;flex:none}   /* jen značka loga */
+    .k-ubtn.anon .tx{display:none}
+    .k-ubtn.anon{width:40px;padding:0;justify-content:center;font-size:16px}
+    .k-right{gap:6px;margin-left:auto}
   }
   @media (max-width:480px){
     .cal-head{flex-wrap:wrap}
@@ -269,19 +366,23 @@
       <svg viewBox="0 0 380 100" role="img" aria-label="Leadership Restart">
         <defs><linearGradient id="lrLogo" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#377EF7"/><stop offset="100%" stop-color="#ED6D47"/></linearGradient></defs>
         <path d="M52 6 L94 6 L94 48 L74 48 A22 22 0 0 0 52 70 L52 94 L6 94 L6 52 L26 52 A22 22 0 0 0 48 30 L48 6 Z" fill="url(#lrLogo)"/>
-        <text x="128" y="40" font-family="League Spartan, sans-serif" font-weight="800" font-size="30" fill="#EFEEEC">Leadership</text>
-        <text x="128" y="74" font-family="League Spartan, sans-serif" font-weight="800" font-size="30" fill="#377EF7">RE<tspan fill="#EFEEEC">START</tspan></text>
+        <text x="128" y="40" font-family="League Spartan, sans-serif" font-weight="800" font-size="30" fill="#EFEEEC" class="lt">Leadership</text>
+        <text x="128" y="74" font-family="League Spartan, sans-serif" font-weight="800" font-size="30" fill="#377EF7">RE<tspan fill="#EFEEEC" class="lt">START</tspan></text>
         <text x="128" y="92" font-family="Manrope, sans-serif" font-weight="600" font-size="12" letter-spacing="1.5" fill="#9A9A98">KLIENTSKÁ SEKCE</text>
       </svg>
     </a>
     <button class="k-prog empty" type="button" id="progPill" data-pick>Vybrat program</button>
-    <button class="k-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kLinks">☰</button>
     <nav class="k-links" id="kLinks">
-      <a href="#aktualizace">Aktualizace</a>
+      <a href="#prehled" id="navPrehled" hidden>Můj přehled</a>
       <a href="#kalendar">Kalendář</a>
-      <a href="#konzultace">Individuální konzultace</a>
-      <a class="velin" href="https://admin.leadershiprestart.cz/admin/" target="_blank" rel="noopener">Velín ↗ <small>jen Up-Grade</small></a>
+      <a href="#konzultace">Konzultace</a>
+      <a href="#aplikace">Aplikace</a>
     </nav>
+    <div class="k-right">
+      <button class="k-tema" type="button" id="temaBtn" aria-label="Přepnout na světlý režim" title="Světlý / tmavý režim">☀</button>
+      <div class="k-user" id="kUser"></div>
+    </div>
+    <button class="k-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kLinks">☰</button>
   </div>
 </header>
 
@@ -296,6 +397,12 @@
       <div class="k-upd-head">Aktuálně</div>
       <ul id="upd"></ul>
     </div>
+  </div>
+</section>
+
+<section class="k-prehled" id="prehled" hidden>
+  <div class="wrap">
+    <div class="k-mine" id="mine"></div>
   </div>
 </section>
 
@@ -333,7 +440,6 @@
 
 <section class="k-sec" id="konzultace">
   <div class="wrap">
-    <div class="k-mine" id="mine" hidden></div>
     <div class="k-cons">
       <div class="k-cons-grid">
         <div>
@@ -363,6 +469,25 @@
     </div>
   </div>
 </section>
+
+<section class="k-sec" id="aplikace" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="display k-h2">Aplikace</h2>
+    <p class="k-note">Nástroje, které v programu používáš. Otevřou se v nové záložce.</p>
+    <div class="k-apps">
+      <a class="k-app" href="https://admin.leadershiprestart.cz/admin/" target="_blank" rel="noopener">
+        <div class="top"><span class="ic velin" aria-hidden="true">V</span><div><b>Velín</b><span class="tag">Leadership Up-Grade</span></div></div>
+        <p>Centrální admin tvého podnikání: dotazníky, rezervace, klienti, e-maily, weby a reklamy na jednom místě.</p>
+        <span class="go">Otevřít Velín ↗</span>
+      </a>
+      <a class="k-app" href="https://app.dimi.cz" target="_blank" rel="noopener">
+        <div class="top"><span class="ic dimi" aria-hidden="true">D</span><div><b>Dimi</b><span class="tag">AI kouč</span></div></div>
+        <p>Tvůj AI kouč v mobilu i v počítači: cíle, návyky, úkoly a denní rozhovor, který tě drží v pohybu mezi hovory.</p>
+        <span class="go">Otevřít Dimi ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="k-foot">
@@ -379,7 +504,7 @@
    ---------------------------------------------------------------------
    programy    = programy klientů a které hovory obsahují (klient si program vybere, prohlížeč si ho pamatuje).
    aktualizace = řádky v boxu „Aktuálně“ nahoře (do = poslední den, kdy se ukazuje; text smí obsahovat <b>).
-   typy        = druhy hovorů: název, délka v minutách, odkaz na hovor (Meet), krátký popis.
+   typy        = druhy hovorů: název, délka v minutách, odkaz na hovor (Meet), krátký popis (mnozne = název v přehledu balíčku).
                  vsichni:true = vidí každý program (skupinové akce: workshopy, webináře…); odkazText = text tlačítka.
    SKUPINOVÉ AKCE PRO KLIENTY (workshop, webinář, speciální hovor…) přidávej sem vždy: typ + výjimka s datem a časem.
    pravidla    = opakované hovory (den v týdnu + čas, platnost od/do).
@@ -415,7 +540,7 @@ const KALENDAR = {
 
   typy: {
     strategicky: {
-      nazev: 'Strategický hovor', dlouhy: 'Leadership Up-Grade – strategický hovor', delka: 60,
+      nazev: 'Strategický hovor', mnozne: 'Strategické hovory', dlouhy: 'Leadership Up-Grade – strategický hovor', delka: 60,
       // text pro klienta, který hovor v programu nemá (šedý hovor po kliknutí)
       proKoho: 'Tento hovor je pro účastníky programů Momentum a Privátní a navazujícího programu Leadership Up-Grade, kde řešíme rozvoj tvého podnikání.',
       odkaz: 'https://meet.google.com/ded-wqxq-dke',
@@ -427,7 +552,7 @@ const KALENDAR = {
       popis: 'Online workshop na 1,5 hodiny: 30 minut teorie a pak společně nastavíme AI agenta na tvoje podnikání. Pro klienty Leadership Restart a Up-Grade zdarma, jen je potřeba se registrovat. Odkaz na Google Meet ti přijde e-mailem.',
     },
     status: {
-      nazev: 'Status hovor', dlouhy: 'Status hovor', delka: 30,
+      nazev: 'Status hovor', mnozne: 'Status hovory', dlouhy: 'Status hovor', delka: 30,
       odkaz: 'https://meet.google.com/xie-kqrs-pjb',
       popis: 'Krátký hovor na 15–30 minut: pojmenuješ, kde jsi, a na co se v dalších dnech zaměříš. Připojit se můžeš odkudkoli.',
     },
@@ -567,11 +692,10 @@ const KALENDAR = {
   function pill() {
     const el = document.getElementById('progPill');
     const p = progDef(), k = progKey();
-    const jm = KL.stav === 'prihlasen' && KL.data ? KL.data.jmeno || KL.data.jmeno_google || '' : '';
     el.classList.toggle('empty', !k);
-    el.innerHTML = progAuto ? `<small>${jm ? esc(jm) + ' ·' : 'Můj program:'}</small> ${esc(p.nazev)} <span class="ok" aria-hidden="true">✓</span>`
-      : !k ? (jm ? `<small>${esc(jm)} ·</small> Vybrat program` : 'Vybrat program')
-      : `<small>${jm ? esc(jm) + ' ·' : 'Můj program:'}</small> ${esc(p ? p.nazev : 'vše')} <span class="ed" aria-hidden="true">✎</span>`;
+    el.innerHTML = progAuto ? `<small>Můj program:</small> ${esc(p.nazev)} <span class="ok" aria-hidden="true">✓</span>`
+      : !k ? 'Vybrat program'
+      : `<small>Můj program:</small> ${esc(p ? p.nazev : 'vše')} <span class="ed" aria-hidden="true">✎</span>`;
     el.setAttribute('aria-label', progAuto ? `Můj program podle přihlášení: ${p.nazev}` : !k ? 'Vybrat můj program' : `Můj program: ${p ? p.nazev : 'všechny hovory'}. Změnit`);
     document.getElementById('lgLock').hidden = !p;
     document.getElementById('lgOsb').hidden = !konzultace().length;
@@ -723,6 +847,7 @@ const KALENDAR = {
     const p = ev.target.closest('[data-prog]');
     if (p) { setProg(p.dataset.prog); if (dlg.open) closeDlg(); return; }
     if (ev.target.closest('[data-pick]')) { openPicker(); return; }
+    if (ev.target.closest('[data-login]')) { openLogin(); return; }
     if (ev.target.closest('[data-logout]')) { if (dlg.open) closeDlg(); logout(); return; }
     if (ev.target.closest('[data-dismiss]')) { KL.pozn = null; refresh(); return; }
     if (ev.target.closest('[data-relogin]')) { KL.pozn = null; refresh(); return; }
@@ -743,15 +868,8 @@ const KALENDAR = {
       html += `<li class="warn"><span class="ico">${KL.pozn.ico}</span><span class="txt">${KL.pozn.text}</span>
         <span class="acts">${KL.pozn.znovu ? '<button type="button" class="mini" data-relogin>Zkusit jiný účet</button>' : ''}<button type="button" class="mini" data-dismiss>Pokračovat bez přihlášení</button></span></li>`;
     }
-    if (KL.stav === 'prihlasen' && KL.data) {
-      const kdo = KL.data.jmeno || KL.data.jmeno_google || KL.data.email || '';
-      const pd = progDef();
-      const co = !found() ? '' : progAuto ? ` Program <b>${esc(pd.nazev)}</b> jsme vzali z naší evidence.` : ' Program v naší evidenci zatím nemáš, vyber si ho níž ručně.';
-      html += `<li class="login"><span class="ico">✅</span><span class="txt"><b>Přihlášen(a) jako ${esc(kdo)}</b>${kdo !== KL.data.email ? ` <span style="opacity:.75">(${esc(KL.data.email || '')})</span>` : ''}.${co}</span>
-        <span class="acts">${found() ? '<a class="mini" href="#konzultace">Moje konzultace</a>' : ''}<button type="button" class="mini" data-logout>Odhlásit se</button></span></li>`;
-    }
     if (KL.stav === 'anonym' && KL.clientId && !KL.pozn) {
-      html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). Program se nastaví sám a uvidíš, kolik konzultací máš za sebou a s kým máš další.</span>
+      html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.</span>
         <span class="acts"><span id="gBtn"></span></span></li>`;
     }
     if (!progKey()) {
@@ -777,19 +895,40 @@ const KALENDAR = {
   const datum = (s) => { const d = parse(s); return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`; };
   const FOTO = { Denis: 'assets/img/denis-bali.webp', Ivet: 'assets/img/iveta.webp', Mirek: 'assets/img/mirek.webp' };
   const SCHUZKA = { Denis: '/schuzka-denis', Ivet: '/schuzka-ivet', Mirek: '/schuzka-mirek' };
+  // definice programu z KALENDAR pro program z Velínu (kvůli obsahu balíčku)
+  function defFor(p) {
+    const hit = Object.values(KALENDAR.programy).find((def) => {
+      const v = def.velin || {};
+      return (v.produkty || []).some((n) => n.toLowerCase() === String(p.nazev || '').toLowerCase()) || (v.kategorie || []).includes(p.kategorie);
+    });
+    return hit || null;
+  }
+  // balíček, který se ukáže v přehledu a v menu: platné programy, jinak poslední skončený
+  function balicky() {
+    const all = found() ? KL.data.programy || [] : [];
+    const progs = platne();
+    if (progs.length) return { progs, skoncil: null };
+    if (all.length) { const last = all[all.length - 1]; return { progs: [last], skoncil: last }; }
+    return { progs: [], skoncil: null };
+  }
+  const stavBal = (p, skoncil) => (skoncil || (!p.aktivni && !p.budouci) ? '<span class="m-stav off">Skončil</span>'
+    : p.budouci ? '<span class="m-stav fut">Začne</span>' : '<span class="m-stav on">Aktivní</span>');
+
   function renderMine() {
-    const box = document.getElementById('mine');
-    if (!found()) { box.hidden = true; box.innerHTML = ''; return; }
-    const d = KL.data, all = d.programy || [];
-    let progs = platne();
-    let skoncil = null;
-    if (!progs.length && all.length) { skoncil = all[all.length - 1]; progs = [skoncil]; }
+    const sec = document.getElementById('prehled'), box = document.getElementById('mine');
+    document.getElementById('navPrehled').hidden = !found();
+    if (!found()) { sec.hidden = true; box.innerHTML = ''; return; }
+    const d = KL.data;
+    const { progs, skoncil } = balicky();
     const nowIsoStr = new Date().toISOString();
     const nadch = konzultace().filter((k) => k.stav === 'planned' && (k.do || k.kdy) > nowIsoStr);
 
     const progHtml = progs.map((p) => {
       const tot = p.konzultaci, done = p.probehlo || 0, plan = p.naplanovano || 0;
       const kdy = p.do ? `${datum(p.od)} – ${datum(p.do)}` : `od ${datum(p.od)}, průběžně`;
+      const def = defFor(p);
+      const obsah = [...(def ? def.hovory.map((h) => (KALENDAR.typy[h] || {}).mnozne || (KALENDAR.typy[h] || {}).nazev || h) : []),
+        ...(tot > 0 ? [`${tot} ${plural(tot, 'individuální konzultace', 'individuální konzultace', 'individuálních konzultací')}`] : [])];
       let body;
       if (tot != null && tot > 0) {
         const n = Math.max(tot, done + plan), zb = Math.max(0, tot - done - plan);
@@ -799,11 +938,13 @@ const KALENDAR = {
           ${zb > 0 && !skoncil ? `<div class="m-cta"><a class="mini join" href="/schuzka">Naplánovat další konzultaci</a></div>` : ''}`;
       } else {
         body = `<div class="m-count"><span class="big">${done}</span>${plural(done, 'konzultace proběhla', 'konzultace proběhly', 'konzultací proběhlo')}${plan ? `, <b>${plan}</b> ${plural(plan, 'naplánovaná', 'naplánované', 'naplánovaných')}` : ''}</div>
-          <p class="m-empty">Počet konzultací v tomhle programu doplníme. Když nesedí, napiš Ivet.</p>`;
+          <p class="m-empty">Počet konzultací v tomhle balíčku doplníme. Když nesedí, napiš Ivet.</p>`;
       }
-      return `<div class="m-card"><div class="m-lbl">${skoncil ? 'Poslední program' : p.budouci ? 'Program začne' : 'Můj program'}</div>
-        <div class="m-prog-name"><b>${esc(p.nazev)}</b><span>${esc(kdy)}${skoncil ? ' · skončil' : ''}</span></div>${body}</div>`;
-    }).join('') || `<div class="m-card"><div class="m-lbl">Můj program</div><p class="m-empty">V naší evidenci zatím nemáš program. Kalendář se řídí tvou ruční volbou.</p></div>`;
+      return `<div class="m-card"><div class="m-lbl">${skoncil ? 'Poslední balíček' : 'Můj balíček'}</div>
+        <div class="m-prog-name"><b>${esc(p.nazev)}</b>${stavBal(p, skoncil)}<span>${esc(kdy)}</span></div>
+        ${obsah.length ? `<div class="m-obsah">${obsah.map((o) => `<span>${esc(o)}</span>`).join('')}</div>` : ''}${body}</div>`;
+    }).join('') || `<div class="m-card"><div class="m-lbl">Můj balíček</div>
+        <p class="m-empty" style="margin-top:6px">K e-mailu <b>${esc(d.email || '')}</b> zatím v naší evidenci nevidíme zaplacený balíček. Máš ho na jiný e-mail, nebo něco nesedí? Napiš Ivet, propojí to. Kalendář se mezitím řídí programem, který si vybereš nahoře.</p></div>`;
 
     const who = (d.s_kym || []).filter((w) => w.probehlo || w.naplanovano);
     const whoHtml = who.length ? `<div class="m-card"><div class="m-lbl">S kým</div><div class="m-who">${who.map((w) => `<div>
@@ -815,12 +956,73 @@ const KALENDAR = {
         const ev = osobniFor(p.datum).find((e) => e.k === k), id = 'e' + (seq++); REG[id] = ev;
         return `<li><span class="w">${DNY_KRATCE[dd.getDay()]} ${fmt(dd)} · ${esc(p.cas)}</span><span class="s">👤 ${esc(k.s_kym)}</span>
           <span class="acts">${k.meet ? `<a class="mini join" href="${esc(k.meet)}" target="_blank" rel="noopener">▶ Meet</a>` : ''}<button type="button" class="mini" data-ev="${id}">Detail</button></span></li>`;
-      }).join('')}</ul>` : `<p class="m-empty">Teď nemáš žádnou naplánovanou. ${Object.keys(SCHUZKA).map((n) => `<a href="${SCHUZKA[n]}" style="color:var(--blue-hi)">${n}</a>`).join(' · ')}</p>`}</div>`;
+      }).join('')}</ul>` : `<p class="m-empty">Teď nemáš žádnou naplánovanou. Zarezervuj si: ${Object.keys(SCHUZKA).map((n) => `<a href="${SCHUZKA[n]}" style="color:var(--blue-hi)">${n}</a>`).join(' · ')}</p>`}</div>`;
 
-    box.innerHTML = `<div class="k-mine-head"><h2 class="display k-h2">Moje konzultace</h2><span class="hi">Počítá se samo z naší evidence a rezervací.</span></div>
+    const jm = d.jmeno || d.jmeno_google || '';
+    box.innerHTML = `<div class="k-mine-head"><h2 class="display k-h2">Můj přehled${jm ? ` <span style="text-transform:none;font-family:Manrope,sans-serif;font-weight:700;font-size:.62em;color:var(--ink-soft)">· ${esc(jm)}</span>` : ''}</h2><span class="hi">Balíček a konzultace z naší evidence a rezervací.</span></div>
       <div class="m-grid"><div>${progHtml}</div><div>${nextHtml}${whoHtml}</div></div>`;
-    box.hidden = false;
+    sec.hidden = false;
   }
+
+  // ---- uživatel vpravo nahoře: „Přihlásit se“ / avatar s menu ----
+  const inicial = (t) => esc((String(t || '?').trim().charAt(0) || '?').toUpperCase());
+  function avatar(lg) {
+    const d = KL.data || {}, jm = d.jmeno || d.jmeno_google || d.email || '';
+    return d.foto ? `<img class="k-av${lg ? ' lg' : ''}" src="${esc(d.foto)}" alt="" referrerpolicy="no-referrer" width="${lg ? 46 : 32}" height="${lg ? 46 : 32}">`
+      : `<span class="k-av${lg ? ' lg' : ''}" aria-hidden="true">${inicial(jm)}</span>`;
+  }
+  function renderUser() {
+    const el = document.getElementById('kUser');
+    if (KL.stav === 'prihlasen' && KL.data) {
+      const d = KL.data, jm = d.jmeno || d.jmeno_google || '';
+      const kratce = (jm || d.email || '').split(/\s+/)[0];
+      const { progs, skoncil } = balicky();
+      const p0 = progs[0];
+      const bal = !found() ? '' : p0 ? `Balíček: <b>${esc(p0.nazev)}</b> ${stavBal(p0, skoncil)}${p0.do && !skoncil ? `<br>do ${esc(datum(p0.do))}` : ''}`
+        : 'Balíček v naší evidenci zatím nevidíme.';
+      el.innerHTML = `<button type="button" class="k-ubtn" id="uBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uMenu">${avatar()}<span class="nm">${esc(kratce)}</span><span class="car" aria-hidden="true">▾</span></button>
+        <div class="k-umenu" id="uMenu" hidden>
+          <div class="who">${avatar(true)}<div><b>${esc(jm || 'Přihlášen(a)')}</b><span>${esc(d.email || '')}</span></div></div>
+          ${bal ? `<div class="bal">${bal}</div>` : ''}
+          ${found() ? '<a href="#prehled" data-umenu-close>📊 Můj přehled</a>' : ''}
+          <button type="button" class="it" data-pick>🗓️ Program v kalendáři</button>
+          <a href="#aplikace" data-umenu-close>🧩 Aplikace</a>
+          <div class="sep"></div>
+          <button type="button" class="it" data-logout>↩ Odhlásit se</button>
+        </div>`;
+      return;
+    }
+    el.innerHTML = KL.stav === 'anonym' && KL.clientId
+      ? '<button type="button" class="k-ubtn anon" data-login aria-label="Přihlásit se"><span class="tx">Přihlásit se</span><span class="ic" aria-hidden="true">👤</span></button>' : '';
+  }
+  const uMenu = () => document.getElementById('uMenu');
+  function toggleUMenu(force) {
+    const m = uMenu(), b = document.getElementById('uBtn');
+    if (!m || !b) return;
+    const open = force != null ? force : m.hidden;
+    m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  }
+  document.addEventListener('click', (ev) => {
+    if (ev.target.closest('#uBtn')) { toggleUMenu(); return; }
+    if (ev.target.closest('[data-umenu-close]') || (uMenu() && !uMenu().hidden && !ev.target.closest('#uMenu'))) toggleUMenu(false);
+    if (ev.target.closest('#uMenu [data-pick],#uMenu [data-logout]')) toggleUMenu(false);
+  });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') toggleUMenu(false); });
+
+  // ---- světlý / tmavý režim ----
+  const TKEY = 'lr-klient-tema', temaBtn = document.getElementById('temaBtn');
+  function drawTema() {
+    const sv = document.documentElement.dataset.tema === 'svetly';
+    temaBtn.textContent = sv ? '☾' : '☀';
+    temaBtn.setAttribute('aria-label', sv ? 'Přepnout na tmavý režim' : 'Přepnout na světlý režim');
+  }
+  temaBtn.addEventListener('click', () => {
+    const sv = document.documentElement.dataset.tema !== 'svetly';
+    if (sv) document.documentElement.dataset.tema = 'svetly'; else delete document.documentElement.dataset.tema;
+    try { localStorage.setItem(TKEY, sv ? 'svetly' : 'tmavy'); } catch (_) {}
+    drawTema();
+  });
+  drawTema();
 
   // ---- Google Identity Services: tlačítko se načte jen, když web má client ID a klient není přihlášený ----
   let gis = 'ne';                                    // 'ne' | 'nacitam' | 'ok' | 'chyba'
@@ -832,7 +1034,7 @@ const KALENDAR = {
     s.onload = () => {
       try {
         google.accounts.id.initialize({ client_id: KL.clientId, callback: onCredential, auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_button: true, itp_support: true, context: 'signin' });
-        gis = 'ok'; drawGBtn(); maybeUvod();
+        gis = 'ok'; drawGBtn(); if (chciLogin) openLogin(); else maybeUvod();
       } catch (_) { gis = 'chyba'; KL.clientId = null; refresh(); }
     };
     s.onerror = () => { gis = 'chyba'; KL.clientId = null; refresh(); }; // Google nedostupný → stránka jako bez přihlášení
@@ -849,15 +1051,21 @@ const KALENDAR = {
   const UKEY = 'lr-klient-uvod';
   let uvodVideno = false;
   try { uvodVideno = !!localStorage.getItem(UKEY); } catch (_) {}
+  let chciLogin = false;                             // klik na „Přihlásit se“ dřív, než se Google načetl
   function maybeUvod() {
     if (uvodVideno || gis !== 'ok' || KL.stav !== 'anonym' || !KL.clientId || KL.pozn || dlg.open) return;
-    uvodVideno = true;
+    openLogin();
+  }
+  function openLogin() {
+    if (gis !== 'ok') { chciLogin = true; loadGis(); return; }
+    chciLogin = false; uvodVideno = true;
     try { localStorage.setItem(UKEY, '1'); } catch (_) {}
+    if (dlg.open) closeDlg();
     document.getElementById('dlgIn').innerHTML = `
       <button type="button" class="dlg-x" aria-label="Zavřít" data-close>×</button>
       <div class="d">Klientská sekce</div>
       <h3 id="dlgTitle">Přihlásíš se přes Google?</h3>
-      <p>Použij Google účet s e-mailem, který u nás máš v programu. Program se nastaví sám a uvidíš svoje konzultace: kolik máš za sebou a s kým máš další.</p>
+      <p>Použij Google účet s e-mailem, který u nás máš v programu. Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.</p>
       <div class="acts">
         <div class="gwrap" id="gBtnDlg"></div>
         <button type="button" class="mini" data-close>Pokračovat bez přihlášení</button>
@@ -969,7 +1177,7 @@ const KALENDAR = {
   });
   links.addEventListener('click', (ev) => { if (ev.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 
-  function refresh() { pill(); updates(); addBar(); render(); renderMine(); }
+  function refresh() { pill(); renderUser(); updates(); addBar(); render(); renderMine(); }
   refresh();
   loadMe();
 })();

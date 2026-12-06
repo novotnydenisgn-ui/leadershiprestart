@@ -1,13 +1,13 @@
 // Klientská sekce (/klientska-sekce): volitelné přihlášení přes Google → program, počítadlo konzultací a vlastní hovory z Velínu.
 // Stránka funguje i bez přihlášení (ruční výběr programu v localStorage); tohle je jen nadstavba.
 //
-//   GET  /api/klient/ja        → { prihlasen:false, client_id } | { prihlasen:true, email, found, jmeno, programy, konzultace, s_kym }
+//   GET  /api/klient/ja        → { prihlasen:false, client_id } | { prihlasen:true, email, jmeno_google, foto, found, jmeno, programy, konzultace, s_kym }
 //   POST /api/klient/google    {credential} (ID token z Google Identity Services) → ověření → HttpOnly cookie relace
 //   POST /api/klient/odhlasit  → smaže cookie
 //
 // Ověření ID tokenu: podpis RS256 proti veřejným klíčům Googlu (JWKS), iss, aud = GOOGLE_CLIENT_ID, exp, email_verified.
 // Scope jen openid/email/profile – OAuth klient nepotřebuje ověření aplikace u Googlu.
-// Relace: cookie lr_klient = base64url(JSON {e, n, x}) + "." + HMAC-SHA256(KLIENT_SESSION_SECRET) – nic dalšího se neukládá.
+// Relace: cookie lr_klient = base64url(JSON {e, n, p, x}; p = profilová fotka z Googlu) + "." + HMAC-SHA256(KLIENT_SESSION_SECRET) – nic dalšího se neukládá.
 // Velín: POST <FORMS_ORIGIN>/api/public/klient/<VELIN_SITE> {email}, Authorization: Bearer VELIN_KLIENT_KEY
 // (tajemství vázané na projekt; e-mail jde v těle, ne v adrese).
 //
@@ -19,6 +19,7 @@ const SESSION_DAYS = 60;
 const ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
 const JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+const FOTO_RE = /^https:\/\/lh\d\.googleusercontent\.com\/[\w\-./=~%]{1,400}$/; // jen profilové fotky Googlu
 const LOCAL_RE = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 // wrangler dev přepisuje adresu na routu (leadershiprestart.cz) → lokální požadavek poznáme i podle IP (v produkci nikdy loopback)
 const isLocal = (request, url) => LOCAL_RE.test(url.hostname) || /^(127\.0\.0\.1|::1)$/.test(request.headers.get('CF-Connecting-IP') || '');
@@ -67,7 +68,8 @@ export async function verifyIdToken(token, clientId, { keys: fixedKeys, nowMs = 
   if (!(Number(payload.exp) > sec - 60) || Number(payload.iat) > sec + 300) return { error: 'expirace' };
   const email = String(payload.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || !(payload.email_verified === true || payload.email_verified === 'true')) return { error: 'email' };
-  return { email, name: String(payload.given_name || payload.name || '').slice(0, 80) };
+  const picture = FOTO_RE.test(String(payload.picture || '')) ? String(payload.picture) : '';
+  return { email, name: String(payload.given_name || payload.name || '').slice(0, 80), picture };
 }
 
 // ---------- relace ----------
@@ -75,8 +77,8 @@ async function hmac(secret, data) {
   const k = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return crypto.subtle.sign('HMAC', k, enc.encode(data));
 }
-export async function makeSession(secret, { email, name }, nowMs = Date.now()) {
-  const body = b64url(enc.encode(JSON.stringify({ e: email, n: name || '', x: nowMs + SESSION_DAYS * 864e5 })));
+export async function makeSession(secret, { email, name, picture }, nowMs = Date.now()) {
+  const body = b64url(enc.encode(JSON.stringify({ e: email, n: name || '', p: picture || '', x: nowMs + SESSION_DAYS * 864e5 })));
   return body + '.' + b64url(await hmac(secret, body));
 }
 export async function readSession(secret, value, nowMs = Date.now()) {
@@ -89,7 +91,7 @@ export async function readSession(secret, value, nowMs = Date.now()) {
   if (!(await crypto.subtle.verify('HMAC', k, got, enc.encode(body)))) return null;
   try {
     const s = JSON.parse(new TextDecoder().decode(unb64url(body)));
-    return s && EMAIL_RE.test(s.e) && Number(s.x) > nowMs ? { email: s.e, name: s.n || '' } : null;
+    return s && EMAIL_RE.test(s.e) && Number(s.x) > nowMs ? { email: s.e, name: s.n || '', foto: FOTO_RE.test(s.p || '') ? s.p : '' } : null;
   } catch { return null; }
 }
 const readCookie = (request) => {
@@ -129,7 +131,7 @@ export async function handleKlient(request, env, url) {
   if (path === '/api/klient/ja' && request.method === 'GET') {
     const s = await readSession(env.KLIENT_SESSION_SECRET, readCookie(request));
     if (!s) return json({ prihlasen: false, client_id: env.GOOGLE_CLIENT_ID || null });
-    return json({ prihlasen: true, email: s.email, jmeno_google: s.name, ...(await velinInfo(env, s.email, request.headers.get('CF-Connecting-IP'))) });
+    return json({ prihlasen: true, email: s.email, jmeno_google: s.name, foto: s.foto, ...(await velinInfo(env, s.email, request.headers.get('CF-Connecting-IP'))) });
   }
 
   if (path === '/api/klient/google' && request.method === 'POST') {
