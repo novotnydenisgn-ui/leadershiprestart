@@ -36,6 +36,11 @@ export const PAGE_PATHS = {
   '/pripadova-studie': 'pripadova-studie',
   '/rezervovano': 'rezervovano',
   '/dekujeme-za-zajem': 'dekujeme-za-zajem',
+  // Schůzky s týmem (otevřené rezervace bez dotazníku): rozcestník + stránka každého člena (iframe /r/schuzka-<jméno>)
+  '/schuzka': 'schuzka',
+  '/schuzka-denis': 'schuzka-denis',
+  '/schuzka-ivet': 'schuzka-ivet',
+  '/schuzka-mirek': 'schuzka-mirek',
   // Šablony pro klienty tu nejsou – jsou jen ve Velínu za přihlášením (index.js, SABLONY → přesměrování)
 };
 // Rezervace termínu (po kvalifikaci v dotazníku): /<cesta> → stránka /r/<slug> v aplikaci Dotazníky
