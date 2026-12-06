@@ -158,6 +158,14 @@
   .anchor-card .av-item span{margin-top:2px;font-size:12.5px;line-height:1.4}
   .anchor-card .av-more{margin-top:14px;font-size:13.5px;line-height:1.55;color:#cdd4de}
   .anchor-card .av-more em{font-style:normal;color:#f6d47c;font-weight:700}
+  .anchor-card .av-value{font-size:clamp(16px,1.5vw,18.5px);line-height:1.5;color:#fff;font-weight:600;
+    max-width:520px;margin:2px auto 0}
+  /* štítek „Novinka od…“ v boxu Momentum */
+  .proof-box{position:relative}
+  .proof-box .p-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    margin:0;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1a0d06;
+    background:linear-gradient(120deg,#ffb08f,#ff6339);border-radius:999px;padding:5px 10px 4px;
+    box-shadow:0 6px 18px rgba(255,99,57,.35)}
   @media(max-width:560px){.av-split{grid-template-columns:1fr}}
 
   /* ---------- video „To zažiješ v programu" — červený blur za videem ---------- */
@@ -563,6 +571,12 @@
   .cap-strip .sep{width:1px;height:16px;background:var(--dk-brd)}
   .c-intro{font-size:12.5px;font-weight:700;color:var(--dk-muted);margin:-12px 0 16px}
   .c-was+.c-was{margin-top:-6px}
+  .c-gift{margin-top:16px;padding:12px 14px;border-radius:14px;text-align:left;font-size:13.5px;line-height:1.5;font-weight:700;
+    color:#f6d47c;background:rgba(233,182,79,.07);border:1px solid rgba(233,182,79,.3)}
+  .c-gift+.c-stack{margin-top:10px}
+  .c-stack+.c-bonus,.c-gift+.c-bonus{margin-top:10px}
+  .cena-card .c-bonus+.c-list,.cena-card .c-stack+.c-list{margin-top:18px}
+
   .c-intro b{color:#cdd4de}
   .fast-box{max-width:820px;margin:40px auto 0;display:flex;gap:16px;align-items:flex-start;text-align:left;position:relative;
     padding:18px 22px;border-radius:18px;border:1px solid rgba(233,182,79,.38);background:rgba(233,182,79,.05)}
@@ -588,6 +602,96 @@
   .cmp th.col-s{color:#4da3ff} .cmp th.col-m{color:#ff8a5c} .cmp th.col-p{color:#f6d47c}
   .cmp .yes{color:#6fdc9a;font-weight:800} .cmp .no{color:#4a5363}
   .cmp tr.price td{font-family:"League Spartan",sans-serif;font-weight:800;font-size:17px;color:#fff}
+
+  /* ---------- průběh spolupráce: přepínací časová osa ---------- */
+  .tl{--tc:#ff6339;--tc-soft:rgba(255,99,57,.14);--tc-brd:rgba(255,99,57,.45);
+    max-width:1080px;margin:64px auto 0;position:relative;padding:clamp(22px,3.4vw,40px);
+    border:1px solid var(--dk-brd);border-radius:26px;background:rgba(255,255,255,.02)}
+  .tl[data-plan="standard"]{--tc:#0080ff;--tc-soft:rgba(0,128,255,.14);--tc-brd:rgba(0,128,255,.45)}
+  .tl[data-plan="private"]{--tc:#e9b64f;--tc-soft:rgba(233,182,79,.13);--tc-brd:rgba(233,182,79,.45)}
+  .tl.tl-own{margin-top:0}
+  .tl-head{text-align:center}
+  .tl-head h3{font-size:clamp(24px,3vw,36px);color:#fff;margin:16px 0 8px}
+  .tl-head p{color:var(--dk-muted);font-size:15px}
+  .tl-tabs{display:flex;justify-content:center;gap:6px;margin:22px auto 0;padding:5px;width:max-content;max-width:100%;
+    border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .tl-tabs button{-webkit-appearance:none;appearance:none;border:0;background:none;cursor:pointer;font:inherit;
+    font-weight:800;font-size:14.5px;color:#aeb6c2;padding:10px 20px;border-radius:999px;transition:color .25s,background .25s,box-shadow .25s}
+  .tl-tabs button:hover{color:#fff}
+  .tl-tabs button[aria-selected="true"]{color:#fff;background:var(--tc-soft);box-shadow:inset 0 0 0 1.5px var(--tc-brd)}
+  .tl-tabs button:focus-visible{outline:2px solid #f6d47c;outline-offset:2px}
+  .tl-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 4px}
+  .tl-sum span{font-size:13px;font-weight:700;color:#e6eaf0;padding:7px 13px 6px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .tl-sum span.len{color:#fff;background:var(--tc-soft);border-color:var(--tc-brd)}
+  .tl-grid{display:grid;gap:14px;margin-top:22px}
+  .tl-month{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:stretch}
+  .tl-mlabel{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;
+    font-family:"League Spartan",sans-serif;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;
+    color:var(--tc);background:var(--tc-soft);border:1px solid var(--tc-brd)}
+  .tl-weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tl-mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+  /* linka startu: hranatá čárka s popiskem nad ní (žádná kapsle) */
+  .tl-track{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:0 3px;padding:2px 0 4px}
+  .tl-track .seg{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;white-space:nowrap;
+    font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--dk-muted)}
+  .tl-track .seg>span{display:flex;align-items:center;gap:5px;max-width:100%;overflow:hidden;min-height:16px}
+  .tl-track .seg i,.tl-track .seg em{font-style:normal}
+  .tl-track .seg em{overflow:hidden;text-overflow:ellipsis}
+  .tl-track .seg::after{content:"";align-self:stretch;height:4px;background:rgba(255,255,255,.22)}
+  .tl-track .prep{grid-column:1/5}
+  .tl-track .vyzva{grid-column:5/26;color:#fff;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em}
+  .tl-track .vyzva::after{height:6px;margin-top:-1px;background:linear-gradient(90deg,#ff6339,#ff8a5c 55%,#0080ff);
+    box-shadow:0 4px 16px rgba(255,99,57,.28)}
+  .tl-track .post{grid-column:26/31}
+  .tl-track .post::after{background:none;border-top:4px dashed rgba(255,255,255,.22);height:0}
+  .tl-track .sm{display:none}
+  /* další měsíce: výzvu lze zopakovat – šedě, bez barev */
+  .tl-track.rep .vyzva{color:var(--dk-muted);text-transform:none;letter-spacing:.02em;font-size:12px}
+  .tl-track.rep .vyzva::after{height:4px;margin-top:0;background:none;box-shadow:none;border-top:4px solid rgba(255,255,255,.16);height:0}
+  .tl-track.rep .prep::after,.tl-track.rep .post::after{background:none;border-top:4px dashed rgba(255,255,255,.12);height:0}
+  @media(max-width:600px){.tl-track .prep em{display:none}.tl-track .post em{font-size:0}.tl-track .post em::after{content:attr(data-s);font-size:13px}
+    .tl-track .vyzva{font-size:11.5px}.tl-track .lg{display:none}.tl-track .sm{display:inline}}
+  .wk{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;min-height:132px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+    animation:wk-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 35ms)}
+  @keyframes wk-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .wk-n{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-muted)}
+  .ev{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:#fff;font-weight:700;
+    padding:8px 9px;border-radius:11px;background:var(--tc-soft);border:1px solid var(--tc-brd)}
+  .ev i{font-style:normal;flex:none}
+  .ev small{display:block;font-size:11.5px;font-weight:600;color:#cdd4de;margin-top:2px}
+  .ev.key{background:rgba(233,182,79,.12);border-color:rgba(233,182,79,.55)}
+  .ev.key small{color:#f6d47c}
+  .ev.free{background:none;border-style:dashed;border-color:rgba(255,255,255,.14);color:var(--dk-muted);font-weight:600}
+  .wk-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+  .wk-chips span{font-size:11.5px;font-weight:700;color:#cdd4de;padding:4px 8px 3px;border-radius:999px;
+    background:rgba(255,255,255,.06);white-space:nowrap}
+  .wk-chips span.up{color:#ffb08f;background:rgba(255,99,57,.12)}
+  .tl-ov{margin:20px auto 0;padding:16px 18px;border-radius:20px;border:1px solid var(--tc-brd);background:rgba(255,255,255,.025)}
+  .tl-ov .tl-sum{margin:0}
+  .tl-sum span.tot{color:#f6d47c;border-color:rgba(233,182,79,.45);background:rgba(233,182,79,.08)}
+  .tl-extra{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;padding-top:14px;
+    border-top:1px dashed rgba(255,255,255,.12)}
+  .tl-extra b{width:100%;text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dk-muted);margin-bottom:2px}
+  .tl-extra span{font-size:13px;font-weight:600;color:#e6eaf0;padding:7px 12px 6px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .tl-extra span.hl{border-color:var(--tc-brd);background:var(--tc-soft);color:#fff}
+  @media(max-width:860px){.tl-month{grid-template-columns:1fr}.tl-mlabel{padding:8px}
+    .tl-weeks{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:420px){.tl-tabs button{padding:9px 13px;font-size:13.5px}.wk{min-height:0}}
+  @media(prefers-reduced-motion:reduce){.wk{animation:none}}
+
+  /* ---------- odpočet slevy v hlavičce (spustí se kliknutím na „Po dokončení programu“) ---------- */
+  .hdr-timer{display:none;align-items:center;gap:8px;flex:none;margin-left:12px;cursor:pointer;
+    font:800 12px/1 "Manrope",sans-serif;color:#1a1206;background:var(--c-gold-grad);border:0;
+    border-radius:999px;padding:7px 12px 6px;box-shadow:0 6px 20px rgba(233,182,79,.3)}
+  .hdr-timer.on{display:inline-flex;animation:ht-in .5s cubic-bezier(.34,1.4,.64,1)}
+  .hdr-timer .ht-t{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .hdr-timer .ht-l{font-weight:700}
+  @keyframes ht-in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  @media(max-width:760px){.hdr-timer .ht-l{display:none}}
+  @media(max-width:600px){.hdr-timer{margin-left:0;padding:7px 10px 6px}}
 
   /* draft lišta + poznámky */
   .draft-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:90;font:800 11px/1 "Manrope",sans-serif;
@@ -653,13 +757,14 @@
     <div class="anchor-band">
       <div class="lr-card anchor-card reveal">
         <small>Prošlo programem</small>
-        <b data-count="148">0</b>
-        <span>účastníků</span>
+        <b data-count="170" data-suffix="+">0</b>
+        <span>úspěšných absolventů</span>
       </div>
       <div class="lr-card anchor-card anchor-hero reveal">
-        <small>Hodnota programu</small>
-        <b class="lr-grad-text">až 111 800 Kč</b>
-        <span>≈ 4 480 € · reálné ceny programu + bonusy v jejich běžných cenách</span>
+        <small>Co program přináší</small>
+        <p class="av-value">Koučink si běžně kupují firmy pro své lídry. Pro firemní tým by Privátní
+        program vyšel na 118 000 Kč na osobu. My ho rádi nabízíme i malým podnikatelům,
+        protože podporu potřebuje každý lídr.</p>
         <div class="av-split">
           <div class="av-item t"><div class="av-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
             <div><b>Čas</b><span>Hodiny týdně zpět — jasné priority, systémy a automatizace místo chaosu.</span></div></div>
@@ -685,26 +790,51 @@
     <h2 class="display h-section">O program je <span class="lr-grad-text">zájem</span></h2>
 
     <div class="total-count reveal">
-      <b data-count="148">0</b>
-      <span>účastníků už prošlo programem</span>
+      <b data-count="170" data-suffix="+">0</b>
+      <span>úspěšných absolventů programu</span>
     </div>
 
     <div class="proof-boxes">
       <div class="lr-card proof-box b-blue reveal">
         <h3>Standard</h3>
-        <b data-count="116">0</b>
-        <span>účastníků · nejčastější start</span>
+        <b data-count="123">0</b>
+        <span>absolventů · nejčastější start</span>
       </div>
       <div class="lr-card proof-box b-orange reveal">
+        <span class="p-tag">Novinka od 3. 10.</span>
         <h3>Momentum</h3>
-        <span class="p-new">Nově</span>
-        <span>pro ty, kdo chtějí změnu ukotvit</span>
+        <b data-count="15">0</b>
+        <span>nových klientů · od října nejžádanější 🔥</span>
       </div>
       <div class="lr-card proof-box b-gold reveal">
         <h3>Privátní</h3>
         <b data-count="32">0</b>
-        <span>účastníků</span>
+        <span>absolventů</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRŮBĚH SPOLUPRÁCE (nad cenami) ======================= -->
+<section class="section sec-dark">
+  <div class="wrap">
+    <!-- průběh spolupráce — přepínací časová osa (vykresluje skript #tlScript dole) -->
+    <div class="tl tl-own reveal" id="prubeh" data-plan="momentum">
+      <div class="tl-head">
+        <span class="lr-kicker">Jak spolupráce probíhá</span>
+        <h3 class="display">Celá spolupráce <span class="lr-grad-text">týden po týdnu</span></h3>
+        <p>Přepni si balíček a uvidíš, co tě v každém týdnu čeká.</p>
+      </div>
+      <div class="tl-tabs" role="tablist" aria-label="Balíček">
+        <button type="button" role="tab" data-plan="standard" aria-selected="false">Standard</button>
+        <button type="button" role="tab" data-plan="momentum" aria-selected="true">Momentum</button>
+        <button type="button" role="tab" data-plan="private" aria-selected="false">Privátní</button>
+      </div>
+      <div class="tl-ov" aria-live="polite">
+        <div class="tl-sum"></div>
+        <div class="tl-extra"></div>
+      </div>
+      <div class="tl-grid"></div>
     </div>
   </div>
 </section>
@@ -744,11 +874,14 @@
       <div class="lr-card cena-card v-basic reveal">
         <div class="c-name">Standard</div>
         <div class="c-tag">21denní výzva · 1 měsíc</div>
-        <div class="c-was">běžná cena 22 990 Kč / ≈ 920 €</div>
+        <div class="c-was">cena pro firmy 20 000 Kč / osoba · ≈ 800 €</div>
         <div class="c-price"><span class="pt-num" data-end="11850">16 850</span><small>Kč</small></div>
         <div class="c-eur" data-pt-end="≈ 479 € · po slevě za plné nasazení">≈ 679 €</div>
+        <div class="c-gift">🎁 Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</div>
+        <div class="c-bonus"><b>−5 000 Kč (≈ 200 €) sleva za plné nasazení — při nástupu do 72 h od konzultace.</b>
+        Absolvuješ všechny 1:1 schůzky a splníš týdenní reflexe v Dimi → na konci programu získáš
+        slevu 5 000 Kč. Program tě pak vyjde jen na 11 850 Kč (≈ 479 €).</div>
         <ul class="c-list">
-          <li class="gift">Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</li>
           <li data-ico="🧭">On-boarding protokol — interaktivní lekce pro optimalizaci před programem</li>
           <li data-ico="👥">8× skupinový coaching status (Po &amp; Pá 8:30–9:00)</li>
           <li data-ico="🎯">4× individuální koučink</li>
@@ -756,61 +889,67 @@
           <li data-ico="💬">Podpora mezi cally (zprávy)</li>
           <li data-ico="📱">Denní reflexe s aplikací Dimi</li>
         </ul>
-        <div class="c-bonus"><b>−5 000 Kč (≈ 200 €) sleva za plné nasazení — při nástupu do 72 h od konzultace.</b>
-        Absolvuješ všechny 1:1 schůzky a splníš týdenní reflexe v Dimi → na konci programu získáš
-        slevu 5 000 Kč. Program tě pak vyjde jen na 11 850 Kč (≈ 479 €).</div>
-        <a class="btn btn-basic" data-cta-pos="pricing_standard" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
-        <span class="c-pop"><i></i>116 ze 148 účastníků začalo tady</span>
+        <a class="btn btn-basic" data-cta-pos="pricing_standard" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
+        <span class="c-pop"><i></i>123 ze 170+ absolventů začalo tady</span>
       </div>
 
       <!-- MOMENTUM (oranžová) — nový 2měsíční balíček, cíl prodeje -->
       <div class="lr-card cena-card v-standard reveal">
-        <div class="c-rib-clip"><div class="c-ribbon">Nejlepší volba</div></div>
+        <div class="c-rib-clip"><div class="c-ribbon">Bestseller</div></div>
         <div class="c-name">Momentum</div>
         <div class="c-tag">Výzva + ukotvení · 2 měsíce</div>
-        <div class="c-was">hodnota 79 100 Kč / ≈ 3 170 €</div>
-        <div class="c-was">běžná cena 36 990 Kč / ≈ 1 480 €</div>
+        <div class="c-was">cena pro firmy 58 000 Kč / osoba · ≈ 2 320 €</div>
         <div class="c-price p-standard"><span class="pt-num" data-end="19850">24 850</span><small>Kč</small></div>
         <div class="c-eur" data-pt-end="≈ 799 € · po slevě za plné nasazení">≈ 999 €</div>
         <div class="c-intro" data-u-intro>Cena platí do <span data-u="until">31. 10.</span> · od <span data-u="next">1. 11.</span> <b data-u="pMomentum">27 850 Kč</b></div>
         <div class="c-month"><span class="pt-num" data-end="9925">12 425</span> Kč <em>/ měsíc</em></div>
         <span class="c-save">Ušetříš 8 850 Kč oproti 2× Standard</span>
+        <div class="c-gift">🎁 Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</div>
+        <div class="c-stack">
+          <div class="cs-row"><span>Vstupní diagnóza byznysu</span><b>6 000 Kč</b></div>
+          <div class="cs-row"><span>Hovory Up-Grade (2 měs. × 7 450 Kč)</span><b>14 900 Kč</b></div>
+          <div class="cs-row"><span>Šablony a nástroje pro automatizaci</span><b>26 000 Kč</b></div>
+          <div class="cs-total"><span>Bonusy v hodnotě</span><b>46 900 Kč</b></div>
+        </div>
+        <div class="c-bonus"><b>−5 000 Kč (≈ 200 €) sleva za plné nasazení — při nástupu do 72 h od konzultace.</b>
+        Absolvuješ všechny 1:1 schůzky a splníš týdenní reflexe v Dimi → na konci programu získáš
+        slevu 5 000 Kč. Program tě pak vyjde jen na 19 850 Kč (≈ 799 €).</div>
         <ul class="c-list">
-          <li class="gift">Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</li>
-          <li data-ico="🧭">On-boarding protokol — interaktivní lekce pro optimalizaci před programem</li>
+          <li data-ico="🩺" class="hl"><span>Vstupní diagnóza byznysu — mentoring 1:1 s Denisem na začátku programu</span></li>
+          <li data-ico="🚀" class="hl"><span>2× týdně strategické hovory s dalšími podnikateli z navazujícího programu <a href="up-great" style="color:inherit;text-decoration:underline">Leadership Up-Grade</a> — marketing a další růst byznysu</span></li>
+          <li data-ico="⚙️" class="hl"><span>Šablony a nástroje pro automatizaci marketingu — ušetří ti čas a zefektivní růst</span></li>
           <li data-ico="🔥" class="hl">21denní výzva + 30 dní ukotvení — změna, která vydrží i bez nás</li>
+          <li data-ico="🗺️" class="hl">Závěrečný strategický hovor: tvůj plán na dalších 90 dní</li>
+          <li data-ico="🧭">On-boarding protokol — interaktivní lekce pro optimalizaci před programem</li>
           <li data-ico="👥">16× skupinový coaching status (Po &amp; Pá 8:30–9:00)</li>
           <li data-ico="🎯">8× individuální koučink</li>
           <li data-ico="📚">Dodatečné materiály a lekce mezi schůzkami</li>
           <li data-ico="💬">Podpora mezi cally (zprávy)</li>
           <li data-ico="📱">Denní reflexe s aplikací Dimi</li>
-          <li data-ico="🗺️" class="hl">Závěrečný strategický hovor: tvůj plán na dalších 90 dní</li>
-          <li data-ico="🚀" class="hl"><span>Přístup na hovory <a href="up-great" style="color:inherit;text-decoration:underline">Leadership Up-Grade</a> 2× týdně — po celou dobu programu<br><span class="val">7 450 Kč/měs</span></span></li>
-          <li data-ico="⚙️" class="hl"><span>Šablony a nástroje pro automatizaci marketingu — ušetří ti čas a zefektivní růst<br><span class="val">běžně 26 000 Kč</span></span></li>
         </ul>
-        <div class="c-stack">
-          <div class="cs-row"><span>Hovory Up-Grade (2 měs. × 7 450 Kč)</span><b>14 900 Kč</b></div>
-          <div class="cs-row"><span>Šablony a nástroje pro automatizaci</span><b>26 000 Kč</b></div>
-          <div class="cs-total"><span>Bonusy v hodnotě</span><b>40 900 Kč</b></div>
-        </div>
-        <div class="c-bonus"><b>−5 000 Kč (≈ 200 €) sleva za plné nasazení — při nástupu do 72 h od konzultace.</b>
-        Absolvuješ všechny 1:1 schůzky a splníš týdenní reflexe v Dimi → na konci programu získáš
-        slevu 5 000 Kč. Program tě pak vyjde jen na 19 850 Kč (≈ 799 €).</div>
-        <a class="btn btn-standard" data-cta-pos="pricing_momentum" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
-        <span class="c-pop"><i></i>Pro ty, kdo nechtějí po 21 dnech spadnout zpět</span>
+        <a class="btn btn-standard" data-cta-pos="pricing_momentum" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
+        <span class="c-pop"><i></i>Novinka od 3. 10. · od té doby nejžádanější</span>
       </div>
 
       <!-- PRIVÁTNÍ (zlatá) -->
       <div class="lr-card cena-card v-gold reveal">
         <div class="c-name">Privátní</div>
         <div class="c-tag">Individuální koučink · 4 měsíce</div>
-        <div class="c-was">hodnota 111 800 Kč / ≈ 4 480 €</div>
-        <div class="c-was">běžná cena 95 000 Kč / ≈ 3 800 €</div>
+        <div class="c-was">cena pro firmy 118 000 Kč / osoba · ≈ 4 720 €</div>
         <div class="c-price p-gold">85 000<small>Kč</small></div>
         <div class="c-eur">≈ 3 400 €</div>
         <div class="c-intro" data-u-intro>Cena platí do <span data-u="until">31. 10.</span> · od <span data-u="next">1. 11.</span> <b data-u="pPrivate">95 000 Kč</b></div>
+        <div class="c-gift">🎁 Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</div>
+        <div class="c-stack">
+          <div class="cs-row"><span>Vstupní diagnóza byznysu</span><b>6 000 Kč</b></div>
+          <div class="cs-row"><span>Hovory Up-Grade (4 měs. × 7 450 Kč)</span><b>29 800 Kč</b></div>
+          <div class="cs-row"><span>Šablony a nástroje pro automatizaci</span><b>26 000 Kč</b></div>
+          <div class="cs-total"><span>Bonusy v hodnotě</span><b>61 800 Kč</b></div>
+        </div>
         <ul class="c-list">
-          <li class="gift">Dárek při nástupu do 72 h: Optimalizační balíček na obnovu pozornosti, energie a reflektování svého růstu</li>
+          <li data-ico="🩺" class="hl"><span>Vstupní diagnóza byznysu — mentoring 1:1 s Denisem</span></li>
+          <li data-ico="🚀" class="hl"><span>2× týdně strategické hovory s dalšími podnikateli z navazujícího programu <a href="up-great" style="color:inherit;text-decoration:underline">Leadership Up-Grade</a> — marketing a další růst byznysu</span></li>
+          <li data-ico="⚙️" class="hl"><span>Šablony a nástroje pro automatizaci marketingu — ušetří ti čas a zefektivní růst</span></li>
           <li data-ico="🗺️">Individuální plán transformace na míru (herní plán)</li>
           <li data-ico="🧭">On-boarding protokol — interaktivní lekce pro optimalizaci před programem</li>
           <li data-ico="👥">32× skupinový coaching status (Po &amp; Pá 8:30–9:00)</li>
@@ -818,15 +957,8 @@
           <li data-ico="📚">Dodatečné materiály a lekce mezi schůzkami</li>
           <li data-ico="📱">Denní reflexe s aplikací Dimi</li>
           <li data-ico="🎙️">Individuální podpora a koučink přes WhatsApp — včetně hlasových zpráv</li>
-          <li data-ico="🚀" class="hl"><span>Přístup na hovory <a href="up-great" style="color:inherit;text-decoration:underline">Leadership Up-Grade</a> 2× týdně — po celou dobu programu<br><span class="val">7 450 Kč/měs</span></span></li>
-          <li data-ico="⚙️" class="hl"><span>Šablony a nástroje pro automatizaci marketingu — ušetří ti čas a zefektivní růst<br><span class="val">běžně 26 000 Kč</span></span></li>
         </ul>
-        <div class="c-stack">
-          <div class="cs-row"><span>Hovory Up-Grade (4 měs. × 7 450 Kč)</span><b>29 800 Kč</b></div>
-          <div class="cs-row"><span>Šablony a nástroje pro automatizaci</span><b>26 000 Kč</b></div>
-          <div class="cs-total"><span>Bonusy v hodnotě</span><b>55 800 Kč</b></div>
-        </div>
-        <a class="btn btn-gold" data-cta-pos="pricing_gold" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
+        <a class="btn btn-gold" data-cta-pos="pricing_gold" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
         <span class="c-pop"><i></i>32 klientů zvolilo maximální intenzitu</span>
       </div>
 
@@ -843,12 +975,13 @@
           <tr><td>Individuální koučink 1:1</td><td>4×</td><td class="col-m">8×</td><td>14×</td></tr>
           <tr><td>Materiály a lekce</td><td class="yes">✓</td><td class="col-m yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>Podpora mezi cally</td><td>zprávy</td><td class="col-m">zprávy</td><td>WhatsApp + hlasovky</td></tr>
-          <tr><td>Hovory Leadership Up-Grade 2× týdně</td><td class="no">—</td><td class="col-m yes">✓ 2 měsíce</td><td class="yes">✓ 4 měsíce</td></tr>
+          <tr><td>Vstupní diagnóza byznysu s Denisem (6 000 Kč)</td><td class="no">—</td><td class="col-m yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Strategické hovory Leadership Up-Grade 2× týdně</td><td class="no">—</td><td class="col-m yes">✓ 2 měsíce</td><td class="yes">✓ 4 měsíce</td></tr>
           <tr><td>Šablony a nástroje pro automatizaci marketingu</td><td class="no">—</td><td class="col-m yes">✓</td><td class="yes">✓</td></tr>
           <tr><td>Plán na dalších 90 dní</td><td class="no">—</td><td class="col-m yes">✓</td><td class="yes">✓ herní plán na míru</td></tr>
           <tr><td>Sleva za plné nasazení (nástup do 72 h)</td><td>−5 000 Kč</td><td class="col-m">−5 000 Kč</td><td class="no">—</td></tr>
-          <tr><td>Bonusy v hodnotě</td><td class="no">—</td><td class="col-m">40 900 Kč</td><td>55 800 Kč</td></tr>
-          <tr><td>Běžná cena od 1. 1. 2027</td><td><s>22 990 Kč</s></td><td class="col-m"><s>36 990 Kč</s></td><td><s>95 000 Kč</s></td></tr>
+          <tr><td>Bonusy v hodnotě</td><td class="no">—</td><td class="col-m">46 900 Kč</td><td>61 800 Kč</td></tr>
+          <tr><td>Cena pro firmy (na osobu, tým 5 lidí)</td><td><s>20 000 Kč</s></td><td class="col-m"><s>58 000 Kč</s></td><td><s>118 000 Kč</s></td></tr>
           <tr class="price"><td>Cena</td><td>16 850 Kč</td><td class="col-m">24 850 Kč</td><td>85 000 Kč</td></tr>
           <tr><td>Cena po slevě za nasazení</td><td>11 850 Kč</td><td class="col-m">19 850 Kč</td><td class="no">—</td></tr>
         </tbody>
@@ -857,10 +990,14 @@
 
     <p class="cena-note">
       Nevíš, který balíček dává smysl právě pro tebe? Vyplň
-      <a data-cta-pos="text" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">kvalifikační dotazník</a> — ozveme se ti
+      <a data-cta-pos="text" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">kvalifikační dotazník</a> — ozveme se ti
       a probereme to na nezávazném hovoru.
     </p>
     <p class="cena-note" style="margin-top:14px;font-size:13px;opacity:.8">
+      Cena pro firmy = stejný obsah objednaný firmou pro tým 5 lidí, přepočteno na osobu: koučink 1:1
+      za 4 000 Kč/h, skupinová hodina (status, strategické hovory) 1 000 Kč na osobu (tým 5 lidí = 5 000 Kč/h),
+      diagnóza byznysu 6 000 Kč, v Privátním navíc WhatsApp podpora 3 000 Kč/měs.; šablony a nástroje nejsou započtené.
+      Odpovídá běžným cenám na trhu: koučink manažerů 3 000–5 500 Kč/h, týmový koučink 5 500–10 000 Kč/h (obvykle bez DPH).<br>
       Ceny v eurech jsou orientační (přepočet kurzem 25 Kč/€, zaokrouhleno nahoru).
       Fakturujeme v korunách.
     </p>
@@ -1110,7 +1247,7 @@
       </div>
     </div>
     <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px;position:relative">
-      <a class="btn btn-lr" data-cta-pos="footer" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
+      <a class="btn btn-lr" data-cta-pos="footer" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">Zjistit, zda splňuji kritéria</a>
     </div>
   </div>
 </section>
@@ -1161,7 +1298,7 @@
       </details>
       <details class="reveal">
         <summary>Co když si nejsem jistý, který balíček zvolit?</summary>
-        <div class="faq-a">Vyplň <a data-cta-pos="faq" href="https://silabytsebou.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">kvalifikační dotazník</a>.
+        <div class="faq-a">Vyplň <a data-cta-pos="faq" href="https://leadershiprestart.cz/kvalifikace_do_vyzvy" target="_blank" rel="noopener">kvalifikační dotazník</a>.
         Ozveme se ti, projdeme, co tě brzdí, a doporučíme intenzitu — i kdyby to znamenalo, že program pro tebe teď není.</div>
       </details>
     </div>
@@ -1202,6 +1339,131 @@ const URGENCY = {
   Object.keys(U.next).forEach(function(k){ put(k, U.next[k]); });
   if (Date.now() > end.getTime()) document.querySelectorAll('[data-u-intro]').forEach(function(e){ e.style.display = 'none'; });
 })(URGENCY);
+</script>
+<script id="tlScript">
+/* ===== Průběh spolupráce — data balíčků (mění se jen tady) =====
+   ones = individuální schůzky v daném týdnu; key:true = zvýrazněná (Denis / klíčový bod). */
+(function(){
+  var root = document.getElementById('prubeh'); if (!root) return;
+  var C = function(t, s){ return { t: t || 'Koučink 1:1', s: s || '' }; };
+  var K = function(i, t, s){ return { i: i, t: t, s: s, key: true }; };
+  var W = function(){ return { i: '🎙️', t: 'Koučink přes WhatsApp', s: 'hlasovky a zprávy 1:1' }; };
+  var PLANS = {
+    standard: {
+      months: 1, up: false,
+      sum: ['1 měsíc', '4× koučink 1:1 · 4 h', '8× skupinový coaching status · 4 h', 'celkem 8 h společné práce'],
+      ones: { 1: [K('🧭', 'Onboarding do programu', 'úvodní koučovací konzultace 1:1')], 2: [C()], 3: [C()],
+              4: [K('🏁', 'Závěrečná konzultace', 'výsledky a další kroky')] },
+      extra: ['📱 Denní reflexe v aplikaci Dimi', '📚 Materiály a lekce mezi schůzkami', '💬 Podpora mezi cally', '🎁 Optimalizační balíček při nástupu']
+    },
+    momentum: {
+      months: 2, up: true,
+      sum: ['2 měsíce', '8× individuálně 1:1 · 8 h', '16× skupinový coaching status · 8 h', '16× strategický hovor Up-Grade · 16 h', 'celkem 32 h společné práce'],
+      ones: { 1: [K('🧭', 'Onboarding do programu', 'úvodní koučovací konzultace 1:1')],
+              2: [K('🩺', 'Vstupní diagnóza byznysu', 'mentoring 1:1 · hodnota 6 000 Kč')],
+              3: [C()], 4: [C()], 5: [C()], 6: [C()], 7: [C()],
+              8: [K('🗺️', 'Závěrečný mentoring 1:1', 'tvůj plán na dalších 90 dní')] },
+      extra: ['📱 Denní reflexe v aplikaci Dimi', '📚 Materiály a lekce mezi schůzkami', '💬 Podpora mezi cally', '🎁 Optimalizační balíček při nástupu',
+              { hl: '⚙️ Šablony a nástroje pro automatizaci marketingu' }, { hl: '🚀 Strategické hovory: marketing, postup a automatizace' }]
+    },
+    private: {
+      months: 4, up: true,
+      sum: ['4 měsíce', '14× individuálně 1:1 · 14 h', '32× skupinový coaching status · 16 h', '32× strategický hovor Up-Grade · 32 h', 'celkem 62 h společné práce + WhatsApp'],
+      ones: { 1: [K('🧭', 'Úvodní koučovací konzultace', '1:1')],
+              2: [K('🩺', 'Diagnóza byznysu + design spolupráce', 'herní plán na míru · 1:1')],
+              3: [C()], 4: [C()], 5: [C()], 6: [C()], 7: [C()], 8: [W()],
+              9: [C()], 10: [C()], 11: [C()], 12: [W()], 13: [C()], 14: [C()], 15: [C()],
+              16: [K('🏁', 'Závěrečný mentoring 1:1', 'plán pro dlouhodobý růst')] },
+      extra: [{ hl: '🌱 Hluboká transformace: revize života a refresh životního směřování' },
+              { hl: '🧠 Podklady pro hlubší sebepoznání a integraci' }, { hl: '🎙️ Individuální WhatsApp podpora' },
+              '📈 Podpora pro stabilní dlouhodobý růst', '🎁 Bonusové materiály', '📱 Denní reflexe v aplikaci Dimi',
+              '⚙️ Šablony a nástroje pro automatizaci marketingu']
+    }
+  };
+  var sum = root.querySelector('.tl-sum'), grid = root.querySelector('.tl-grid'), extra = root.querySelector('.tl-extra');
+  var tabs = [].slice.call(root.querySelectorAll('.tl-tabs button'));
+  function ev(o){
+    return '<div class="ev' + (o.key ? ' key' : '') + '"><i>' + (o.i || '🎯') + '</i><div>' + o.t +
+      (o.s ? '<small>' + o.s + '</small>' : '') + '</div></div>';
+  }
+  function render(id){
+    var P = PLANS[id], h = '', w = 0;
+    root.dataset.plan = id;
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.plan === id ? 'true' : 'false'); });
+    sum.innerHTML = P.sum.map(function(t, i){ return '<span' + (i ? (i === P.sum.length - 1 ? ' class="tot"' : '') : ' class="len"') + '>' + t + '</span>'; }).join('');
+    for (var m = 1; m <= P.months; m++){
+      h += '<div class="tl-month"><div class="tl-mlabel">' + m + '. měsíc</div><div class="tl-mcol">';
+      /* 1. měsíc: příprava (dny 1–4) → 21denní výzva (dny 5–25) → navíc (dny 26–30); u Momenta a Privátního pak ukotvení */
+      if (m === 1) h += '<div class="tl-track" aria-label="Start spolupráce: příprava, 21denní výzva">' +
+        '<span class="seg prep"><span><i>🧭</i><em>příprava</em></span></span>' +
+        '<span class="seg vyzva"><span>🔥 21denní výzva</span></span>' +
+        '<span class="seg post"><span><em data-s="' + (P.months > 1 ? '→' : '+') + '">' + (P.months > 1 ? 'ukotvení →' : 'navíc') + '</em></span></span></div>';
+      /* další měsíce: výzvu jde zopakovat (šedě) */
+      else h += '<div class="tl-track rep" aria-label="21denní výzvu můžeš zopakovat">' +
+        '<span class="seg prep"><span></span></span>' +
+        '<span class="seg vyzva"><span><em class="lg">🔁 21denní výzva · můžeš ji zopakovat</em><em class="sm">🔁 výzva znovu</em></span></span>' +
+        '<span class="seg post"><span></span></span></div>';
+      h += '<div class="tl-weeks">';
+      for (var k = 1; k <= 4; k++){
+        w++;
+        var ones = P.ones[w];
+        h += '<div class="wk" style="--i:' + (w - 1) + '"><div class="wk-n">Týden ' + w + '</div>' +
+          (ones ? ones.map(ev).join('') : '<div class="ev free">' + (P.free || 'Práce na sobě') + '</div>') +
+          '<div class="wk-chips"><span>👥 2× status</span>' + (P.up ? '<span class="up">🚀 2× Up-Grade</span>' : '') + '</div></div>';
+      }
+      h += '</div></div></div>';
+    }
+    grid.innerHTML = h;
+    extra.innerHTML = '<b>Po celou dobu spolupráce</b>' + P.extra.map(function(x){
+      return typeof x === 'string' ? '<span>' + x + '</span>' : '<span class="hl">' + x.hl + '</span>';
+    }).join('');
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ render(b.dataset.plan); }); });
+  render(root.dataset.plan || 'momentum');
+})();
+</script>
+<script>
+/* ===== Odpočet 72 h na slevu 5 000 Kč =====
+   Spustí se kliknutím na „Po dokončení programu −5 000 Kč“, ukazuje se v hlavičce (scrolluje se se stránkou).
+   Termín se drží v prohlížeči; po vypršení další kliknutí spustí nových 72 h (kvůli opakovaným prodejním hovorům). */
+(function(){
+  var KEY = 'lr_sleva_do', H72 = 72 * 3600 * 1000, el = null, tick = null;
+  var get = function(){ try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };
+  var set = function(v){ try { localStorage.setItem(KEY, String(v)); } catch (e) {} };
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  function mount(){
+    if (el) return el;
+    var nav = document.querySelector('.nav-in'); if (!nav) return null;
+    el = document.createElement('button'); el.type = 'button'; el.className = 'hdr-timer';
+    el.setAttribute('aria-label', 'Zbývající čas na slevu 5 000 Kč');
+    el.innerHTML = '<span aria-hidden="true">⏳</span><span class="ht-l">Sleva 5 000 Kč ještě</span><span class="ht-t">72:00:00</span>';
+    el.addEventListener('click', function(){
+      var t = document.querySelector('[data-price-toggle]');
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    var after = nav.querySelector('.hdr-switch') || nav.querySelector('.nav-brand');
+    after.insertAdjacentElement('afterend', el);
+    return el;
+  }
+  function draw(){
+    var left = get() - Date.now();
+    if (left <= 0){ clearInterval(tick); tick = null; if (el) el.classList.remove('on'); return; }
+    var s = Math.floor(left / 1000);
+    el.querySelector('.ht-t').textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+  }
+  function start(){
+    if (!mount()) return;
+    el.classList.add('on'); draw();
+    if (!tick) tick = setInterval(draw, 1000);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-price-toggle] [data-pt="end"]'); if (!b) return;
+    if (get() <= Date.now()) set(Date.now() + H72);
+    start();
+  });
+  /* rozběhnutý odpočet z dřívějška — nav staví site.js, chvíli počkat */
+  if (get() > Date.now()){ var n = 0, t = setInterval(function(){ if (document.querySelector('.nav-in') || ++n > 30){ clearInterval(t); start(); } }, 100); }
+})();
 </script>
 <script src="assets/site.js?v=21"></script>
 <script src="assets/price-toggle.js?v=2"></script>

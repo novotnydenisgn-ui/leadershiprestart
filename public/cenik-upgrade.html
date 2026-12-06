@@ -566,6 +566,25 @@
   .lb-formula span{padding:9px 16px 7px;border-radius:12px;background:var(--dk-card);border:1px solid var(--dk-brd)}
   .lb-formula i{font-style:normal;color:var(--lr-gold)}
   .lb-formula b{font-size:1.25em}
+
+  /* 5. 12. 2026: čtvrtá páka = osobní růst z Leadership Restartu — vždy v designu Restartu (oranžová → modrá), nezávisle na --gp */
+  :root{--rs-grad:linear-gradient(100deg,#ff6339 0%,#80719c 50%,#0080ff 100%)}
+  .rs-grad-text{background:var(--rs-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    padding:.16em .04em .06em;margin:-.16em -.04em -.06em}
+  .lb-formula span.f-restart{border-color:transparent;
+    background:linear-gradient(#17120d,#17120d) padding-box,var(--rs-grad) border-box;
+    box-shadow:0 10px 30px rgba(255,99,57,.14),0 10px 30px rgba(0,128,255,.12)}
+  .obsah-grid.g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:1080px){.obsah-grid.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.obsah-grid.g4{grid-template-columns:1fr}}
+  .ob-card.o-restart{border-color:transparent;
+    background:radial-gradient(120% 80% at 0% 0%,rgba(255,99,57,.14),transparent 60%) padding-box,
+      radial-gradient(120% 80% at 100% 100%,rgba(0,128,255,.14),transparent 60%) padding-box,
+      linear-gradient(#15110d,#15110d) padding-box,var(--rs-grad) border-box}
+  .ob-card.o-restart:hover{border-color:transparent}
+  .ob-card.o-restart .ob-ico{color:#fff;background:linear-gradient(135deg,rgba(255,99,57,.22),rgba(0,128,255,.22));
+    border-color:rgba(128,113,156,.6);filter:drop-shadow(0 10px 30px rgba(255,99,57,.35))}
+  .ob-card.o-restart .ob-tag{color:transparent;background:var(--rs-grad);-webkit-background-clip:text;background-clip:text}
   .lb-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px auto 0;max-width:980px;text-align:left}
   .lb-phase{padding:18px 18px 16px;border-radius:18px;background:var(--dk-card);border:1px solid var(--dk-brd)}
   .lb-phase i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;
@@ -825,6 +844,74 @@
   .xcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5);
     transform:scale(1.1);transition:filter .45s ease,transform .7s ease}
   .xcard[data-active="true"] img{filter:grayscale(0) brightness(.72);transform:scale(1)}
+  /* 5. 12. 2026: stejný obrázek funnelu — horký = červené přechody 🔥, studený = modré ❄️ */
+  .xc-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:.42;transition:opacity .45s}
+  .x-hot .xc-tint{background:linear-gradient(135deg,#ff2a1a 0%,#ff6339 45%,#ffb347 100%)}
+  .x-cold .xc-tint{background:linear-gradient(135deg,#0050ff 0%,#0080ff 50%,#5fd0ff 100%)}
+  .xc-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.17}
+  .x-hot .xc-glow{background:radial-gradient(80% 70% at 50% 25%,rgba(255,70,40,.55),transparent 70%)}
+  .x-cold .xc-glow{background:radial-gradient(80% 70% at 50% 25%,rgba(0,140,255,.55),transparent 70%)}
+  .x-hot[data-active="true"]{border-color:rgba(255,99,57,.45);box-shadow:0 24px 70px rgba(255,70,40,.1)}
+  .x-cold[data-active="true"]{border-color:rgba(0,128,255,.45);box-shadow:0 24px 70px rgba(0,128,255,.1)}
+  .x-hot .xc-num{color:rgba(255,99,57,.4)}.x-hot[data-active="true"] .xc-num{color:rgba(255,99,57,.7)}
+  .x-cold .xc-num{color:rgba(0,128,255,.4)}.x-cold[data-active="true"] .xc-num{color:rgba(0,150,255,.75)}
+  .x-hot .xc-tag{color:#ff8a5c}.x-cold .xc-tag{color:#6cb8ff}
+  .x-hot .xc-ico,.x-cold .xc-ico{font-size:24px;line-height:1}
+  .x-hot .xc-ico{background:rgba(255,99,57,.14);border-color:rgba(255,99,57,.45)}
+  .x-cold .xc-ico{background:rgba(0,128,255,.14);border-color:rgba(0,128,255,.45)}
+  .xc-vt .emo{display:inline-block;transform:rotate(90deg);margin-bottom:6px}
+  /* 5. 12. 2026: karta Šablony = náhled obrazovky „Šablony stránek“ ve Velínu (HTML, ostré na každém displeji) */
+  .xc-app{position:absolute;inset:0;padding:18px 20px;overflow:hidden;pointer-events:none;
+    filter:grayscale(1) brightness(.5);transform:scale(1.06);transform-origin:top left;transition:filter .45s ease,transform .7s ease}
+  .xcard[data-active="true"] .xc-app{filter:brightness(.88);transform:none}
+  .x-shot img{object-position:center top}
+  .x-shot .xc-shade,.x-app .xc-shade{background:linear-gradient(to top,rgba(8,7,5,.99) 0%,rgba(8,7,5,.94) 44%,rgba(8,7,5,.4) 68%,rgba(8,7,5,0) 88%)}
+  .xa-win{width:100%;min-width:640px;max-width:900px;background:#f6f5f2;border-radius:14px;overflow:hidden;color:#1d1d1f;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);font:400 11px/1.45 "Inter","Helvetica Neue",Arial,sans-serif;text-align:left}
+  .xa-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#fff;border-bottom:1px solid #e7e4dd;font-size:12px;color:#6b6b6b}
+  .xa-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.xa-bar i+i{background:#febc2e}.xa-bar i+i+i{background:#28c840}
+  .xa-bar b{margin-left:10px;color:#1d1d1f;font-weight:800;font-size:13px}
+  .xa-bar em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#9a9286}
+  .xa-bar span{margin-left:auto}
+  .xa-in{padding:16px 18px 18px}
+  .xa-h{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px}
+  .xa-h i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid #e1ddd4;font-size:11px}
+  .xa-hero{display:flex;align-items:center;gap:16px;margin:11px 0 12px;padding:11px 14px;border-radius:12px;border:1px solid #f1c27a;background:#fff8ec}
+  .xa-hero b{display:block;font-size:12.5px;margin-bottom:2px}
+  .xa-hero span{color:#8a7a5c;font-size:10.5px}
+  .xa-hero u{flex:none;text-decoration:none;background:#2f6bff;color:#fff;font-weight:700;font-size:11.5px;padding:8px 13px;border-radius:9px}
+  .xa-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+  .xa-t{background:#fff;border:1px solid #e7e4dd;border-radius:10px;padding:10px 11px;color:#6b6b6b}
+  .xa-t b{display:block;color:#1d1d1f;font-size:12px;margin-bottom:3px}
+  .xa-t u{display:block;margin-top:6px;text-decoration:none;color:#1d1d1f;font-weight:700}
+  /* 5. 12. 2026: karta 05 = brand board ve značce LR (vlastní HTML, žádná cizí grafika) */
+  .xb{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.25fr;grid-template-rows:150px 128px;gap:10px;width:100%;min-width:640px;max-width:920px;
+    font:400 10px/1.3 "Inter","Helvetica Neue",Arial,sans-serif;text-align:left}
+  .xb>div{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .xb small{position:absolute;left:10px;bottom:8px;font-size:9.5px;letter-spacing:.04em;opacity:.75}
+  .xb-logo{grid-row:span 2;display:grid;place-items:center;background:linear-gradient(140deg,#f6d47c,#e9b64f 50%,#c8952f);color:#1a1206}
+  .xb-logo svg{width:46%;height:auto}
+  .xb-type{background:#14110b;color:#fff;padding:12px}
+  .xb-type b{display:block;font:800 64px/1 "League Spartan",sans-serif;letter-spacing:-.02em;margin-top:6px}
+  .xb-type span{display:block;margin-top:6px;color:#a89f8d}
+  .xb-pal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);background:#fff}
+  .xb-pal i{font-style:normal;padding:5px 7px;font-size:8.5px;display:flex;align-items:flex-end}
+  .xb-page{grid-row:span 2;background:#0c0b09;color:#fff;padding:14px 14px 30px;border:1px solid rgba(233,182,79,.35)}
+  .xb-page .pill{display:inline-block;padding:3px 8px;border-radius:99px;border:1px solid rgba(233,182,79,.5);color:#f6d47c;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase}
+  .xb-page h5{margin:10px 0 6px;font:800 21px/1.02 "League Spartan",sans-serif;text-transform:uppercase}
+  .xb-page h5 em{font-style:normal;color:#e9b64f}
+  .xb-page p{margin:0 0 10px;color:#a89f8d;font-size:9.5px}
+  .xb-page u{display:inline-block;text-decoration:none;background:linear-gradient(100deg,#f6d47c,#e9b64f,#c8952f);color:#1a1206;font-weight:800;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:8px}
+  .xb-page .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+  .xb-page .cards i{height:34px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .xb-mail{background:#f6f5f2;color:#1d1d1f}
+  .xb-mail .hd{height:24px;background:#14110b;display:flex;align-items:center;padding:0 9px;color:#f6d47c;font-weight:800;font-size:8.5px;letter-spacing:.08em}
+  .xb-mail .ln{height:5px;border-radius:3px;background:#dcd8cf;margin:7px 10px 0}
+  .xb-mail .ln.s{width:55%}
+  .xb-mail u{display:inline-block;margin:8px 10px 0;text-decoration:none;background:#e9b64f;color:#1a1206;font-weight:800;font-size:7.5px;padding:4px 8px;border-radius:5px}
+  .xb-ad{background:radial-gradient(90% 90% at 80% 10%,rgba(246,212,124,.45),transparent 60%),#14110b;color:#fff;padding:12px}
+  .xb-ad b{display:block;font:800 26px/1 "League Spartan",sans-serif;color:#f6d47c}
+  .xb-ad span{display:block;margin-top:4px;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
   .xc-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,7,5,.97) 0%,rgba(8,7,5,.78) 36%,rgba(8,7,5,.18) 72%,rgba(8,7,5,.05))}
   .xc-num{position:absolute;top:14px;right:18px;font:800 44px/1 "League Spartan",sans-serif;color:rgba(233,182,79,.28);transition:color .35s}
   .xcard[data-active="true"] .xc-num{color:rgba(233,182,79,.5)}
@@ -850,6 +937,7 @@
   .xc-body p a{color:var(--lr-gold-light)}
   @media(max-width:767px){
     .xcards{height:auto;min-height:0}
+    .xc-vt .emo{transform:none;margin:0 6px 0 0}
     .xcards[data-n="5"]{height:680px}.xcards[data-n="4"]{height:600px}.xcards[data-n="3"]{height:540px}
     .xc-vt{writing-mode:horizontal-tb;transform:translateY(50%);left:20px;right:70px;bottom:50%;max-height:none;font-size:13px}
     .xc-num{font-size:30px;top:50%;transform:translateY(-50%)}
@@ -952,7 +1040,7 @@
           <div class="lr-card anchor-card">
             <small><svg class="ico"><use href="#i-target"/></svg>Náš společný cíl</small>
             <b>4× byznys</b>
-            <span>marketing × automatizace × zefektivnění = vyšší zisk</span>
+            <span>marketing × automatizace × zefektivnění × tvůj růst</span>
           </div>
           <div class="lr-card anchor-card anchor-hero">
             <small>Garance návratnosti</small>
@@ -960,9 +1048,9 @@
             <span>v Launch Boostu — jinak další měsíce zdarma</span>
           </div>
           <div class="lr-card anchor-card">
-            <small><svg class="ico"><use href="#i-calendar"/></svg>Pro absolventy Restartu</small>
-            <b>od 5 450 Kč</b>
-            <span>měsíčně · se zálohou z Restartu ×4</span>
+            <small><svg class="ico"><use href="#i-gift"/></svg>Bonus na začátek</small>
+            <b>6 000 Kč</b>
+            <span>vstupní diagnóza byznysu Level 2 — v programu zdarma</span>
           </div>
         </div>
       </div>
@@ -981,15 +1069,15 @@
 <section class="section sec-dark sec-tint-warm">
   <div class="wrap" style="text-align:center">
     <span class="lr-kicker">Jak tvůj byznys znásobíme</span>
-    <h2 class="display h-section">Tři páky, jeden <span class="lr-grad-text">balíček</span></h2>
+    <h2 class="display h-section">Čtyři páky, jeden <span class="lr-grad-text">balíček</span></h2>
     <p class="h-sub" style="margin:0 auto;max-width:680px">Růst nedělá jedna věc. Dělá ho <b>systém</b> —
     proto už neprodáváme kousky, ale celé řešení od první reklamy po vyšší zisk.</p>
 
-    <div class="lb-formula reveal" aria-label="Marketing krát automatizace krát zefektivnění rovná se čtyřikrát byznys">
-      <span>Marketing</span><i>×</i><span>Automatizace</span><i>×</i><span>Zefektivnění</span><i>=</i><b class="lr-grad-text">4× byznys</b>
+    <div class="lb-formula reveal" aria-label="Marketing krát automatizace krát zefektivnění krát tvůj růst rovná se čtyřikrát byznys">
+      <span>Marketing</span><i>×</i><span>Automatizace</span><i>×</i><span>Zefektivnění</span><i>×</i><span class="f-restart"><em class="rs-grad-text" style="font-style:normal">Tvůj růst</em></span><i>=</i><b class="lr-grad-text">4× byznys</b>
     </div>
 
-    <div class="obsah-grid">
+    <div class="obsah-grid g4">
       <div class="lr-card ob-card o-warm reveal">
         <div class="ob-ico"><svg class="ico"><use href="#i-magnet"/></svg></div>
         <span class="ob-tag">Páka 1</span>
@@ -1011,12 +1099,49 @@
         <p>Prodej, ceny, procesy a delegování nastavené tak, aby z každé koruny v reklamě
         <b>zůstalo víc zisku</b>.</p>
       </div>
+      <div class="lr-card ob-card o-restart reveal">
+        <div class="ob-ico"><svg class="ico"><use href="#i-compass"/></svg></div>
+        <span class="ob-tag">Páka 4 · z Leadership Restartu</span>
+        <h3 class="display">Tvůj osobní růst</h3>
+        <p>Co ti dal <b>Leadership Restart</b>, nenecháme vyprchat. Pokračujeme v tvém osobním růstu —
+        <b>udržíme ho a integrujeme</b> do toho, jak vedeš sebe i byznys.</p>
+      </div>
     </div>
 
     <div class="lb-phases reveal">
       <div class="lb-phase"><i>1</i><b>Postavíme</b><span>strategie, nabídka, ekonomika kampaně, funnel a Velín</span></div>
       <div class="lb-phase"><i>2</i><b>Spustíme</b><span>reklama, automatizace a prodejní proces — do 3 měsíců běží</span></div>
       <div class="lb-phase"><i>3</i><b>Znásobíme</b><span>optimalizace na 1 : 3 a výš, procesy a delegování pro vyšší zisk</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VSTUPNÍ DIAGNÓZA LEVEL 2 (5. 12. 2026: přesunuto z ceníku nahoru — první krok programu) ======================= -->
+<section class="section sec-dark" id="diagnoza">
+  <div class="wrap" style="text-align:center">
+    <span class="lr-kicker">Krok 1 · Než začneme</span>
+    <h2 class="display h-section">Vstupní diagnóza byznysu <span class="lr-grad-text">Level 2</span></h2>
+    <p class="h-sub" style="margin:0 auto;max-width:700px">Úplně první část Up-Grade. Než sáhneme na marketing, automatizace
+    nebo procesy, musíme přesně vědět, <b>kde tvůj byznys teď je</b> — a <b>kde má největší páku</b>.</p>
+    <div class="entry-box reveal">
+      <div class="entry-price">
+        <small>Hodnota diagnózy</small>
+        <b class="lr-grad-text">6 000 Kč</b>
+        <span>bonus — v programu zdarma</span>
+      </div>
+      <div>
+        <ol class="entry-steps">
+          <li><i>1</i><div><b>Onboarding lekce</b><span>Jak Up-Grade funguje a jak z něj vytěžit maximum.</span></div></li>
+          <li><i>2</i><div><b>Dotazník Level 2</b><span>Tvoje aktuální čísla, nabídka, akvizice, cíle a největší výzvy.</span></div></li>
+          <li><i>3</i><div><b>Příprava</b><span>Projdu tvoje podklady ještě před společným hovorem.</span></div></li>
+          <li><i>4</i><div><b>Strategická diagnóza</b><span>Kde jsi, co brzdí zisk a kde máš největší páku — plán na 4× byznys.</span></div></li>
+        </ol>
+        <div class="entry-try">
+          <p><b>Diagnózu už máš z Momenta?</b> Level 2 na ni navazuje: dotazník ti ukáže tvoje předchozí odpovědi,
+          jen aktualizuješ čísla a aktuální výzvy. Porovnáme, <b>kam ses posunul</b>, a postavíme plán na další úroveň — znovu jako bonus.</p>
+          <a class="btn btn-gold" data-cta-pos="lb_diag" href="/up-great-dotaznik">Chci svou diagnózu</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1033,40 +1158,63 @@
     <div class="xc-group">
       <div class="xc-head"><b>Dva protokoly na spuštění</b><span>dva konkrétní funnely a šablony — nejdřív první klienti, pak velký trh</span></div>
       <ul class="xcards" data-xcards>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/upgrade-funnel-ohrate.jpg" alt="Prodejní funnel — od publika ke klientům" loading="lazy">
+        <li class="xcard x-hot" tabindex="0">
+          <img src="assets/img/upgrade-funnel-ohrate.jpg" alt="Prodejní funnel na ohřáté publikum — v červených tónech" loading="lazy">
+          <div class="xc-tint"></div><div class="xc-glow"></div>
           <div class="xc-shade"></div>
           <span class="xc-num">01</span>
-          <span class="xc-vt">Ohřáté publikum</span>
+          <span class="xc-vt"><span class="emo" aria-hidden="true">🔥</span> Ohřáté publikum</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-zap"/></svg></span>
+            <span class="xc-ico" aria-hidden="true">🔥</span>
             <span class="xc-tag">Protokol 1 · Launch Boost</span>
-            <h3 class="display">Funnel na ohřáté publikum — první klienti co nejrychleji</h3>
-            <p>Lidé, kteří tě už znají — sledující, kontakty, bývalí klienti a zájemci. <b>Přesný postup a šablony</b>, jak z nich udělat <b>první platící klienty v řádu dnů</b>, ne měsíců.</p>
+            <h3 class="display">Funnel na tvé nejžhavější publikum — nejrychlejší výsledky</h3>
+            <p>Lidé, kteří tě už znají — sledující, kontakty, bývalí klienti a zájemci. Zaútoč na <b>3–5 % trhu</b>, které je připravené koupit hned, a měj <b>první návratnost do týdne od spuštění</b>. Přesný postup a šablony v ceně.</p>
           </article>
         </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/hero-brand-wave.webp" alt="Široká vlna barev" loading="lazy">
+        <li class="xcard x-cold" tabindex="0">
+          <img src="assets/img/upgrade-funnel-ohrate.jpg" alt="Prodejní funnel na studené publikum — v modrých tónech" loading="lazy">
+          <div class="xc-tint"></div><div class="xc-glow"></div>
           <div class="xc-shade"></div>
           <span class="xc-num">02</span>
-          <span class="xc-vt">Studené publikum</span>
+          <span class="xc-vt"><span class="emo" aria-hidden="true">❄️</span> Studené publikum</span>
           <article class="xc-body">
-            <span class="xc-ico"><svg class="ico"><use href="#i-trend"/></svg></span>
+            <span class="xc-ico" aria-hidden="true">❄️</span>
             <span class="xc-tag">Protokol 2 · Launch Boost</span>
-            <h3 class="display">Funnel na studené publikum — mnohem větší trh</h3>
-            <p>Dlouhodobý systém pro lidi, kteří tě ještě neznají. Cílíš na <b>mnohonásobně větší kapacitu trhu</b> — tam, <b>kam se většina podnikatelů neumí dostat</b>. Reklama, která přivádí nové zákazníky stabilně.</p>
+            <h3 class="display">Funnel na studené publikum — zaútoč na 40 % trhu</h3>
+            <p>Dlouhodobý systém pro lidi, kteří tě ještě neznají. Zaútoč na <b>40 % trhu</b> — tam, <b>kam se většina podnikatelů neumí dostat</b>. Reklama, která přivádí nové zákazníky stabilně.</p>
           </article>
         </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-onboarding.jpg" alt="Kompas v ruce" loading="lazy">
+        <li class="xcard x-app" tabindex="0">
+          <div class="xc-app" role="img" aria-label="Náhled šablon stránek v aplikaci Velín">
+            <div class="xa-win">
+              <div class="xa-bar"><i></i><i></i><i></i><b>Velín</b><em>Leadership Up-Grade</em><span>Šablony a postupy</span></div>
+              <div class="xa-in">
+                <div class="xa-h"><i>5</i>Šablony stránek</div>
+                <div class="xa-hero">
+                  <div><b>Celý funnel jedním klikem</b><span>Úvodní stránka → dotazník → rezervace s kalendářem → „Termín je tvůj“ → děkovací stránka. Plus e-maily: potvrzení a připomínky.</span></div>
+                  <u>Založit funnel do projektu</u>
+                </div>
+                <div class="xa-grid">
+                  <div class="xa-t"><b>Úvodní stránka (LP)</b>Nabídka, přínosy, reference, FAQ a tlačítka do dotazníku.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Rezervační stránka</b>Pro kvalifikované z dotazníku, s vloženým kalendářem.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Potvrzovací stránka</b>„Termín je tvůj“ — co se stane teď a jak se připravit.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Začni tady</b>Co si připravit a hotové prompty pro AI k doplnění textů.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Brand manuál</b>Barvy, písma, tón a stupně nabídky na jednom místě.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Odkazy (link in bio)</b>Stránka pro Instagram: tři stupně nabídky a zpráva do DM.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Ceník</b>Ceník do prezentace na prodejním hovoru.<u>Otevřít šablonu ↗</u></div>
+                  <div class="xa-t"><b>Analytický dashboard</b>Obrat, cena za klienta, show-up a close rate.<u>Otevřít šablonu ↗</u></div>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="xc-shade"></div>
           <span class="xc-num">03</span>
           <span class="xc-vt">Šablony na spuštění</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-route"/></svg></span>
-            <span class="xc-tag">Šablony</span>
-            <h3 class="display">Šablony na spuštění krok za krokem</h3>
-            <p>Reklamy, stránky, dotazníky i follow-up e-maily pro oba funnely — <b>přesné kroky v přesném pořadí</b>, od první reklamy po první poptávku. V Launch Boostu je se mnou <b>nastavíš přímo ve Velínu</b>.</p>
+            <span class="xc-tag">Šablony ve Velínu</span>
+            <h3 class="display">Šablony, které na pár kliků vyplníš a spustíš</h3>
+            <p>Stránky, dotazníky, rezervace i follow-up e-maily pro oba funnely — vyplníš je na pár kliků a spustíš přes naši interní aplikaci <b>Velín</b>. Jdeš <b>krok za krokem</b>, neztrácíš se a <b>vždycky víš, co máš udělat dál</b>.</p>
           </article>
         </li>
       </ul>
@@ -1087,28 +1235,37 @@
             <p><b>Zábavné šablony</b>, které tě krok za krokem provedou a <b>vytvoří ti nabídku</b> i <b>model tvého podnikání</b> tak, aby bylo <b>4× a více ziskovější</b>. Vyplňuješ, ne vymýšlíš od nuly.</p>
           </article>
         </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/marble-face.webp" alt="Mramorové oko" loading="lazy">
+        <li class="xcard x-app" tabindex="0">
+          <div class="xc-app" role="img" aria-label="Ukázka jednotného designu značky: symbol, typografie, paleta, stránka, e-mail a reklama">
+            <div class="xb">
+              <div class="xb-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M52 6 L94 6 L94 48 L74 48 A22 22 0 0 0 52 70 L52 94 L6 94 L6 52 L26 52 A22 22 0 0 0 48 30 L48 6 Z"/></svg><small>Symbol</small></div>
+              <div class="xb-type">Typografie<b>Aa</b><span>League Spartan · 800</span></div>
+              <div class="xb-pal"><i style="background-color:#f6d47c">#F6D47C</i><i style="background-color:#e9b64f">#E9B64F</i><i style="background-color:#c8952f;color:#fff">#C8952F</i><i style="background-color:#14110b;color:#f6d47c">#14110B</i><i style="background-color:#a89f8d;color:#fff">#A89F8D</i><i style="background-color:#f1eee6">#F1EEE6</i></div>
+              <div class="xb-page"><span class="pill">Úvodní stránka</span><h5>Tvůj byznys<br><em>ve tvém stylu</em></h5><p>Každý funnel, stránka i e-mail ve stejném designu.</p><u>Chci začít</u><div class="cards"><i></i><i></i><i></i></div><small>Web</small></div>
+              <div class="xb-mail"><div class="hd">E-MAIL</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><u>Rezervovat</u></div>
+              <div class="xb-ad"><b>4×</b><span>Reklama</span><small>Kreativa</small></div>
+            </div>
+          </div>
           <div class="xc-shade"></div>
           <span class="xc-num">05</span>
-          <span class="xc-vt">AI agenti</span>
+          <span class="xc-vt">Web a design</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
-            <span class="xc-tag">AI agenti</span>
-            <h3 class="display">Web s AI agenty a 36+ hodin ušetřených</h3>
-            <p>AI agenti, kteří za tebe <b>postaví stylový web</b> se srdcem tvé firmy — a ušetří ti <b>36+ hodin ruční práce</b> nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému.</p>
+            <span class="xc-tag">Design a AI agenti</span>
+            <h3 class="display">Web a všechny materiály v jednotném designu</h3>
+            <p>AI agenti, kteří <b>drží tvůj design</b> a tvoří všechny tvé <b>webové stránky, funnely a materiály v jednom stylu</b> — ušetří ti <b>36+ hodin ruční práce</b> nebo <b>26 000 Kč</b>, které bys jinak zaplatil někomu jinému.</p>
           </article>
         </li>
-        <li class="xcard" tabindex="0">
-          <img src="assets/img/symf/symf-materialy.jpg" alt="Přehledy na obrazovkách" loading="lazy">
+        <li class="xcard x-shot" tabindex="0">
+          <img src="assets/img/upgrade-velin-slozky.webp" alt="Aplikace Velín — stránky, dotazníky a rezervace propojené ve složkách" loading="lazy">
           <div class="xc-shade"></div>
           <span class="xc-num">06</span>
           <span class="xc-vt">Aplikace Velín</span>
           <article class="xc-body">
             <span class="xc-ico"><svg class="ico"><use href="#i-chart"/></svg></span>
             <span class="xc-tag">Software</span>
-            <h3 class="display">Aplikace Velín — ušetří 2 000+ Kč měsíčně</h3>
-            <p>CRM, dotazníky, rezervace, e-maily, stránky, fakturace i přehledy na jednom místě — <b>v ceně programu</b> (základní funkce), v Launch Boostu i bonusové funkce. <a href="#velin">Více o Velínu ↓</a></p>
+            <h3 class="display">Aplikace Velín — všechno propojené na jednom místě</h3>
+            <p>Ve Velínu <b>propojíš všechno do jednoho</b> — stránky, dotazníky, rezervace, klienty, e-maily i fakturaci. Máš <b>přehled o svém byznysu</b> a všechno na sebe navazuje. Základní funkce <b>v ceně programu</b>, v Launch Boostu i bonusové. <a href="#velin">Více o Velínu ↓</a></p>
           </article>
         </li>
       </ul>
@@ -1118,7 +1275,7 @@
       <div class="xc-head"><b>Vedení a komunita</b><span>kdo tě vede a co dostaneš navíc</span></div>
       <ul class="xcards" data-xcards>
         <li class="xcard" tabindex="0">
-          <img src="assets/img/denis.webp" alt="Denis Novotný" loading="lazy">
+          <img src="assets/img/denis-bazen-mentoring.webp" alt="Denis Novotný pracuje na notebooku u bazénu na Bali" loading="lazy" style="object-position:center 28%">
           <div class="xc-shade"></div>
           <span class="xc-num">07</span>
           <span class="xc-vt">Mentoring 1 : 1</span>
@@ -1276,6 +1433,8 @@
       </div>
     </div>
 
+    <!-- program: Standard / Launch Boost -->
+    <div class="cenik-group-h"><b>Program</b><span>Standard nebo Launch Boost — půl roku, jeden cíl</span></div>
     <div class="lr-card cena-card v-launch lb-card reveal">
       <div class="c-rib-clip"><div class="c-ribbon r-launch" id="lbRib">Půlroční program</div></div>
 
@@ -1387,28 +1546,6 @@
           <div class="lb-b-ok"><svg class="ico"><use href="#i-check"/></svg>Vybráno — všechno odemčené je v ceně</div>
         </div>
       </aside>
-    </div>
-
-    <!-- než začneme: strategická diagnóza (hodnota 6 000 Kč) — dá se ochutnat samostatně -->
-    <div class="cenik-group-h"><b>Než začneme</b><span>strategická diagnóza tvého byznysu — v programu v ceně</span></div>
-    <div class="entry-box reveal" style="margin-top:44px">
-      <div class="entry-price">
-        <small>Hodnota diagnózy</small>
-        <b class="lr-grad-text">6 000 Kč</b>
-        <span>v programu v ceně</span>
-      </div>
-      <div>
-        <ol class="entry-steps">
-          <li><i>1</i><div><b>Onboarding lekce</b><span>Jak Up-Grade funguje a jak z něj vytěžit maximum.</span></div></li>
-          <li><i>2</i><div><b>Vstupní dotazník</b><span>Tvoje čísla, nabídka, akvizice a cíle.</span></div></li>
-          <li><i>3</i><div><b>Příprava</b><span>Projdu tvoje podklady ještě před společným hovorem.</span></div></li>
-          <li><i>4</i><div><b>Strategická diagnóza</b><span>Kde jsi, co brzdí zisk a kde máš největší páku — plán na 4× byznys.</span></div></li>
-        </ol>
-        <div class="entry-try">
-          <p><b>Nechceš se rozhodnout hned?</b> Ochutnej nejdřív jen diagnózu — a o programu se rozhodni až po ní.</p>
-          <a class="btn btn-gold" data-cta-pos="lb_diag" href="/up-great-dotaznik">Chci nejdřív diagnózu</a>
-        </div>
-      </div>
     </div>
 
     <!-- co dál / alternativy -->
