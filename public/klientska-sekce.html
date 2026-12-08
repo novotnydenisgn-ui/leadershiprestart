@@ -523,6 +523,9 @@ const KALENDAR = {
   // výběr programu (tlačítko „Můj program“ v hlavičce, řádek „Jaký máš program?“, šedé hovory mimo program).
   // false = vypnuto: každý vidí všechny hovory. Zapnout = true (funkce je hotová, jen schovaná).
   vyberProgramu: false,
+  // přehled po přihlášení (Můj přehled: balíček z Velínu, počty a naplánované konzultace, vlastní konzultace v kalendáři).
+  // false = schované, dokud Velín nebude spolehlivě evidovat balíčky a konzultace klientů. Přihlášení funguje dál.
+  prehledKlienta: false,
 
   // programy klientů: které druhy hovorů v programu jsou (ostatní se v kalendáři ukážou šedě)
   // velin = jak se program pozná po přihlášení přes Google (název produktu nebo kategorie z Velínu → Fakturace → Produkty)
@@ -641,7 +644,8 @@ const KALENDAR = {
     return { datum: `${p.year}-${p.month}-${p.day}`, cas: `${+p.hour}:${p.minute}` };
   }
   const found = () => KL.stav === 'prihlasen' && KL.data && KL.data.found;
-  const konzultace = () => (found() ? KL.data.konzultace || [] : []);
+  const PREHLED = KALENDAR.prehledKlienta !== false; // vypnuto → po přihlášení jen jméno, žádná data o balíčku a konzultacích
+  const konzultace = () => (PREHLED && found() ? KL.data.konzultace || [] : []);
   function osobniFor(key) {
     return konzultace().map((k) => {
       const p = prgParts(k.kdy);
@@ -875,7 +879,7 @@ const KALENDAR = {
         <span class="acts">${KL.pozn.znovu ? '<button type="button" class="mini" data-relogin>Zkusit jiný účet</button>' : ''}<button type="button" class="mini" data-dismiss>Pokračovat bez přihlášení</button></span></li>`;
     }
     if (KL.stav === 'anonym' && KL.clientId && !KL.pozn) {
-      html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.</span>
+      html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). ${PREHLED ? 'Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.' : 'Časem tu po přihlášení uvidíš i svůj balíček a konzultace.'}</span>
         <span class="acts"><span id="gBtn"></span></span></li>`;
     }
     if (VYBER && !progKey()) {
@@ -922,8 +926,8 @@ const KALENDAR = {
 
   function renderMine() {
     const sec = document.getElementById('prehled'), box = document.getElementById('mine');
-    document.getElementById('navPrehled').hidden = !found();
-    if (!found()) { sec.hidden = true; box.innerHTML = ''; return; }
+    document.getElementById('navPrehled').hidden = !(PREHLED && found());
+    if (!PREHLED || !found()) { sec.hidden = true; box.innerHTML = ''; return; }
     const d = KL.data;
     const { progs, skoncil } = balicky();
     const nowIsoStr = new Date().toISOString();
@@ -984,13 +988,13 @@ const KALENDAR = {
       const kratce = (jm || d.email || '').split(/\s+/)[0];
       const { progs, skoncil } = balicky();
       const p0 = progs[0];
-      const bal = !found() ? '' : p0 ? `Balíček: <b>${esc(p0.nazev)}</b> ${stavBal(p0, skoncil)}${p0.do && !skoncil ? `<br>do ${esc(datum(p0.do))}` : ''}`
+      const bal = !PREHLED || !found() ? '' : p0 ? `Balíček: <b>${esc(p0.nazev)}</b> ${stavBal(p0, skoncil)}${p0.do && !skoncil ? `<br>do ${esc(datum(p0.do))}` : ''}`
         : 'Balíček v naší evidenci zatím nevidíme.';
       el.innerHTML = `<button type="button" class="k-ubtn" id="uBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uMenu">${avatar()}<span class="nm">${esc(kratce)}</span><span class="car" aria-hidden="true">▾</span></button>
         <div class="k-umenu" id="uMenu" hidden>
           <div class="who">${avatar(true)}<div><b>${esc(jm || 'Přihlášen(a)')}</b><span>${esc(d.email || '')}</span></div></div>
           ${bal ? `<div class="bal">${bal}</div>` : ''}
-          ${found() ? '<a href="#prehled" data-umenu-close>📊 Můj přehled</a>' : ''}
+          ${PREHLED && found() ? '<a href="#prehled" data-umenu-close>📊 Můj přehled</a>' : ''}
           ${VYBER ? '<button type="button" class="it" data-pick>🗓️ Program v kalendáři</button>' : ''}
           <a href="#aplikace" data-umenu-close>🧩 Aplikace</a>
           <div class="sep"></div>
@@ -1071,7 +1075,7 @@ const KALENDAR = {
       <button type="button" class="dlg-x" aria-label="Zavřít" data-close>×</button>
       <div class="d">Klientská sekce</div>
       <h3 id="dlgTitle">Přihlásíš se přes Google?</h3>
-      <p>Použij Google účet s e-mailem, který u nás máš v programu. Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.</p>
+      <p>Použij Google účet s e-mailem, který u nás máš v programu. ${PREHLED ? 'Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.' : 'Časem tu po přihlášení uvidíš i svůj balíček a konzultace.'}</p>
       <div class="acts">
         <div class="gwrap" id="gBtnDlg"></div>
         <button type="button" class="mini" data-close>Pokračovat bez přihlášení</button>
