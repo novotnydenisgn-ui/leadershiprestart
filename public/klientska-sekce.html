@@ -56,6 +56,7 @@
   .k-prog{display:inline-flex;align-items:center;gap:6px;font-family:"Manrope",sans-serif;font-weight:700;font-size:12.5px;color:var(--fg);
     background:rgba(55,126,247,.14);border:1px solid rgba(55,126,247,.5);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
   .k-prog:hover{background:rgba(55,126,247,.24)}
+  .k-prog[hidden]{display:none}
   .k-prog small{font-size:12px;color:var(--ink-soft);font-weight:600}
   .k-prog .ed{opacity:.65;font-size:12px}
   .k-prog.empty{background:rgba(244,208,119,.12);border-color:rgba(244,208,119,.55)}
@@ -345,7 +346,7 @@
     .k-ubtn.anon{padding:0 10px;font-size:11px}
   }
   @media (max-width:480px){
-    .k-nav .brand{width:34px;overflow:hidden;flex:none}   /* jen značka loga */
+    .k-nav:has(.k-prog:not([hidden])) .brand{width:34px;overflow:hidden;flex:none}   /* jen značka loga, když je v hlavičce i „Můj program“ */
     .k-ubtn.anon .tx{display:none}
     .k-ubtn.anon{width:40px;padding:0;justify-content:center;font-size:16px}
     .k-right{gap:6px;margin-left:auto}
@@ -371,7 +372,7 @@
         <text x="128" y="92" font-family="Manrope, sans-serif" font-weight="600" font-size="12" letter-spacing="1.5" fill="#9A9A98">KLIENTSKÁ SEKCE</text>
       </svg>
     </a>
-    <button class="k-prog empty" type="button" id="progPill" data-pick>Vybrat program</button>
+    <button class="k-prog empty" type="button" id="progPill" data-pick hidden>Vybrat program</button>
     <nav class="k-links" id="kLinks">
       <a href="#prehled" id="navPrehled" hidden>Můj přehled</a>
       <a href="#kalendar">Kalendář</a>
@@ -519,6 +520,9 @@ const STATUS_CAS = '8:30';   // ← čas status hovorů (Po a Pá). Prázdné ''
 const KALENDAR = {
   zobrazitOd: '2026-12',          // první měsíc, na který jde v kalendáři přejít
   zobrazitDo: '2027-12',          // poslední měsíc
+  // výběr programu (tlačítko „Můj program“ v hlavičce, řádek „Jaký máš program?“, šedé hovory mimo program).
+  // false = vypnuto: každý vidí všechny hovory. Zapnout = true (funkce je hotová, jen schovaná).
+  vyberProgramu: false,
 
   // programy klientů: které druhy hovorů v programu jsou (ostatní se v kalendáři ukážou šedě)
   // velin = jak se program pozná po přihlášení přes Google (název produktu nebo kategorie z Velínu → Fakturace → Produkty)
@@ -677,7 +681,8 @@ const KALENDAR = {
   try { prog = localStorage.getItem(PKEY); } catch (_) {}
   if (prog && prog !== 'vse' && !KALENDAR.programy[prog]) prog = null;
   let progAuto = null;                               // program podle Velínu (po přihlášení) – má přednost před ruční volbou
-  const progKey = () => progAuto || prog;
+  const VYBER = KALENDAR.vyberProgramu !== false;      // vypnuto → žádný program, všechny hovory pro všechny
+  const progKey = () => (VYBER ? progAuto || prog : null);
   const progDef = () => { const k = progKey(); return k && k !== 'vse' ? KALENDAR.programy[k] : null; };
   const hasAccess = (typ) => { const p = progDef(); return (KALENDAR.typy[typ] || {}).vsichni || typ === 'osobni' || !p || p.hovory.includes(typ); };
   const kdoMa = (typ) => {
@@ -691,6 +696,7 @@ const KALENDAR = {
   }
   function pill() {
     const el = document.getElementById('progPill');
+    el.hidden = !VYBER;
     const p = progDef(), k = progKey();
     el.classList.toggle('empty', !k);
     el.innerHTML = progAuto ? `<small>Můj program:</small> ${esc(p.nazev)} <span class="ok" aria-hidden="true">✓</span>`
@@ -846,7 +852,7 @@ const KALENDAR = {
   document.addEventListener('click', (ev) => {
     const p = ev.target.closest('[data-prog]');
     if (p) { setProg(p.dataset.prog); if (dlg.open) closeDlg(); return; }
-    if (ev.target.closest('[data-pick]')) { openPicker(); return; }
+    if (ev.target.closest('[data-pick]')) { if (VYBER) openPicker(); return; }
     if (ev.target.closest('[data-login]')) { openLogin(); return; }
     if (ev.target.closest('[data-logout]')) { if (dlg.open) closeDlg(); logout(); return; }
     if (ev.target.closest('[data-dismiss]')) { KL.pozn = null; refresh(); return; }
@@ -872,7 +878,7 @@ const KALENDAR = {
       html += `<li class="login"><span class="ico">🔐</span><span class="txt"><b>Přihlas se přes Google</b> (nepovinné). Uvidíš svůj balíček, kolik konzultací máš za sebou a které máš naplánované.</span>
         <span class="acts"><span id="gBtn"></span></span></li>`;
     }
-    if (!progKey()) {
+    if (VYBER && !progKey()) {
       html += `<li class="pick"><span class="ico">👤</span><span class="txt"><b>Jaký máš program?</b> Ukážeme ti tvoje hovory, ostatní šedě.</span>
         <span class="acts">${progButtons()}</span></li>`;
     }
@@ -944,7 +950,7 @@ const KALENDAR = {
         <div class="m-prog-name"><b>${esc(p.nazev)}</b>${stavBal(p, skoncil)}<span>${esc(kdy)}</span></div>
         ${obsah.length ? `<div class="m-obsah">${obsah.map((o) => `<span>${esc(o)}</span>`).join('')}</div>` : ''}${body}</div>`;
     }).join('') || `<div class="m-card"><div class="m-lbl">Můj balíček</div>
-        <p class="m-empty" style="margin-top:6px">K e-mailu <b>${esc(d.email || '')}</b> zatím v naší evidenci nevidíme zaplacený balíček. Máš ho na jiný e-mail, nebo něco nesedí? Napiš Ivet, propojí to. Kalendář se mezitím řídí programem, který si vybereš nahoře.</p></div>`;
+        <p class="m-empty" style="margin-top:6px">K e-mailu <b>${esc(d.email || '')}</b> zatím v naší evidenci nevidíme zaplacený balíček. Máš ho na jiný e-mail, nebo něco nesedí? Napiš Ivet, propojí to.${VYBER ? ' Kalendář se mezitím řídí programem, který si vybereš nahoře.' : ''}</p></div>`;
 
     const who = (d.s_kym || []).filter((w) => w.probehlo || w.naplanovano);
     const whoHtml = who.length ? `<div class="m-card"><div class="m-lbl">S kým</div><div class="m-who">${who.map((w) => `<div>
@@ -985,7 +991,7 @@ const KALENDAR = {
           <div class="who">${avatar(true)}<div><b>${esc(jm || 'Přihlášen(a)')}</b><span>${esc(d.email || '')}</span></div></div>
           ${bal ? `<div class="bal">${bal}</div>` : ''}
           ${found() ? '<a href="#prehled" data-umenu-close>📊 Můj přehled</a>' : ''}
-          <button type="button" class="it" data-pick>🗓️ Program v kalendáři</button>
+          ${VYBER ? '<button type="button" class="it" data-pick>🗓️ Program v kalendáři</button>' : ''}
           <a href="#aplikace" data-umenu-close>🧩 Aplikace</a>
           <div class="sep"></div>
           <button type="button" class="it" data-logout>↩ Odhlásit se</button>
@@ -1112,7 +1118,7 @@ const KALENDAR = {
     }
     KL.stav = 'prihlasen';
     if (d.chyba) KL.pozn = { ico: '⚠️', text: '<b>Údaje z naší evidence se teď nepodařilo načíst.</b> Kalendář funguje i tak, zkus to za chvíli znovu.' };
-    progAuto = progFromVelin();
+    progAuto = VYBER ? progFromVelin() : null;
     refresh();
   }
 
