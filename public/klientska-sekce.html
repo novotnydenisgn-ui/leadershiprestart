@@ -281,9 +281,11 @@
   .k-app{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
   .k-app:hover{border-color:rgba(55,126,247,.55);transform:translateY(-2px)}
   .k-app .top{display:flex;align-items:center;gap:12px}
-  .k-app .ic{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"League Spartan",sans-serif;font-weight:800;font-size:20px;color:#fff}
-  .k-app .ic.velin{background:linear-gradient(140deg,#F4D077,#c8952f);color:#1b1404}
-  .k-app .ic.dimi{background:linear-gradient(140deg,#377EF7,#8b5cf6)}
+  .k-app .ic{width:56px;height:56px;border-radius:16px;flex:none;display:grid;place-items:center;font-family:"League Spartan",sans-serif;font-weight:800;font-size:20px;color:#fff}
+  .k-app .ic.velin{background:#0B1320;box-shadow:inset 0 0 0 1px rgba(244,208,119,.28)}
+  .k-app .ic svg{display:block;width:34px;height:auto}
+  .k-app .ic.dimi{background:#F4EEE7;box-shadow:inset 0 0 0 1px rgba(27,26,46,.08)}
+  .k-app .ic.dimi svg{width:46px}
   .k-app b{display:block;color:var(--fg);font-size:17px}
   .k-app .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
   .k-app p{color:var(--ink-soft);font-size:14px;line-height:1.5;margin:0}
@@ -360,6 +362,126 @@
 </style>
 </head>
 <body>
+<!-- ÚVOD stránky: nápis a logo Leadership Restart se nakreslí, jako kostka se protočí do zlatého Upgrade a rozplyne se do stránky.
+     Jednou za návštěvu (sessionStorage), přeskočí se klikem, klávesou i posunem. Ručně znovu: /klientska-sekce?uvod
+     Vypnutí: smazat tento <script>. Předloha a demo: podklady/klientska-sekce-intro/ -->
+<script>
+(() => {
+  const KEY = 'lr-klient-intro', root = document.documentElement, znovu = /[?&]uvod\b/.test(location.search);
+  if (!znovu) {
+    if (location.hash || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (_) { return; }
+  }
+  const PR = 'M52 6L94 6L94 48L74 48A22 22 0 0 0 52 70L52 94L6 94L6 52L26 52A22 22 0 0 0 48 30L48 6Z';
+  const PU = 'M56 0H84V28H70A14 14 0 0 0 56 42V49A7 7 0 0 1 49 56H42A14 14 0 0 0 28 70A14 14 0 1 1 14 56A14 14 0 0 0 28 42V35A7 7 0 0 1 35 28H42A14 14 0 0 0 56 14Z';
+  const cl = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), mix = (a, b, k) => a + (b - a) * k;
+  const oC = k => 1 - (1 - k) ** 3, ioC = k => k < .5 ? 4 * k * k * k : 1 - ((-2 * k + 2) ** 3) / 2, oB = (k, s) => 1 + (s + 1) * (k - 1) ** 3 + s * (k - 1) ** 2;
+  const ov = document.createElement('div'); ov.id = 'uvod'; ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = `<style>
+#uvod{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#0B1320;cursor:pointer;will-change:opacity;--u:2px;user-select:none;-webkit-user-select:none}
+#uvod .g{position:absolute;inset:-20%;opacity:0}
+#uvod .gb{background:radial-gradient(38% 46% at 36% 46%,rgba(55,126,247,.30),transparent 70%),radial-gradient(34% 42% at 64% 60%,rgba(237,109,71,.18),transparent 70%)}
+#uvod .gg{background:radial-gradient(44% 50% at 50% 52%,rgba(233,182,79,.30),transparent 70%)}
+#uvod canvas{position:absolute;inset:0;width:100%;height:100%}
+#uvod .lk{position:absolute;left:50%;top:50%}
+#uvod .p3{position:absolute;perspective:calc(var(--u)*430)}
+#uvod .cu{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#uvod .fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#uvod .gl{position:absolute;inset:0;opacity:0;border-radius:calc(var(--u)*5);background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+#uvod .up .gl{background:linear-gradient(160deg,rgba(244,208,119,.22),rgba(200,149,47,.05));box-shadow:inset 0 0 0 1px rgba(244,208,119,.45)}
+#uvod .mk{position:absolute;left:calc(var(--u)*8);top:calc(var(--u)*8);width:calc(var(--u)*88);height:calc(var(--u)*88)}
+#uvod .mk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#uvod .ln{position:absolute;white-space:nowrap;font:800 calc(var(--u)*30)/calc(var(--u)*34) "League Spartan",sans-serif;letter-spacing:0;text-transform:none;height:calc(var(--u)*34);color:#EFEEEC}
+#uvod .ln span{position:absolute;top:calc(var(--u)*3)}
+#uvod .sb{position:absolute;left:calc(var(--u)*122);top:calc(var(--u)*74);white-space:nowrap;font:600 calc(var(--u)*11.5)/calc(var(--u)*16) Manrope,sans-serif;letter-spacing:calc(var(--u)*1.5);color:#b9ae96;opacity:0}
+</style><div class="g gb"></div><div class="g gg"></div><div class="lk"></div><canvas></canvas>`;
+  root.appendChild(ov);
+  window.__uvodBezi = true;
+  const $ = s => ov.querySelector(s);
+  let bezi = true, raf = 0;
+  const udalosti = ['pointerdown', 'keydown', 'wheel', 'touchmove', 'resize'];
+  function konec() {                                   // uklidit po sobě a pustit stránku (i úvodní okno s přihlášením)
+    if (!bezi) return; bezi = false;
+    cancelAnimationFrame(raf); udalosti.forEach(n => removeEventListener(n, preskoc, true));
+    ov.remove(); window.__uvodBezi = false; dispatchEvent(new Event('lr-uvod-konec'));
+  }
+  function preskoc(e) {
+    if (e.type === 'resize' && innerWidth === W0) return; // na mobilu se jen schovala lišta prohlížeče
+    if (!ov.animate || e.type === 'resize') return konec();
+    udalosti.forEach(n => removeEventListener(n, preskoc, true)); cancelAnimationFrame(raf);
+    ov.animate([{ opacity: ov.style.opacity || 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = konec;
+    setTimeout(konec, 400);
+  }
+  let W0 = innerWidth;
+  udalosti.forEach(n => addEventListener(n, preskoc, { capture: true, passive: true }));
+
+  function start() {
+    if (!bezi) return;
+    try {
+      const W = ov.clientWidth, H = ov.clientHeight, U = Math.min(W / 335, H / 150, 2.5), u = n => n * U;
+      W0 = innerWidth; ov.style.setProperty('--u', U + 'px');
+      const mer = w => {                               // rozestupy písmen i s kerningem (v em)
+        const d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;font:800 100px "League Spartan",sans-serif'; d.textContent = w; ov.append(d);
+        const r = document.createRange(), x0 = d.getBoundingClientRect().left, o = [...w].map((c, i) => { r.setStart(d.firstChild, i); r.setEnd(d.firstChild, i + 1); return { c, x: (r.getBoundingClientRect().left - x0) / 100 }; });
+        o.W = d.getBoundingClientRect().width / 100; d.remove(); return o;
+      };
+      let ML = mer('Leadership'), MR = mer('RESTART'), MU = mer('UPGRADE'), TW = Math.max(ML.W, MR.W, MU.W) * 30;
+      const pis = (m, n, col) => m.map((l, i) => `<span style="left:${l.x}em${i < n ? ';color:' + col : ''}">${l.c}</span>`).join('');
+      const fa = (i, h, inner) => `<div class="fa${i ? ' up' : ''}" style="transform:rotateX(${-90 * i}deg) translateZ(${u(h / 2)}px)"><div class="gl"></div>${inner}</div>`;
+      $('.lk').innerHTML = `
+<div class="p3" style="left:${u(-8)}px;top:${u(-8)}px;width:${u(104)}px;height:${u(104)}px"><div class="cu" id="uvM">
+${fa(0, 104, `<div class="mk"><svg viewBox="6 6 88 88"><defs><linearGradient id="uvR" gradientUnits="userSpaceOnUse" x1="94" y1="6" x2="6" y2="94"><stop offset="0" stop-color="#377EF7"/><stop offset="1" stop-color="#ED6D47"/></linearGradient><linearGradient id="uvP" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="100" y2="0"><stop id="uv1" offset="0" stop-color="#fff"/><stop id="uv2" offset="0" stop-color="#000"/></linearGradient><mask id="uvK" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="url(#uvP)"/></mask></defs><g mask="url(#uvK)"><path d="${PR}" fill="url(#uvR)"/></g><path class="e" d="M6 94V52H26A22 22 0 0 0 48 30V6H94" fill="none" stroke="url(#uvR)" stroke-width="1.6"/><path class="e" d="M6 94H52V70A22 22 0 0 1 74 48H94V6" fill="none" stroke="url(#uvR)" stroke-width="1.6"/></svg></div>`)}
+${fa(1, 104, `<div class="mk"><svg viewBox="0 0 84 84"><defs><linearGradient id="uvU" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D47C"/><stop offset=".45" stop-color="#E9B64F"/><stop offset="1" stop-color="#C8952F"/></linearGradient></defs><path d="${PU}" fill="url(#uvU)"/></svg></div>`)}
+</div></div>
+<div class="ln" id="uvL" style="left:${u(122)}px;top:${u(5)}px">${pis(ML, 0)}</div>
+<div class="p3" style="left:${u(112)}px;top:${u(39)}px;width:${u(MU.W * 30 + 20)}px;height:${u(34)}px"><div class="cu" id="uvT">
+${fa(0, 34, `<div class="ln" id="uvS" style="left:${u(10)}px;top:0">${pis(MR, 2, '#377EF7')}</div>`)}${fa(1, 34, `<div class="ln" id="uvG" style="left:${u(10)}px;top:0">${pis(MU, 2, '#E9B64F')}</div>`)}
+</div></div><div class="sb">KLIENTSKÁ SEKCE</div>`;
+      const lk = $('.lk'), L1 = [...$('#uvL').children], L2 = [...$('#uvS').children], cM = $('#uvM'), cT = $('#uvT'), gls = ov.querySelectorAll('.gl'), sb = $('.sb'), gb = $('.gb'), gg = $('.gg');
+      const hr = [...ov.querySelectorAll('.e')].map(e => ({ e, L: e.getTotalLength() }));
+      if (!pismoOk) pismo.then(() => {                 // písmo dorazilo až během animace → přeměřit rozestupy
+        if (!bezi) return;
+        ML = mer('Leadership'); MR = mer('RESTART'); MU = mer('UPGRADE'); TW = Math.max(ML.W, MR.W, MU.W) * 30;
+        [[L1, ML], [L2, MR], [[...$('#uvG').children], MU]].forEach(([ls, m]) => ls.forEach((l, i) => l.style.left = m[i].x + 'em'));
+      });
+      const cv = $('canvas'), cx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pt = (x, y) => [W / 2 + u(-(122 + TW) / 2 + x), H / 2 + u(y - 44)];
+      const mek = (ls, t, a, st) => ls.forEach((l, i) => { const k = oC(cl(t, a + i * st, a + .52 + i * st)); l.style.opacity = k; l.style.transform = `translateX(${u(9) * (1 - k)}px)`; l.style.filter = k < 1 ? `blur(${u(3) * (1 - k)}px)` : ''; });
+      const otoc = (t, a) => { const p = cl(t, a, a + .28), r = cl(t, a + .28, a + 1.05); return r > 0 ? mix(-13, 90, oB(ioC(r) * .55 + oC(r) * .45, .9)) : -13 * Math.sin(p * Math.PI / 2); };
+      const stin = (c, a) => [...c.children].forEach((f, i) => f.style.filter = `brightness(${mix(.28, 1, Math.max(0, Math.cos((a - 90 * i) * Math.PI / 180))).toFixed(3)})`);
+      const kresli = t => {
+        cx.clearRect(0, 0, W, H);
+        mek(L1, t, .08, .035); mek(L2, t, .35, .05);
+        lk.style.transform = `translate(${u(mix(-(122 + TW / 2), -(122 + TW) / 2, ioC(cl(t, .75, 1.35))))}px,${u(-44)}px)`;
+        // světelný bod přiletí a nakreslí logo
+        const d = ioC(cl(t, 1.15, 1.95)), p = ioC(cl(t, 1.6, 2.25)), q = cl(t, .75, 1.2), [sx, sy] = pt(0, 88);
+        hr.forEach(({ e, L }) => { e.style.strokeDasharray = L; e.style.strokeDashoffset = L * (1 - d); e.style.opacity = d > 0 ? 1 - cl(t, 2, 2.35) : 0; });
+        $('#uv1').setAttribute('offset', mix(-.3, 1.02, p)); $('#uv2').setAttribute('offset', mix(0, 1.32, p));
+        if (q > 0 && q < 1) { for (let i = 0; i < 26; i++) { const z = Math.max(0, ioC(q) - i * .014); cx.globalAlpha = (1 - i / 26) * .8; cx.fillStyle = i < 3 ? '#fff' : '#8DB8FF'; cx.beginPath(); cx.arc((1 - z) ** 2 * W * 1.02 + 2 * (1 - z) * z * W * .62 + z * z * sx, (1 - z) ** 2 * H * .02 + 2 * (1 - z) * z * H * 1.02 + z * z * sy, u(1.7) * (1 - i / 30), 0, 7); cx.fill(); } cx.globalAlpha = 1; }
+        if (d > 0 && d < 1) hr.forEach(({ e, L }) => { const s = e.getPointAtLength(L * d), [x, y] = pt(s.x - 6, s.y - 6), g = cx.createRadialGradient(x, y, 0, x, y, u(7)); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.3, 'rgba(141,184,255,.5)'); g.addColorStop(1, 'rgba(141,184,255,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, u(7), 0, 7); cx.fill(); });
+        // kostka: Restart → Upgrade
+        const am = otoc(t, 2.5), at = otoc(t, 2.62), gl = cl(t, 2.45, 2.7) * (1 - cl(t, 3.5, 3.95)), k = cl(t, 2.85, 3.55), s = oC(cl(t, 3.6, 4.1));
+        cM.style.transform = `translateZ(${u(-52)}px) rotateX(${am}deg)`; cT.style.transform = `translateZ(${u(-17)}px) rotateX(${at}deg)`; stin(cM, am); stin(cT, at);
+        gls.forEach(x => x.style.opacity = gl); gb.style.opacity = mix(cl(t, 0, .8), .12, k); gg.style.opacity = k;
+        sb.style.opacity = s; sb.style.transform = `translateY(${u(6) * (1 - s)}px)`;
+        // nejdřív se rozplyne logo, pak pozadí a pod ním je stránka
+        lk.style.opacity = 1 - ioC(cl(t, 4.3, 4.65)); gg.style.opacity = k * (1 - cl(t, 4.3, 4.75)); ov.style.opacity = 1 - ioC(cl(t, 4.5, 5));
+      };
+      // celková délka úvodu v sekundách: 2, 3 nebo 4 (kde v čase jsou klíčové okamžiky: nápis hotový, kostka od–do, rozplynutí, konec)
+      const DEL = 3, KLIC = [0, 2.35, 2.5, 3.7, 4.3, 5], CAS = { 2: [0, .75, .8, 1.4, 1.7, 2], 3: [0, 1.2, 1.3, 2.1, 2.6, 3], 4: [0, 1.75, 1.9, 2.85, 3.5, 4] }[DEL];
+      const cas = t => { for (let i = 1; i < 6; i++) if (t <= CAS[i]) return KLIC[i - 1] + (KLIC[i] - KLIC[i - 1]) * (t - CAS[i - 1]) / (CAS[i] - CAS[i - 1]); return 5; };
+      let t = 0, last = 0;
+      window.__uvodKresli = kresli;                    // pro kontrolu po snímcích
+      kresli(0);
+      const krok = n => { if (!bezi) return; t += last ? Math.min(.05, (n - last) / 1000) : 0; last = n; if (window.__uvodStop) return; if (t >= DEL) return konec(); try { kresli(cas(t)); } catch (_) { return konec(); } raf = requestAnimationFrame(krok); };
+      raf = requestAnimationFrame(krok);
+    } catch (_) { konec(); }
+  }
+  let pismoOk = false;
+  const pismo = (document.fonts && document.fonts.load ? document.fonts.load('800 30px "League Spartan"', 'LeadershipRESTARTUPGRADE') : Promise.resolve()).then(() => { pismoOk = true; }, () => {});
+  Promise.race([pismo, new Promise(r => setTimeout(r, 1200))]).then(start);
+})();
+</script>
 
 <header class="k-nav">
   <div class="wrap">
@@ -372,7 +494,6 @@
         <text x="128" y="92" font-family="Manrope, sans-serif" font-weight="600" font-size="12" letter-spacing="1.5" fill="#9A9A98">KLIENTSKÁ SEKCE</text>
       </svg>
     </a>
-    <button class="k-prog empty" type="button" id="progPill" data-pick hidden>Vybrat program</button>
     <nav class="k-links" id="kLinks">
       <a href="#prehled" id="navPrehled" hidden>Můj přehled</a>
       <a href="#kalendar">Kalendář</a>
@@ -381,6 +502,7 @@
     </nav>
     <div class="k-right">
       <button class="k-tema" type="button" id="temaBtn" aria-label="Přepnout na světlý režim" title="Světlý / tmavý režim">☀</button>
+      <button class="k-prog empty" type="button" id="progPill" data-pick hidden>Vybrat program</button>
       <div class="k-user" id="kUser"></div>
     </div>
     <button class="k-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="kLinks">☰</button>
@@ -477,12 +599,12 @@
     <p class="k-note">Nástroje, které v programu používáš. Otevřou se v nové záložce.</p>
     <div class="k-apps">
       <a class="k-app" href="https://admin.leadershiprestart.cz/admin/" target="_blank" rel="noopener">
-        <div class="top"><span class="ic velin" aria-hidden="true">V</span><div><b>Velín</b><span class="tag">Leadership Up-Grade</span></div></div>
+        <div class="top"><span class="ic velin"><svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="velinZlata" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="84" y2="84"><stop offset="0" stop-color="#F6D47C"/><stop offset=".45" stop-color="#E9B64F"/><stop offset="1" stop-color="#C8952F"/></linearGradient></defs><path fill="url(#velinZlata)" d="M56 0H84V28H70A14 14 0 0 0 56 42V49A7 7 0 0 1 49 56H42A14 14 0 0 0 28 70A14 14 0 1 1 14 56A14 14 0 0 0 28 42V35A7 7 0 0 1 35 28H42A14 14 0 0 0 56 14Z"/></svg></span><div><b>Velín</b><span class="tag">Leadership Up-Grade</span></div></div>
         <p>Centrální admin tvého podnikání: dotazníky, rezervace, klienti, e-maily, weby a reklamy na jednom místě.</p>
         <span class="go">Otevřít Velín ↗</span>
       </a>
       <a class="k-app" href="https://app.dimi.cz" target="_blank" rel="noopener">
-        <div class="top"><span class="ic dimi" aria-hidden="true">D</span><div><b>Dimi</b><span class="tag">AI kouč</span></div></div>
+        <div class="top"><span class="ic dimi"><svg viewBox="185 95 566 333" aria-hidden="true"><g><g><rect x="207.511" y="115.254" width="56.436" height="175.977" rx="28.218" ry="28.218" transform="translate(502.842 363.012) rotate(170.118)" fill="#1B1A2E" opacity=".4"/><rect x="207.722" y="233.372" width="56.436" height="175.932" rx="28.218" ry="28.218" transform="translate(59.936 -36.361) rotate(10.088)" fill="#1B1A2E" opacity=".4"/><rect x="217.795" y="234" width="56.436" height="56.436" rx="28.218" ry="28.218" fill="#1B1A2E"/></g><path d="M225.508,115.576h0s-.004,0-.007,0c-15.538,0-28.133,12.595-28.133,28.133s12.595,28.133,28.133,28.133c.005,0,.011,0,.016,0,50.27.097,90.991,40.327,90.991,89.942s-40.725,89.849-90.997,89.942c-.003,0-.007,0-.01,0-15.538,0-28.133,12.595-28.133,28.133s12.595,28.133,28.133,28.133c.002,0,.004,0,.007,0h0c81.772-.091,148.034-65.514,148.034-146.207s-66.261-146.115-148.034-146.207Z" fill="#1B1A2E"/></g><g><rect x="401.334" y="200.805" width="56.436" height="207.069" rx="28.218" ry="28.218" fill="#1B1A2E"/><rect x="401.372" y="127.051" width="56.436" height="56.436" rx="28.218" ry="28.218" fill="#1B1A2E"/><rect x="601.026" y="276.262" width="56.436" height="145.121" rx="28.218" ry="28.218" transform="translate(430.956 -342.775) rotate(45)" fill="#1B1A2E" opacity=".4"/><rect x="443.457" y="185.797" width="56.436" height="175.136" rx="28.218" ry="28.218" transform="translate(-55.148 413.592) rotate(-45)" fill="#1B1A2E" opacity=".4"/><rect x="527.548" y="185.42" width="56.436" height="175.579" rx="28.218" ry="28.218" transform="translate(355.968 -312.965) rotate(45)" fill="#1B1A2E" opacity=".4"/><rect x="681.979" y="234.535" width="56.436" height="56.436" rx="28.218" ry="28.218" fill="#1B1A2E"/><rect x="569.671" y="203.162" width="56.436" height="204.712" rx="28.218" ry="28.218" fill="#1B1A2E"/><rect x="485.512" y="287.113" width="56.436" height="56.436" rx="28.218" ry="28.218" fill="#1B1A2E"/></g></svg></span><div><b>Dimi</b><span class="tag">AI kouč</span></div></div>
         <p>Tvůj AI kouč v mobilu i v počítači: cíle, návyky, úkoly a denní rozhovor, který tě drží v pohybu mezi hovory.</p>
         <span class="go">Otevřít Dimi ↗</span>
       </a>
@@ -522,9 +644,11 @@ const KALENDAR = {
   zobrazitDo: '2027-12',          // poslední měsíc
   // výběr programu (tlačítko „Můj program“ v hlavičce, řádek „Jaký máš program?“, šedé hovory mimo program).
   // false = vypnuto: každý vidí všechny hovory. Zapnout = true (funkce je hotová, jen schovaná).
-  vyberProgramu: false,
+  vyberProgramu: true,
+  // přihlášení přes Google (tlačítko v hlavičce, řádek v Aktuálně, úvodní okno). false = úplně schované. Zapnout = true.
+  prihlaseni: false,
   // přehled po přihlášení (Můj přehled: balíček z Velínu, počty a naplánované konzultace, vlastní konzultace v kalendáři).
-  // false = schované, dokud Velín nebude spolehlivě evidovat balíčky a konzultace klientů. Přihlášení funguje dál.
+  // false = schované, dokud Velín nebude spolehlivě evidovat balíčky a konzultace klientů.
   prehledKlienta: false,
 
   // programy klientů: které druhy hovorů v programu jsou (ostatní se v kalendáři ukážou šedě)
@@ -1063,9 +1187,10 @@ const KALENDAR = {
   try { uvodVideno = !!localStorage.getItem(UKEY); } catch (_) {}
   let chciLogin = false;                             // klik na „Přihlásit se“ dřív, než se Google načetl
   function maybeUvod() {
-    if (uvodVideno || gis !== 'ok' || KL.stav !== 'anonym' || !KL.clientId || KL.pozn || dlg.open) return;
+    if (window.__uvodBezi || uvodVideno || gis !== 'ok' || KL.stav !== 'anonym' || !KL.clientId || KL.pozn || dlg.open) return;
     openLogin();
   }
+  addEventListener('lr-uvod-konec', maybeUvod);        // okno s přihlášením až po úvodní animaci
   function openLogin() {
     if (gis !== 'ok') { chciLogin = true; loadGis(); return; }
     chciLogin = false; uvodVideno = true;
@@ -1104,6 +1229,7 @@ const KALENDAR = {
     refresh();
   }
   async function loadMe() {
+    if (KALENDAR.prihlaseni === false) { KL.stav = 'anonym'; KL.clientId = null; refresh(); return; } // přihlášení vypnuté
     let d = null;
     try {
       const r = await fetch('/api/klient/ja', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
